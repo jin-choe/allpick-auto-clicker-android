@@ -1,0 +1,119 @@
+name: Build Android APK & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Prepare release signing keystore
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          KS_PATH="${RUNNER_TEMP}/allpick-release.jks"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$KS_PATH"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=$STORE_PASS" >> $GITHUB_OUTPUT
+            echo "key_alias=$KEY_ALIAS" >> $GITHUB_OUTPUT
+            echo "key_pass=$KEY_PASS" >> $GITHUB_OUTPUT
+          else
+            # Fallback signing key so direct-download APK is always installable on Android phones
+            keytool -genkeypair -v \
+              -keystore "$KS_PATH" \
+              -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias allpick \
+              -storepass allpick2026 \
+              -keypass allpick2026 \
+              -dname "CN=Allpick Auto Clicker, O=Allpick, C=KR"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=allpick2026" >> $GITHUB_OUTPUT
+            echo "key_alias=allpick" >> $GITHUB_OUTPUT
+            echo "key_pass=allpick2026" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build Signed Release APK & Play Store AAB
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ steps.signing.outputs.ks_path }}
+          RELEASE_STORE_PASSWORD: ${{ steps.signing.outputs.store_pass }}
+          RELEASE_KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          RELEASE_KEY_PASSWORD: ${{ steps.signing.outputs.key_pass }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+        run: |
+          gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Package release artifacts & SHA-256
+        id: pkg
+        run: |
+          mkdir -p release-assets
+          TAG="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            TAG="1.0.0"
+          fi
+          cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickAutoClicker-v${TAG}.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickAutoClicker-v${TAG}.aab"
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+          cat release-assets/SHA256SUMS.txt
+          echo "version=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: allpick-auto-clicker-android-v${{ steps.pkg.outputs.version }}
+          path: release-assets/*
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Allpick 오토 클릭커 Android ${{ github.ref_name }} (최대 5개 멀티 버튼)
+          body: |
+            ## Allpick 오토 클릭커 Android ${{ github.ref_name }}
+
+            안드로이드 전용 **최대 5개 멀티 타겟(`①~⑤`)** 오토 클릭커입니다.
+
+            ### 주요 기능
+            - **최대 5개 오토 버튼 (`① ② ③ ④ ⑤`):** 드래그로 자유 배치 + 버튼 탭으로 개별 대기(ms)·터치 유지(ms) 설정
+            - **Android 14 / 15 완벽 대응:** `TYPE_ACCESSIBILITY_OVERLAY` + 실행 중 자동 터치 관통(`FLAG_NOT_TOUCHABLE`) + 물리 좌표(`getLocationOnScreen`) 1px 정밀 클릭
+            - **자동 안전 정지:** 화면 꺼짐 시 자동 일시정지, 설정값·좌표 자동 저장
+            - **AdMob 광고 내장:** 하단 배너 + 오토 클릭 1회 사용 종료 후 안전 전면 광고 노출 (현재 테스트 광고 ID 기본 적용, GitHub Secrets로 본인 AdMob ID 교체 가능)
+
+            ### 다운로드
+            - **안드로이드 폰 바로 설치용:** `AllpickAutoClicker-v${{ steps.pkg.outputs.version }}.apk`
+            - **Google Play 스토어 등록용:** `AllpickAutoClicker-v${{ steps.pkg.outputs.version }}.aab`
+
+            🌐 공식 안내 & PC 버전: https://tools.allpick.org/auto-clicker/
+          files: |
+            release-assets/*.apk
+            release-assets/*.aab
+            release-assets/SHA256SUMS.txt

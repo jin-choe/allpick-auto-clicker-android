@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick 오토 클릭커</string>
+    <string name="accessibility_service_label">Allpick 오토 클릭커 자동 터치</string>
+    <string name="accessibility_service_description">사용자가 화면에 직접 배치한 최대 5개의 터치 포인트(①~⑤)에 자동 클릭 제스처를 실행하기 위해 접근성 권한을 사용합니다. 화면 텍스트나 개인정보는 일절 수집하지 않습니다.</string>
+</resources>

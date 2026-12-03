@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Emerald touch ripple rings -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,44 A16,16 0 1,1 58,34"
+        android:strokeWidth="3.5"
+        android:strokeColor="#34D399"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M22,42 A23,23 0 1,1 65,30"
+        android:strokeWidth="2.6"
+        android:strokeColor="#6EE7B7"
+        android:strokeLineCap="round" />
+    <!-- Crisp white cursor pointer -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41,37 L41,75 L51,65 L59,79 L66,75 L58,61 L72,59 Z" />
+</vector>

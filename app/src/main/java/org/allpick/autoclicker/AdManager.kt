@@ -1,0 +1,124 @@
+package org.allpick.autoclicker
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+
+/**
+ * Manages AdMob Interstitial Ads with strict policy & invalid-click safeguards:
+ * - Never shows an ad while auto-clicking is active.
+ * - Shows immediately after the user finishes their 1st auto-click session,
+ *   then enforces a polite cooldown so ads feel fair and AdMob-compliant.
+ */
+object AdManager {
+    private const val COOLDOWN_MS = 45_000L
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile
+    private var interstitialAd: InterstitialAd? = null
+    @Volatile
+    private var isLoading = false
+    @Volatile
+    private var lastShownElapsedMs = 0L
+    @Volatile
+    private var retryCount = 0
+
+    fun preloadInterstitial(context: Context) {
+        val appCtx = context.applicationContext
+        mainHandler.post {
+            if (isLoading || interstitialAd != null) return@post
+            isLoading = true
+
+            val request = AdRequest.Builder().build()
+            InterstitialAd.load(
+                appCtx,
+                BuildConfig.ADMOB_INTERSTITIAL_ID,
+                request,
+                object : InterstitialAdLoadCallback() {
+                    override fun onAdLoaded(ad: InterstitialAd) {
+                        isLoading = false
+                        retryCount = 0
+                        interstitialAd = ad
+                    }
+
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        isLoading = false
+                        interstitialAd = null
+                        if (retryCount < 3) {
+                            retryCount++
+                            val delayMs = 15_000L * retryCount
+                            mainHandler.postDelayed({ preloadInterstitial(appCtx) }, delayMs)
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    fun isReadyToShow(): Boolean {
+        if (AutoClickAccessibilityService.isRunningNow) return false
+        if (interstitialAd == null) return false
+        val now = SystemClock.elapsedRealtime()
+        if (lastShownElapsedMs != 0L && (now - lastShownElapsedMs) < COOLDOWN_MS) {
+            return false
+        }
+        return true
+    }
+
+    /**
+     * Safely launches InterstitialAdActivity after an auto-click session has stopped.
+     */
+    fun triggerAfterSessionUse(context: Context) {
+        if (AutoClickAccessibilityService.isRunningNow) return
+        if (!isReadyToShow()) {
+            preloadInterstitial(context)
+            return
+        }
+        try {
+            val intent = Intent(context.applicationContext, InterstitialAdActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            }
+            context.applicationContext.startActivity(intent)
+        } catch (_: Exception) {
+            // Ignore if background activity launch is restricted on specific OEM ROMs
+        }
+    }
+
+    fun showInActivity(activity: Activity, onFinished: () -> Unit) {
+        if (AutoClickAccessibilityService.isRunningNow) {
+            onFinished()
+            return
+        }
+        val ad = interstitialAd
+        if (ad == null) {
+            preloadInterstitial(activity)
+            onFinished()
+            return
+        }
+
+        interstitialAd = null
+        lastShownElapsedMs = SystemClock.elapsedRealtime()
+
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdDismissedFullScreenContent() {
+                preloadInterstitial(activity.applicationContext)
+                onFinished()
+            }
+
+            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
+                preloadInterstitial(activity.applicationContext)
+                onFinished()
+            }
+        }
+        ad.show(activity)
+    }
+}
