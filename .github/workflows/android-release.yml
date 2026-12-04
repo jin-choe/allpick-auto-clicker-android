@@ -94,7 +94,7 @@ jobs:
           mkdir -p release-assets
           TAG="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            TAG="1.0.2"
+            TAG="1.1.0"
           fi
           cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickAutoClicker-v${TAG}.apk"
           cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickAutoClicker-v${TAG}.aab"
@@ -120,12 +120,10 @@ jobs:
             안드로이드 전용 **최대 5개 멀티 타겟(`①~⑤`)** 오토 클릭커입니다.
             *(CI 자동 검수 통과: Robolectric 실제 `AllpickApp`·`MainActivity` 기동 테스트 + `aapt2` 바이너리 매니페스트 AdMob ID 검증 + `apksigner` 서명 검증)*
 
-            ### v1.0.2 개선 사항
-            - **Android 13~15 ‘제한된 설정 허용’ 1클릭 바로가기 추가:** 접근성에서 회색 차단(‘액세스 거부됨’)이 뜰 때 설정을 검색할 필요 없이 `[앱 정보 바로 열기]` 버튼으로 우측 상단 `⋮ → 제한된 설정 허용` 화면으로 즉시 이동합니다.
-            - **모든 버튼 글자 잘림 완전 해결:** `플로팅 오토 클릭 바 켜기`, `테스트 버튼`, `1~5개 선택 버튼`을 `wrap_content` + `insetTop/Bottom=0dp`로 전환해 큰 글꼴(1.3배) 및 좁은 화면에서도 글자가 절대 잘리지 않습니다.
-            - **CI 자동 UI 잘림 방지 테스트 추가:** `360dp + fontScale 1.3x` 조건에서 모든 버튼의 텍스트 높이와 실제 렌더링 높이를 자동 검증합니다.
-
-            > **안내:** 이전 버전을 설치하셨던 경우 기존 앱을 삭제 후 `v1.0.2` APK를 새로 설치해 주세요.
+            ### v1.1.0 정식 Play 스토어 출시 준비 업데이트
+            - **①~⑤ 버튼별 개별 클릭 설정 완성:** 메인 화면과 플로팅 원형 버튼 탭 모두에서 버튼마다 **ON/OFF · 연타 횟수(1~50회) · 대기시간(ms) · 터치 유지시간(ms)**을 개별 설정하고 저장할 수 있습니다.
+            - **Google Play 심사 필수 요건 충족:** 접근성 설정 진입 전 **눈에 띄는 고지(Prominent Disclosure) 및 명시적 동의 팝업** 추가 + 공식 개인정보처리방침(`allpick.org/allpick-auto-clicker-privacy-policy/`) 앱 내 연결.
+            - **영구 서명 키 & AdMob 실광고 ID 지원:** Play 스토어 업로드용 `.aab` + 직접 설치용 `.apk` 동시 빌드, Robolectric 1.3배 큰 글꼴 무잘림 테스트 + `aapt2` + `apksigner` 검증 통과.
 
             ### 주요 기능
             - **최대 5개 오토 버튼 (`① ② ③ ④ ⑤`):** 드래그로 자유 배치 + 버튼 탭으로 개별 대기(ms)·터치 유지(ms) 설정

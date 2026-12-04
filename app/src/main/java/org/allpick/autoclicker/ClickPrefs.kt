@@ -10,6 +10,7 @@ data class TargetPoint(
     var y: Int,
     var delayMs: Long = 200L,
     var holdMs: Long = 45L,
+    var repeatCount: Int = 1,
     var enabled: Boolean = true
 )
 
@@ -26,6 +27,8 @@ object ClickPrefs {
     const val MAX_TARGETS = 5
     const val MIN_INTERVAL_MS = 40L
     const val MIN_HOLD_MS = 20L
+    const val MIN_REPEAT = 1
+    const val MAX_REPEAT = 50
 
     private const val PREF_NAME = "allpick_autoclicker_prefs"
     private const val KEY_SETTINGS = "settings_json"
@@ -79,6 +82,7 @@ object ClickPrefs {
                         y = o.optInt("y", 500 + i * 140),
                         delayMs = o.optLong("delayMs", 200L).coerceAtLeast(MIN_INTERVAL_MS),
                         holdMs = o.optLong("holdMs", 45L).coerceAtLeast(MIN_HOLD_MS),
+                        repeatCount = o.optInt("repeatCount", 1).coerceIn(MIN_REPEAT, MAX_REPEAT),
                         enabled = o.optBoolean("enabled", true)
                     )
                 )
@@ -86,6 +90,36 @@ object ClickPrefs {
         } catch (_: Exception) {
             // ignore corrupted data
         }
+        return list
+    }
+
+    fun ensureTargetCount(context: Context, count: Int): MutableList<TargetPoint> {
+        val clamped = count.coerceIn(1, MAX_TARGETS)
+        val settings = loadSettings(context)
+        val list = loadTargets(context)
+        val dm = context.resources.displayMetrics
+        val defaultX = (dm.widthPixels / 2 - (27 * dm.density).toInt()).coerceAtLeast(100)
+        val startY = (dm.heightPixels * 0.30f).toInt().coerceAtLeast(200)
+        val stepY = (74 * dm.density).toInt().coerceAtLeast(100)
+
+        while (list.size < clamped) {
+            val idx = list.size
+            list.add(
+                TargetPoint(
+                    id = idx + 1,
+                    x = defaultX,
+                    y = (startY + idx * stepY).coerceAtMost((dm.heightPixels - 160).coerceAtLeast(startY)),
+                    delayMs = settings.defaultIntervalMs,
+                    holdMs = settings.defaultHoldMs,
+                    repeatCount = 1,
+                    enabled = true
+                )
+            )
+        }
+        while (list.size > clamped) {
+            list.removeAt(list.lastIndex)
+        }
+        saveTargets(context, list)
         return list
     }
 
@@ -98,6 +132,7 @@ object ClickPrefs {
                 put("y", t.y)
                 put("delayMs", t.delayMs.coerceAtLeast(MIN_INTERVAL_MS))
                 put("holdMs", t.holdMs.coerceAtLeast(MIN_HOLD_MS))
+                put("repeatCount", t.repeatCount.coerceIn(MIN_REPEAT, MAX_REPEAT))
                 put("enabled", t.enabled)
             }
             arr.put(o)

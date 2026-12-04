@@ -24,6 +24,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -469,6 +470,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         try {
             windowManager.addView(view, params)
             if (targetsHidden) view.visibility = View.GONE
+            view.alpha = if (point.enabled) 0.96f else 0.30f
             targetHolders.add(holder)
             if (persist) persistTargets()
         } catch (_: Exception) {
@@ -488,6 +490,22 @@ class AutoClickAccessibilityService : AccessibilityService() {
         updateControlBarUi()
     }
 
+    fun syncTargetsFromPrefs() {
+        val saved = ClickPrefs.loadTargets(this)
+        if (saved.isEmpty() || targetHolders.isEmpty()) return
+        for (i in 0 until minOf(saved.size, targetHolders.size)) {
+            val src = saved[i]
+            val dst = targetHolders[i]
+            dst.point.delayMs = src.delayMs
+            dst.point.holdMs = src.holdMs
+            dst.point.repeatCount = src.repeatCount
+            dst.point.enabled = src.enabled
+            if (!isRunningNow) {
+                dst.view.alpha = if (src.enabled) 0.96f else 0.30f
+            }
+        }
+    }
+
     private fun showTargetConfigDialog(holder: TargetHolder) {
         val themedCtx = ContextThemeWrapper(this, R.style.Theme_AllpickAutoClicker)
         val container = LinearLayout(themedCtx).apply {
@@ -495,10 +513,29 @@ class AutoClickAccessibilityService : AccessibilityService() {
             setPadding(dp(20), dp(14), dp(20), dp(8))
         }
 
+        val chkEnabled = CheckBox(themedCtx).apply {
+            text = "이 버튼(#${holder.point.id}) 활성화 (체크 해제 시 건너뜀)"
+            isChecked = holder.point.enabled
+            setTextColor(Color.parseColor("#0F172A"))
+            textSize = 13.5f
+        }
+
+        val lblRepeat = TextView(themedCtx).apply {
+            text = "연속 클릭 횟수 (1~${ClickPrefs.MAX_REPEAT}회)"
+            textSize = 13f
+            setTextColor(Color.parseColor("#334155"))
+            setPadding(0, dp(10), 0, 0)
+        }
+        val edtRepeat = EditText(themedCtx).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+            setText(holder.point.repeatCount.toString())
+        }
+
         val lblDelay = TextView(themedCtx).apply {
             text = "클릭 후 다음 동작까지 대기 시간 (ms · 최소 ${ClickPrefs.MIN_INTERVAL_MS}ms)"
             textSize = 13f
             setTextColor(Color.parseColor("#334155"))
+            setPadding(0, dp(10), 0, 0)
         }
         val edtDelay = EditText(themedCtx).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
@@ -509,13 +546,16 @@ class AutoClickAccessibilityService : AccessibilityService() {
             text = "터치 유지 시간 (ms · 20~2000ms)"
             textSize = 13f
             setTextColor(Color.parseColor("#334155"))
-            setPadding(0, dp(12), 0, 0)
+            setPadding(0, dp(10), 0, 0)
         }
         val edtHold = EditText(themedCtx).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
             setText(holder.point.holdMs.toString())
         }
 
+        container.addView(chkEnabled)
+        container.addView(lblRepeat)
+        container.addView(edtRepeat)
         container.addView(lblDelay)
         container.addView(edtDelay)
         container.addView(lblHold)
@@ -525,14 +565,19 @@ class AutoClickAccessibilityService : AccessibilityService() {
             .setTitle("오토 버튼 #${holder.point.id} 개별 설정")
             .setView(container)
             .setPositiveButton("저장") { _, _ ->
+                val r = edtRepeat.text.toString().toIntOrNull() ?: holder.point.repeatCount
                 val d = edtDelay.text.toString().toLongOrNull() ?: holder.point.delayMs
                 val h = edtHold.text.toString().toLongOrNull() ?: holder.point.holdMs
+                holder.point.enabled = chkEnabled.isChecked
+                holder.point.repeatCount = r.coerceIn(ClickPrefs.MIN_REPEAT, ClickPrefs.MAX_REPEAT)
                 holder.point.delayMs = d.coerceIn(ClickPrefs.MIN_INTERVAL_MS, 600_000L)
                 holder.point.holdMs = h.coerceIn(ClickPrefs.MIN_HOLD_MS, 2_000L)
+                holder.view.alpha = if (holder.point.enabled) 0.96f else 0.30f
                 persistTargets()
+                notifyStateChanged()
                 Toast.makeText(
                     this,
-                    "#${holder.point.id} 저장됨 (대기 ${holder.point.delayMs}ms / 유지 ${holder.point.holdMs}ms)",
+                    "#${holder.point.id} 저장됨 (${if (holder.point.enabled) "ON" else "OFF"} · ${holder.point.repeatCount}회 · 대기 ${holder.point.delayMs}ms)",
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -543,14 +588,15 @@ class AutoClickAccessibilityService : AccessibilityService() {
             dialog.window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
             dialog.show()
         } catch (_: Exception) {
-            Toast.makeText(this, "설정 창을 열 수 없습니다. 메인 앱에서 기본 간격을 변경해 주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "설정 창을 열 수 없습니다. 메인 앱에서 버튼별 설정을 변경해 주세요.", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun startClicking() {
         if (isRunningNow) return
-        if (targetHolders.isEmpty()) {
-            Toast.makeText(this, "실행할 오토 버튼이 없습니다.", Toast.LENGTH_SHORT).show()
+        val enabledCount = targetHolders.count { it.point.enabled }
+        if (targetHolders.isEmpty() || enabledCount == 0) {
+            Toast.makeText(this, "활성화된 오토 버튼이 없습니다. 최소 1개 버튼을 켜주세요.", Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -573,36 +619,45 @@ class AutoClickAccessibilityService : AccessibilityService() {
         clickJob = serviceScope.launch {
             val loc = IntArray(2)
             while (isActive && isRunningNow) {
-                val snapshot = targetHolders.toList()
+                val snapshot = targetHolders.filter { it.point.enabled }
+                if (snapshot.isEmpty()) {
+                    stopClicking(triggerAd = false)
+                    break
+                }
                 for (holder in snapshot) {
                     if (!isActive || !isRunningNow) break
 
-                    // Measure exact physical screen coordinate of bubble center!
-                    holder.view.getLocationOnScreen(loc)
-                    var tapX = loc[0] + holder.view.width / 2f
-                    var tapY = loc[1] + holder.view.height / 2f
+                    val repeats = holder.point.repeatCount.coerceIn(ClickPrefs.MIN_REPEAT, ClickPrefs.MAX_REPEAT)
+                    for (r in 0 until repeats) {
+                        if (!isActive || !isRunningNow) break
 
-                    if (settings.jitterPx > 0) {
-                        tapX += Random.nextInt(-settings.jitterPx, settings.jitterPx + 1)
-                        tapY += Random.nextInt(-settings.jitterPx, settings.jitterPx + 1)
+                        // Measure exact physical screen coordinate of bubble center!
+                        holder.view.getLocationOnScreen(loc)
+                        var tapX = loc[0] + holder.view.width / 2f
+                        var tapY = loc[1] + holder.view.height / 2f
+
+                        if (settings.jitterPx > 0) {
+                            tapX += Random.nextInt(-settings.jitterPx, settings.jitterPx + 1)
+                            tapY += Random.nextInt(-settings.jitterPx, settings.jitterPx + 1)
+                        }
+                        tapX = tapX.coerceIn(1f, maxX)
+                        tapY = tapY.coerceIn(1f, maxY)
+
+                        holder.view.isFiring = true
+                        dispatchTapSuspend(tapX, tapY, holder.point.holdMs)
+                        holder.view.isFiring = false
+
+                        sessionClickCount++
+
+                        if (!isActive || !isRunningNow) break
+
+                        var waitMs = holder.point.delayMs.coerceAtLeast(ClickPrefs.MIN_INTERVAL_MS)
+                        if (settings.jitterMs > 0L) {
+                            val delta = Random.nextLong(-settings.jitterMs, settings.jitterMs + 1L)
+                            waitMs = (waitMs + delta).coerceAtLeast(ClickPrefs.MIN_INTERVAL_MS)
+                        }
+                        delay(waitMs)
                     }
-                    tapX = tapX.coerceIn(1f, maxX)
-                    tapY = tapY.coerceIn(1f, maxY)
-
-                    holder.view.isFiring = true
-                    dispatchTapSuspend(tapX, tapY, holder.point.holdMs)
-                    holder.view.isFiring = false
-
-                    sessionClickCount++
-
-                    if (!isActive || !isRunningNow) break
-
-                    var waitMs = holder.point.delayMs.coerceAtLeast(ClickPrefs.MIN_INTERVAL_MS)
-                    if (settings.jitterMs > 0L) {
-                        val delta = Random.nextLong(-settings.jitterMs, settings.jitterMs + 1L)
-                        waitMs = (waitMs + delta).coerceAtLeast(ClickPrefs.MIN_INTERVAL_MS)
-                    }
-                    delay(waitMs)
                 }
 
                 totalCycleCount++
@@ -646,6 +701,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
         for (h in targetHolders) {
             h.view.visibility = View.VISIBLE
             h.view.isPassThrough = passThrough
+            if (!passThrough && !h.point.enabled) {
+                h.view.alpha = 0.30f
+            }
             h.params.flags = if (passThrough) {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                     WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or

@@ -4,4 +4,8 @@ app/build/
 local.properties
 *.jks
 *.keystore
+*.p12
+*.pem
+*.key
+keystore-backup/
 release-assets/
