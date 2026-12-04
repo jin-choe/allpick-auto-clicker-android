@@ -108,6 +108,7 @@ class MainActivity : AppCompatActivity() {
         bindListeners()
         setupBannerAd()
         AdManager.preloadInterstitial(this)
+        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     private fun applySystemBarInsets() {
