@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -24,6 +25,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvPermissionStatus: TextView
     private lateinit var btnOpenAccessibility: Button
+    private lateinit var layoutRestrictedGuide: LinearLayout
+    private lateinit var btnOpenAppDetails: Button
     private lateinit var btnToggleOverlay: Button
     private lateinit var countButtons: List<Button>
 
@@ -48,6 +51,8 @@ class MainActivity : AppCompatActivity() {
 
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         btnOpenAccessibility = findViewById(R.id.btnOpenAccessibility)
+        layoutRestrictedGuide = findViewById(R.id.layoutRestrictedGuide)
+        btnOpenAppDetails = findViewById(R.id.btnOpenAppDetails)
         btnToggleOverlay = findViewById(R.id.btnToggleOverlay)
         countButtons = listOf(
             findViewById(R.id.btnCount1),
@@ -144,6 +149,27 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        btnOpenAppDetails.setOnClickListener {
+            try {
+                val intent = Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", packageName, null)
+                )
+                startActivity(intent)
+                Toast.makeText(
+                    this,
+                    "우측 상단 ⋮ (점 3개) → [제한된 설정 허용]을 누른 뒤 접근성을 켜주세요.",
+                    Toast.LENGTH_LONG
+                ).show()
+            } catch (_: Exception) {
+                Toast.makeText(
+                    this,
+                    "설정 → 애플리케이션 → Allpick 오토 클릭커 → 우측 상단 ⋮ → 제한된 설정 허용",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
         countButtons.forEachIndexed { idx, btn ->
             btn.setOnClickListener {
                 selectedTargetCount = idx + 1
@@ -182,11 +208,11 @@ class MainActivity : AppCompatActivity() {
 
         btnTestTarget.setOnClickListener {
             testClickCount++
-            btnTestTarget.text = "여기에 타겟을 올려 테스트 (누적 ${testClickCount}회)"
+            btnTestTarget.text = "여기에 타겟을 올려 테스트\n누적 ${testClickCount}회 (길게 누르면 초기화)"
         }
         btnTestTarget.setOnLongClickListener {
             testClickCount = 0
-            btnTestTarget.text = "여기에 타겟을 올려 테스트 (누적 0회)"
+            btnTestTarget.text = "여기에 타겟을 올려 테스트\n누적 0회 (길게 누르면 초기화)"
             true
         }
 
@@ -262,11 +288,13 @@ class MainActivity : AppCompatActivity() {
             tvPermissionStatus.setTextColor(Color.parseColor("#059669"))
             btnOpenAccessibility.text = "접근성 설정 다시 확인"
             btnOpenAccessibility.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
+            layoutRestrictedGuide.visibility = View.GONE
         } else {
             tvPermissionStatus.text = "● 권한 필요"
             tvPermissionStatus.setTextColor(Color.parseColor("#E11D48"))
             btnOpenAccessibility.text = "접근성 권한 설정 열기"
             btnOpenAccessibility.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D97706"))
+            layoutRestrictedGuide.visibility = View.VISIBLE
         }
 
         if (AutoClickAccessibilityService.isOverlayVisibleNow) {

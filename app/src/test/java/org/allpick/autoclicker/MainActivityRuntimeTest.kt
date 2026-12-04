@@ -3,6 +3,8 @@ package org.allpick.autoclicker
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
@@ -15,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = AllpickApp::class)
+@Config(sdk = [34], application = AllpickApp::class, qualifiers = "w360dp-h800dp-xhdpi-fontscale130")
 class MainActivityRuntimeTest {
 
     @Test
@@ -42,7 +44,7 @@ class MainActivityRuntimeTest {
     }
 
     @Test
-    fun mainActivityLaunchesAndHandlesAllFiveTargetButtonsWithoutCrash() {
+    fun mainActivityLaunchesAndNoButtonClipsTextEvenAtLargeFontScale() {
         val controller = Robolectric.buildActivity(MainActivity::class.java)
             .create()
             .start()
@@ -50,13 +52,44 @@ class MainActivityRuntimeTest {
             .visible()
         val activity = controller.get()
 
+        val btnOpenAppDetails = activity.findViewById<Button>(R.id.btnOpenAppDetails)
         val btnCount5 = activity.findViewById<Button>(R.id.btnCount5)
+        val btnToggle = activity.findViewById<Button>(R.id.btnToggleOverlay)
         val btnSave = activity.findViewById<Button>(R.id.btnSaveSettings)
         val btnTest = activity.findViewById<Button>(R.id.btnTestTarget)
 
+        assertNotNull("Restricted-settings shortcut button must exist", btnOpenAppDetails)
         assertNotNull(btnCount5)
+        assertNotNull(btnToggle)
         assertNotNull(btnSave)
         assertNotNull(btnTest)
+
+        // Force full measure & layout at 360dp width (720px @ xhdpi) with 1.3x font scale
+        val root = activity.findViewById<ViewGroup>(android.R.id.content)
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
+        val heightSpec = View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY)
+        root.measure(widthSpec, heightSpec)
+        root.layout(0, 0, 720, 1600)
+
+        val allButtons = mutableListOf<Button>()
+        collectButtons(root, allButtons)
+        assertTrue("Expected at least 9 buttons in MainActivity", allButtons.size >= 9)
+
+        for (btn in allButtons) {
+            assertEquals(
+                "Button '${btn.text}' must use WRAP_CONTENT height to prevent vertical text clipping",
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                btn.layoutParams.height
+            )
+            val textLayout = btn.layout
+            if (textLayout != null) {
+                val neededHeight = textLayout.height + btn.totalPaddingTop + btn.totalPaddingBottom
+                assertTrue(
+                    "Button '${btn.text}' clipped vertically! measuredHeight=${btn.measuredHeight} < neededHeight=$neededHeight",
+                    btn.measuredHeight >= neededHeight
+                )
+            }
+        }
 
         btnCount5.performClick()
         btnSave.performClick()
@@ -64,7 +97,7 @@ class MainActivityRuntimeTest {
         btnTest.performClick()
         btnTest.performClick()
 
-        assertTrue(btnTest.text.toString().contains("3회"))
+        assertTrue(btnTest.text.toString().contains("누적 3회"))
 
         controller.pause().stop().destroy()
     }
@@ -94,6 +127,17 @@ class MainActivityRuntimeTest {
             view.isFiring = (i % 2 == 0)
             view.isPassThrough = (i == 5)
             view.draw(canvas)
+        }
+    }
+
+    private fun collectButtons(parent: ViewGroup, out: MutableList<Button>) {
+        for (i in 0 until parent.childCount) {
+            val child = parent.getChildAt(i)
+            if (child is Button) {
+                out.add(child)
+            } else if (child is ViewGroup) {
+                collectButtons(child, out)
+            }
         }
     }
 }
