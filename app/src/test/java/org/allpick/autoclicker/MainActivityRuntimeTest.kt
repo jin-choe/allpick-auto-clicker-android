@@ -14,10 +14,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = AllpickApp::class, qualifiers = "w360dp-h800dp-xhdpi-fontscale130")
+@Config(sdk = [34], application = AllpickApp::class, qualifiers = "w360dp-h800dp-xhdpi")
 class MainActivityRuntimeTest {
 
     @Test
@@ -45,6 +46,7 @@ class MainActivityRuntimeTest {
 
     @Test
     fun mainActivityLaunchesAndNoButtonClipsTextEvenAtLargeFontScale() {
+        RuntimeEnvironment.setFontScale(1.3f)
         val controller = Robolectric.buildActivity(MainActivity::class.java)
             .create()
             .start()
