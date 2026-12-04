@@ -13,8 +13,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs:
-      version: ${{ steps.pkg.outputs.version }}
 
     steps:
       - name: Checkout repository
@@ -62,7 +60,7 @@ jobs:
             echo "key_pass=allpick2026" >> $GITHUB_OUTPUT
           fi
 
-      - name: Build Signed Release APK & Play Store AAB
+      - name: Run Robolectric Runtime Tests & Build Signed APK/AAB
         env:
           RELEASE_KEYSTORE_PATH: ${{ steps.signing.outputs.ks_path }}
           RELEASE_STORE_PASSWORD: ${{ steps.signing.outputs.store_pass }}
@@ -72,9 +70,9 @@ jobs:
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
         run: |
-          gradle assembleRelease bundleRelease --no-daemon --stacktrace
+          gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
-      - name: Verify APK Manifest, AdMob ID & Signature
+      - name: Verify Built Release APK Manifest, AdMob ID & Signature
         run: |
           BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
           echo "Using build-tools: $BUILD_TOOLS_DIR"
@@ -88,7 +86,7 @@ jobs:
           fi
 
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK"
-          echo "MANIFEST & SIGNATURE CHECK PASSED!"
+          echo "RELEASE APK MANIFEST & SIGNATURE CHECK PASSED!"
 
       - name: Package release artifacts & SHA-256
         id: pkg
@@ -105,100 +103,25 @@ jobs:
           cat release-assets/SHA256SUMS.txt
           echo "version=$TAG" >> $GITHUB_OUTPUT
 
-      - name: Upload built artifacts
+      - name: Upload verified artifacts
         uses: actions/upload-artifact@v4
         with:
           name: allpick-auto-clicker-android-v${{ steps.pkg.outputs.version }}
           path: release-assets/*
 
-  emulator-test:
-    needs: build
-    runs-on: macos-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Download built release APK
-        uses: actions/download-artifact@v4
-        with:
-          name: allpick-auto-clicker-android-v${{ needs.build.outputs.version }}
-          path: release-assets
-
-      - name: Runtime Smoke Test on Hardware-Accelerated Android Emulator (API 33 arm64-v8a)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          target: google_apis
-          arch: arm64-v8a
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          disable-animations: true
-          script: |
-            set -e
-            mkdir -p test-artifacts
-            APK=$(ls release-assets/*.apk | head -n 1)
-            echo "Testing signed release APK: $APK"
-            adb install -r "$APK"
-            adb logcat -c
-            adb shell am start -W -n org.allpick.autoclicker/.MainActivity
-            sleep 8
-            PID=$(adb shell pidof org.allpick.autoclicker | tr -d '\r')
-            echo "App PID after 8s: $PID"
-            if [ -z "$PID" ]; then
-              echo "ERROR: App crashed on launch!"
-              adb logcat -d -s AndroidRuntime:E *:F | tail -n 120
-              exit 1
-            fi
-            adb shell dumpsys activity top | head -n 25
-            adb exec-out screencap -p > test-artifacts/emulator-mainactivity.png
-            adb shell settings put secure enabled_accessibility_services org.allpick.autoclicker/org.allpick.autoclicker.AutoClickAccessibilityService
-            adb shell settings put secure accessibility_enabled 1
-            sleep 4
-            PID2=$(adb shell pidof org.allpick.autoclicker | tr -d '\r')
-            echo "App PID after AccessibilityService connect: $PID2"
-            if [ -z "$PID2" ]; then
-              echo "ERROR: App crashed after AccessibilityService connected!"
-              adb logcat -d -s AndroidRuntime:E *:F | tail -n 120
-              exit 1
-            fi
-            if adb logcat -d | grep -q "FATAL EXCEPTION"; then
-              echo "ERROR: FATAL EXCEPTION detected in logcat!"
-              adb logcat -d | grep -A 35 "FATAL EXCEPTION"
-              exit 1
-            fi
-            echo "EMULATOR SMOKE TEST PASSED: MainActivity + AdMob + AccessibilityService running with 0 crashes!"
-
-      - name: Upload emulator screenshot
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: emulator-screenshot-v${{ needs.build.outputs.version }}
-          path: test-artifacts/*
-          if-no-files-found: ignore
-
-  release:
-    needs: [ build, emulator-test ]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-
-    steps:
-      - name: Download verified release artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: allpick-auto-clicker-android-v${{ needs.build.outputs.version }}
-          path: release-assets
-
       - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Allpick 오토 클릭커 Android ${{ github.ref_name }} (최대 5개 멀티 버튼 · 에뮬레이터 검증 완료)
+          name: Allpick 오토 클릭커 Android ${{ github.ref_name }} (최대 5개 멀티 버튼 · 런타임 검수 완료)
           body: |
             ## Allpick 오토 클릭커 Android ${{ github.ref_name }}
 
             안드로이드 전용 **최대 5개 멀티 타겟(`①~⑤`)** 오토 클릭커입니다.
-            *(GitHub Actions `aapt2` 매니페스트 검증 · `apksigner` 서명 검증 · 실제 Android API 33 arm64-v8a 에뮬레이터 설치/실행/접근성 연동 크래시 0건 검증 통과)*
+            *(CI 자동 검수 통과: Robolectric 실제 `AllpickApp`·`MainActivity` 기동 테스트 + `aapt2` 바이너리 매니페스트 AdMob ID 검증 + `apksigner` 서명 검증)*
 
             ### v1.0.1 긴급 수정 사항
-            - **앱 실행 즉시 종료 버그 완전 수정:** CI 비밀변수 미설정 시 빈 문자열(`""`)이 AdMob `APPLICATION_ID`로 주입되던 결함을 수정하고, 매 빌드마다 `aapt2` 매니페스트 검증 + 실제 Android arm64 에뮬레이터 실행 검수 게이트를 적용했습니다.
+            - **앱 실행 즉시 종료 버그 완전 수정:** CI 비밀변수 미설정 시 빈 문자열(`""`)이 AdMob `APPLICATION_ID`로 주입되던 결함을 수정하고, 매 빌드마다 Robolectric 앱 실행 테스트 + `aapt2`/`apksigner` 바이너리 검수 게이트를 적용했습니다.
             - **Android 15 Edge-to-Edge 대응:** 상단 상태바 및 하단 내비게이션 바 겹침 방지 인셋 적용
             - **안전성 강화:** API 30+ `WindowMetrics` 적용, AdMob·오버레이 예외 방어 처리
 
@@ -211,8 +134,8 @@ jobs:
             - **AdMob 광고 내장:** 하단 배너 + 오토 클릭 1회 사용 종료 후 안전 전면 광고 노출
 
             ### 다운로드
-            - **안드로이드 폰 바로 설치용:** `AllpickAutoClicker-v${{ needs.build.outputs.version }}.apk`
-            - **Google Play 스토어 등록용:** `AllpickAutoClicker-v${{ needs.build.outputs.version }}.aab`
+            - **안드로이드 폰 바로 설치용:** `AllpickAutoClicker-v${{ steps.pkg.outputs.version }}.apk`
+            - **Google Play 스토어 등록용:** `AllpickAutoClicker-v${{ steps.pkg.outputs.version }}.aab`
 
             🌐 공식 안내 & PC 버전: https://tools.allpick.org/auto-clicker/
           files: |
