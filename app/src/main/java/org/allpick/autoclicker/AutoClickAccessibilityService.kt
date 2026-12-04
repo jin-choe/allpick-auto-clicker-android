@@ -173,6 +173,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
     }
 
     fun showOverlay(requestedCount: Int = -1) {
+        if (instance == null) return
         if (!::windowManager.isInitialized) {
             windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         }
@@ -183,13 +184,20 @@ class AutoClickAccessibilityService : AccessibilityService() {
             return
         }
 
-        buildControlBar()
+        if (!buildControlBar()) {
+            Toast.makeText(
+                this,
+                "오버레이를 표시할 수 없습니다. 접근성 권한을 다시 켜주세요.",
+                Toast.LENGTH_LONG
+            ).show()
+            return
+        }
 
         val savedTargets = ClickPrefs.loadTargets(this)
         val settings = ClickPrefs.loadSettings(this)
-        val dm = getScreenMetrics()
-        val centerX = dm.widthPixels / 2 - dp(27)
-        val startY = (dm.heightPixels * 0.30f).toInt()
+        val (screenW, screenH) = getScreenSize()
+        val centerX = screenW / 2 - dp(27)
+        val startY = (screenH * 0.30f).toInt()
 
         if (savedTargets.isNotEmpty()) {
             savedTargets.take(ClickPrefs.MAX_TARGETS).forEach { pt ->
@@ -202,7 +210,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
                     TargetPoint(
                         id = i + 1,
                         x = centerX,
-                        y = (startY + i * dp(74)).coerceAtMost(dm.heightPixels - dp(120)),
+                        y = (startY + i * dp(74)).coerceAtMost(screenH - dp(120)),
                         delayMs = settings.defaultIntervalMs,
                         holdMs = settings.defaultHoldMs,
                         enabled = true
@@ -263,7 +271,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         updateControlBarUi()
     }
 
-    private fun buildControlBar() {
+    private fun buildControlBar(): Boolean {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -361,9 +369,14 @@ class AutoClickAccessibilityService : AccessibilityService() {
         // Enable dragging the whole control bar via the top handle
         attachDragListener(handle, panel, params, onTap = null, onDragEnd = null)
 
-        windowManager.addView(panel, params)
-        controlBarView = panel
-        controlBarParams = params
+        return try {
+            windowManager.addView(panel, params)
+            controlBarView = panel
+            controlBarParams = params
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun makeCircleButton(label: String, hexColor: String, onClick: () -> Unit): TextView {
@@ -401,12 +414,12 @@ class AutoClickAccessibilityService : AccessibilityService() {
         }
 
         val settings = ClickPrefs.loadSettings(this)
-        val dm = getScreenMetrics()
+        val (screenW, screenH) = getScreenSize()
         val idx = targetHolders.size
-        val baseX = (dm.widthPixels / 2 - dp(27) + (idx - 2) * dp(18))
-            .coerceIn(dp(64), dm.widthPixels - dp(64))
-        val baseY = ((dm.heightPixels * 0.28f).toInt() + idx * dp(74))
-            .coerceIn(dp(80), dm.heightPixels - dp(120))
+        val baseX = (screenW / 2 - dp(27) + (idx - 2) * dp(18))
+            .coerceIn(dp(64), (screenW - dp(64)).coerceAtLeast(dp(64)))
+        val baseY = ((screenH * 0.28f).toInt() + idx * dp(74))
+            .coerceIn(dp(80), (screenH - dp(120)).coerceAtLeast(dp(80)))
 
         val pt = TargetPoint(
             id = idx + 1,
@@ -453,10 +466,13 @@ class AutoClickAccessibilityService : AccessibilityService() {
             }
         )
 
-        windowManager.addView(view, params)
-        if (targetsHidden) view.visibility = View.GONE
-        targetHolders.add(holder)
-        if (persist) persistTargets()
+        try {
+            windowManager.addView(view, params)
+            if (targetsHidden) view.visibility = View.GONE
+            targetHolders.add(holder)
+            if (persist) persistTargets()
+        } catch (_: Exception) {
+        }
     }
 
     private fun removeLastTarget(showToastOnMin: Boolean) {
@@ -523,8 +539,12 @@ class AutoClickAccessibilityService : AccessibilityService() {
             .setNegativeButton("취소", null)
             .create()
 
-        dialog.window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
-        dialog.show()
+        try {
+            dialog.window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
+            dialog.show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "설정 창을 열 수 없습니다. 메인 앱에서 기본 간격을 변경해 주세요.", Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun startClicking() {
@@ -546,9 +566,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
         notifyStateChanged()
 
         val settings = ClickPrefs.loadSettings(this)
-        val dm = getScreenMetrics()
-        val maxX = (dm.widthPixels - 2).coerceAtLeast(1).toFloat()
-        val maxY = (dm.heightPixels - 2).coerceAtLeast(1).toFloat()
+        val (screenW, screenH) = getScreenSize()
+        val maxX = (screenW - 2).coerceAtLeast(1).toFloat()
+        val maxY = (screenH - 2).coerceAtLeast(1).toFloat()
 
         clickJob = serviceScope.launch {
             val loc = IntArray(2)
@@ -751,11 +771,21 @@ class AutoClickAccessibilityService : AccessibilityService() {
         }
     }
 
-    private fun getScreenMetrics(): DisplayMetrics {
-        val dm = DisplayMetrics()
-        @Suppress("DEPRECATION")
-        windowManager.defaultDisplay.getRealMetrics(dm)
-        return dm
+    private fun getScreenSize(): Pair<Int, Int> {
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val bounds = windowManager.currentWindowMetrics.bounds
+                Pair(bounds.width().coerceAtLeast(320), bounds.height().coerceAtLeast(480))
+            } else {
+                val dm = DisplayMetrics()
+                @Suppress("DEPRECATION")
+                windowManager.defaultDisplay.getRealMetrics(dm)
+                Pair(dm.widthPixels.coerceAtLeast(320), dm.heightPixels.coerceAtLeast(480))
+            }
+        } catch (_: Exception) {
+            val dm = resources.displayMetrics
+            Pair(dm.widthPixels.coerceAtLeast(320), dm.heightPixels.coerceAtLeast(480))
+        }
     }
 
     private fun dp(value: Int): Int =

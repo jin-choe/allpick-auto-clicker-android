@@ -13,8 +13,12 @@ class AllpickApp : Application() {
     override fun onCreate() {
         super.onCreate()
         appScope.launch {
-            MobileAds.initialize(this@AllpickApp) {
-                AdManager.preloadInterstitial(this@AllpickApp)
+            try {
+                MobileAds.initialize(this@AllpickApp) {
+                    AdManager.preloadInterstitial(this@AllpickApp)
+                }
+            } catch (_: Throwable) {
+                // Never crash app startup if Play Services / WebView is temporarily unavailable
             }
         }
     }

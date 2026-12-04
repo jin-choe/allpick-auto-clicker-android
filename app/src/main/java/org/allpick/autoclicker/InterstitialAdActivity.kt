@@ -27,6 +27,7 @@ class InterstitialAdActivity : AppCompatActivity() {
         AdManager.showInActivity(this) {
             if (!isFinishing && !isDestroyed) {
                 finish()
+                @Suppress("DEPRECATION")
                 overridePendingTransition(0, 0)
             }
         }

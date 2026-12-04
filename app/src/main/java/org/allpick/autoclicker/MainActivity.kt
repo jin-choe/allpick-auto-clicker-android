@@ -10,9 +10,12 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -65,10 +68,33 @@ class MainActivity : AppCompatActivity() {
         tvWebsiteLink = findViewById(R.id.tvWebsiteLink)
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
+        applySystemBarInsets()
         loadInitialState()
         bindListeners()
         setupBannerAd()
         AdManager.preloadInterstitial(this)
+    }
+
+    private fun applySystemBarInsets() {
+        val header = findViewById<LinearLayout>(R.id.headerContainer)
+        val headerBaseTop = header.paddingTop
+        val bannerBaseBottom = adBannerContainer.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(window.decorView.rootView) { _, insets ->
+            val sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            header.setPadding(
+                header.paddingLeft,
+                headerBaseTop + sysBars.top,
+                header.paddingRight,
+                header.paddingBottom
+            )
+            adBannerContainer.setPadding(
+                adBannerContainer.paddingLeft,
+                adBannerContainer.paddingTop,
+                adBannerContainer.paddingRight,
+                bannerBaseBottom + sysBars.bottom
+            )
+            insets
+        }
     }
 
     override fun onResume() {
@@ -272,27 +298,30 @@ class MainActivity : AppCompatActivity() {
             }
             return
         }
-        val intent = Intent(this, AutoClickAccessibilityService::class.java).apply {
-            this.action = action
-            if (initialCount > 0) {
-                putExtra(AutoClickAccessibilityService.EXTRA_INITIAL_COUNT, initialCount)
-            }
-        }
+        Toast.makeText(
+            this,
+            "접근성 서비스가 연결되지 않았습니다. 접근성 설정에서 Allpick 오토 클릭커를 껐다가 다시 켜주세요.",
+            Toast.LENGTH_LONG
+        ).show()
         try {
-            startService(intent)
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         } catch (_: Exception) {
-            Toast.makeText(this, "접근성 서비스를 다시 켜주세요.", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun setupBannerAd() {
-        val adView = AdView(this).apply {
-            adUnitId = BuildConfig.ADMOB_BANNER_ID
-            setAdSize(AdSize.BANNER)
+        if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        try {
+            val adView = AdView(this).apply {
+                adUnitId = BuildConfig.ADMOB_BANNER_ID
+                setAdSize(AdSize.BANNER)
+            }
+            adBannerContainer.removeAllViews()
+            adBannerContainer.addView(adView)
+            adView.loadAd(AdRequest.Builder().build())
+            bannerAdView = adView
+        } catch (_: Throwable) {
+            // Keep UI usable even if AdMob/WebView fails on a restricted device
         }
-        adBannerContainer.removeAllViews()
-        adBannerContainer.addView(adView)
-        adView.loadAd(AdRequest.Builder().build())
-        bannerAdView = adView
     }
 }

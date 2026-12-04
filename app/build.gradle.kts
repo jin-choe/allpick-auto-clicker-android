@@ -11,23 +11,31 @@ android {
         applicationId = "org.allpick.autoclicker"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         // Google official AdMob test IDs by default.
-        // Replace with your real AdMob App ID & Ad Unit IDs before Play Store production release.
-        manifestPlaceholders["ADMOB_APP_ID"] =
-            System.getenv("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
-        buildConfigField(
-            "String",
-            "ADMOB_BANNER_ID",
-            "\"${System.getenv("ADMOB_BANNER_ID") ?: "ca-app-pub-3940256099942544/6300978111"}\""
-        )
-        buildConfigField(
-            "String",
-            "ADMOB_INTERSTITIAL_ID",
-            "\"${System.getenv("ADMOB_INTERSTITIAL_ID") ?: "ca-app-pub-3940256099942544/1033173712"}\""
-        )
+        // Note: GitHub Actions passes empty string "" for unset secrets, so treat blank as unset!
+        val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }
+            ?: "ca-app-pub-3940256099942544~3347511713"
+        val admobBannerId = System.getenv("ADMOB_BANNER_ID")?.trim().takeUnless { it.isNullOrEmpty() }
+            ?: "ca-app-pub-3940256099942544/6300978111"
+        val admobInterstitialId = System.getenv("ADMOB_INTERSTITIAL_ID")?.trim().takeUnless { it.isNullOrEmpty() }
+            ?: "ca-app-pub-3940256099942544/1033173712"
+
+        require(admobAppId.startsWith("ca-app-pub-")) {
+            "Invalid ADMOB_APP_ID ('$admobAppId'). Must start with ca-app-pub-."
+        }
+        require(admobBannerId.startsWith("ca-app-pub-")) {
+            "Invalid ADMOB_BANNER_ID ('$admobBannerId'). Must start with ca-app-pub-."
+        }
+        require(admobInterstitialId.startsWith("ca-app-pub-")) {
+            "Invalid ADMOB_INTERSTITIAL_ID ('$admobInterstitialId'). Must start with ca-app-pub-."
+        }
+
+        manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
     }
 
     signingConfigs {

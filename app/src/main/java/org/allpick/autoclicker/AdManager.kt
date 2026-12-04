@@ -33,34 +33,40 @@ object AdManager {
     private var retryCount = 0
 
     fun preloadInterstitial(context: Context) {
+        if (BuildConfig.ADMOB_INTERSTITIAL_ID.isBlank()) return
         val appCtx = context.applicationContext
         mainHandler.post {
             if (isLoading || interstitialAd != null) return@post
             isLoading = true
 
-            val request = AdRequest.Builder().build()
-            InterstitialAd.load(
-                appCtx,
-                BuildConfig.ADMOB_INTERSTITIAL_ID,
-                request,
-                object : InterstitialAdLoadCallback() {
-                    override fun onAdLoaded(ad: InterstitialAd) {
-                        isLoading = false
-                        retryCount = 0
-                        interstitialAd = ad
-                    }
+            try {
+                val request = AdRequest.Builder().build()
+                InterstitialAd.load(
+                    appCtx,
+                    BuildConfig.ADMOB_INTERSTITIAL_ID,
+                    request,
+                    object : InterstitialAdLoadCallback() {
+                        override fun onAdLoaded(ad: InterstitialAd) {
+                            isLoading = false
+                            retryCount = 0
+                            interstitialAd = ad
+                        }
 
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        isLoading = false
-                        interstitialAd = null
-                        if (retryCount < 3) {
-                            retryCount++
-                            val delayMs = 15_000L * retryCount
-                            mainHandler.postDelayed({ preloadInterstitial(appCtx) }, delayMs)
+                        override fun onAdFailedToLoad(error: LoadAdError) {
+                            isLoading = false
+                            interstitialAd = null
+                            if (retryCount < 3) {
+                                retryCount++
+                                val delayMs = 15_000L * retryCount
+                                mainHandler.postDelayed({ preloadInterstitial(appCtx) }, delayMs)
+                            }
                         }
                     }
-                }
-            )
+                )
+            } catch (_: Throwable) {
+                isLoading = false
+                interstitialAd = null
+            }
         }
     }
 
@@ -119,6 +125,11 @@ object AdManager {
                 onFinished()
             }
         }
-        ad.show(activity)
+        try {
+            ad.show(activity)
+        } catch (_: Throwable) {
+            preloadInterstitial(activity.applicationContext)
+            onFinished()
+        }
     }
 }
