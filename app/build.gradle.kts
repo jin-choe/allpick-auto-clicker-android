@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "org.allpick.autoclicker"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "org.allpick.autoclicker"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 4
-        versionName = "1.1.0"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.1.1"
 
         // Google official AdMob test IDs by default.
         // Note: GitHub Actions passes empty string "" for unset secrets, so treat blank as unset!

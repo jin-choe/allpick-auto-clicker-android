@@ -9,3 +9,5 @@ local.properties
 *.key
 keystore-backup/
 release-assets/
+*.aab
+*.apk
