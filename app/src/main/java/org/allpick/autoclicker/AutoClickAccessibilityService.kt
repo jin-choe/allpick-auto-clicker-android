@@ -15,6 +15,7 @@ import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.text.InputType
 import android.util.DisplayMetrics
 import android.view.ContextThemeWrapper
@@ -272,6 +273,19 @@ class AutoClickAccessibilityService : AccessibilityService() {
         updateControlBarUi()
     }
 
+    /**
+     * Uses TYPE_APPLICATION_OVERLAY when 'Display over other apps' is granted so screen recorders
+     * (including Samsung One UI MediaProjection) capture the floating bar & ①~⑤ targets cleanly.
+     * Falls back seamlessly to TYPE_ACCESSIBILITY_OVERLAY with zero extra permission required.
+     */
+    private fun resolveOverlayWindowType(): Int {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && Settings.canDrawOverlays(this)) {
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        } else {
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+        }
+    }
+
     private fun buildControlBar(): Boolean {
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -357,7 +371,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            resolveOverlayWindowType(),
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
@@ -376,7 +390,15 @@ class AutoClickAccessibilityService : AccessibilityService() {
             controlBarParams = params
             true
         } catch (_: Exception) {
-            false
+            try {
+                params.type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+                windowManager.addView(panel, params)
+                controlBarView = panel
+                controlBarParams = params
+                true
+            } catch (_: Exception) {
+                false
+            }
         }
     }
 
@@ -440,7 +462,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         val params = WindowManager.LayoutParams(
             sizePx,
             sizePx,
-            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            resolveOverlayWindowType(),
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
@@ -585,7 +607,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
             .create()
 
         try {
-            dialog.window?.setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY)
+            dialog.window?.setType(resolveOverlayWindowType())
             dialog.show()
         } catch (_: Exception) {
             Toast.makeText(this, "설정 창을 열 수 없습니다. 메인 앱에서 버튼별 설정을 변경해 주세요.", Toast.LENGTH_SHORT).show()

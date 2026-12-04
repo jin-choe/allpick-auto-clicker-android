@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
@@ -45,6 +46,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnOpenAccessibility: Button
     private lateinit var layoutRestrictedGuide: LinearLayout
     private lateinit var btnOpenAppDetails: Button
+    private lateinit var btnOverlayCompat: Button
     private lateinit var btnToggleOverlay: Button
     private lateinit var countButtons: List<Button>
     private lateinit var perButtonContainer: LinearLayout
@@ -76,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         btnOpenAccessibility = findViewById(R.id.btnOpenAccessibility)
         layoutRestrictedGuide = findViewById(R.id.layoutRestrictedGuide)
         btnOpenAppDetails = findViewById(R.id.btnOpenAppDetails)
+        btnOverlayCompat = findViewById(R.id.btnOverlayCompat)
         btnToggleOverlay = findViewById(R.id.btnToggleOverlay)
         countButtons = listOf(
             findViewById(R.id.btnCount1),
@@ -200,6 +203,29 @@ class MainActivity : AppCompatActivity() {
                     "설정 → 애플리케이션 → Allpick 오토 클릭커 → 우측 상단 ⋮ → 제한된 설정 허용",
                     Toast.LENGTH_LONG
                 ).show()
+            }
+        }
+
+        btnOverlayCompat.setOnClickListener {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                val intent = Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:$packageName")
+                )
+                try {
+                    startActivity(intent)
+                    Toast.makeText(
+                        this,
+                        "Allpick 오토 클릭커 허용 후 플로팅 바를 다시 켜면 화면 녹화에 정상 표시됩니다.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } catch (_: Exception) {
+                    Toast.makeText(
+                        this,
+                        "설정 → 앱 → 다른 앱 위에 표시 → Allpick 오토 클릭커 허용",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
 
@@ -515,6 +541,15 @@ class MainActivity : AppCompatActivity() {
             btnOpenAccessibility.text = "접근성 권한 설정 열기"
             btnOpenAccessibility.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D97706"))
             layoutRestrictedGuide.visibility = View.VISIBLE
+        }
+
+        val overlayCompatOn = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)
+        if (overlayCompatOn) {
+            btnOverlayCompat.text = "✓ 화면 녹화 오버레이 호환 켜짐 (녹화 시 ①~⑤ 표시)"
+            btnOverlayCompat.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#059669"))
+        } else {
+            btnOverlayCompat.text = "화면 녹화 시 버튼 표시 켜기 (다른 앱 위에 표시 · 선택)"
+            btnOverlayCompat.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
         }
 
         if (AutoClickAccessibilityService.isOverlayVisibleNow) {

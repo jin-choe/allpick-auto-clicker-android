@@ -158,6 +158,27 @@
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
                 </LinearLayout>
+
+                <!-- Optional Screen-Recording Overlay Compatibility (Samsung One UI / Android 14~16) -->
+                <Button
+                    android:id="@+id/btnOverlayCompat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="44dp"
+                    android:layout_marginTop="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:includeFontPadding="false"
+                    android:backgroundTint="#475569"
+                    android:text="화면 녹화 시 버튼 표시 켜기 (다른 앱 위에 표시 · 선택)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
             </LinearLayout>
 
             <!-- Card 2: Multi-Button Quick Launcher (1 ~ 5) -->

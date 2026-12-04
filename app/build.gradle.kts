@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.autoclicker"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.1.1"
+        versionCode = 6
+        versionName = "1.1.2"
 
         // Google official AdMob test IDs by default.
         // Note: GitHub Actions passes empty string "" for unset secrets, so treat blank as unset!
