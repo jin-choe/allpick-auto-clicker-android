@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:background="@color/bg_page">
+    android:background="#0F172A">
 
     <!-- Dark Brand Header -->
     <LinearLayout
@@ -19,19 +19,53 @@
         android:paddingTop="18dp"
         android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Allpick 오토 클릭커"
-            android:textColor="#FFFFFF"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/header_title"
+                android:textColor="#FFFFFF"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnLanguage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="36dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="🌐 EN"
+                android:textAllCaps="false"
+                android:textColor="#E2E8F0"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                android:backgroundTint="#1E293B"
+                android:contentDescription="@string/cd_language_button"
+                app:cornerRadius="18dp"
+                app:strokeColor="#334155"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="최대 5개 멀티 오토 버튼 · 개별 속도 설정 · 안전 정지"
+            android:text="@string/header_subtitle"
             android:textColor="#94A3B8"
             android:textSize="12.5sp" />
     </LinearLayout>
@@ -41,6 +75,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:background="@color/bg_page"
         android:fillViewport="true">
 
         <LinearLayout
@@ -67,7 +102,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="1. 접근성 권한 상태"
+                        android:text="@string/card1_title"
                         android:textColor="@color/text_dark"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -76,7 +111,7 @@
                         android:id="@+id/tvPermissionStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="● 권한 필요"
+                        android:text="@string/status_permission_needed"
                         android:textColor="@color/brand_rose"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -86,7 +121,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="자동 터치 실행을 위해 [설치된 앱 → Allpick 오토 클릭커] 접근성을 1회만 켜주세요. 화면 내용이나 개인정보는 수집하지 않습니다."
+                    android:text="@string/card1_desc"
                     android:textColor="@color/text_muted"
                     android:textSize="12.5sp"
                     android:lineSpacingExtra="2dp" />
@@ -105,7 +140,8 @@
                     android:paddingEnd="12dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="@color/brand_amber"
-                    android:text="접근성 권한 설정 열기"
+                    android:text="@string/btn_open_accessibility"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -124,7 +160,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="⚠️ 회색으로 막혀 '액세스 거부됨'이 뜨나요? (Android 13~15)"
+                        android:text="@string/restricted_guide_title"
                         android:textColor="#92400E"
                         android:textSize="12.5sp"
                         android:textStyle="bold" />
@@ -134,7 +170,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="① 위 [접근성 권한 설정 열기]에서 Allpick을 한 번 눌러 차단 안내 확인\n② 아래 [앱 정보 바로 열기] → 우측 상단 ⋮ (점 3개) → [제한된 설정 허용]\n③ 다시 [접근성 권한 설정 열기] → 설치된 앱 → Allpick 사용(ON)"
+                        android:text="@string/restricted_guide_steps"
                         android:textColor="#334155"
                         android:textSize="12sp" />
 
@@ -152,7 +188,8 @@
                         android:paddingEnd="10dp"
                         android:includeFontPadding="false"
                         android:backgroundTint="#334155"
-                        android:text="앱 정보 바로 열기 (우측 상단 ⋮ → 제한된 설정 허용)"
+                        android:text="@string/btn_open_app_details"
+                        android:textAllCaps="false"
                         android:textColor="#FFFFFF"
                         android:textSize="12.5sp"
                         android:textStyle="bold"
@@ -174,7 +211,8 @@
                     android:paddingEnd="10dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="#475569"
-                    android:text="화면 녹화 시 버튼 표시 켜기 (다른 앱 위에 표시 · 선택)"
+                    android:text="@string/btn_overlay_compat_off"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12.5sp"
                     android:textStyle="bold"
@@ -193,7 +231,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="2. 오토 버튼 개수 선택 (최대 5개)"
+                    android:text="@string/card2_title"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -202,7 +240,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="①~⑤ 버튼을 화면에 드래그해 배치하고, 각 버튼을 짧게 탭하면 개별 대기·유지 시간을 바꿀 수 있습니다."
+                    android:text="@string/card2_desc"
                     android:textColor="@color/text_muted"
                     android:textSize="12sp"
                     android:lineSpacingExtra="2dp" />
@@ -229,7 +267,8 @@
                         android:paddingBottom="8dp"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:text="1개"
+                        android:text="@string/btn_count_1"
+                        android:textAllCaps="false"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
@@ -250,7 +289,8 @@
                         android:paddingBottom="8dp"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:text="2개"
+                        android:text="@string/btn_count_2"
+                        android:textAllCaps="false"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
@@ -271,7 +311,8 @@
                         android:paddingBottom="8dp"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:text="3개"
+                        android:text="@string/btn_count_3"
+                        android:textAllCaps="false"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
@@ -292,7 +333,8 @@
                         android:paddingBottom="8dp"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:text="4개"
+                        android:text="@string/btn_count_4"
+                        android:textAllCaps="false"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
@@ -312,7 +354,8 @@
                         android:paddingBottom="8dp"
                         android:includeFontPadding="false"
                         android:maxLines="1"
-                        android:text="5개"
+                        android:text="@string/btn_count_5"
+                        android:textAllCaps="false"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="10dp" />
@@ -332,7 +375,8 @@
                     android:paddingEnd="14dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="@color/brand_blue"
-                    android:text="▶ 플로팅 오토 클릭 바 켜기 (1개)"
+                    android:text="@string/btn_toggle_overlay_open_default"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold"
@@ -343,7 +387,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="버튼별 개별 설정 (ON/OFF · 연타 횟수 · 대기 ms · 유지 ms)"
+                    android:text="@string/per_button_section_title"
                     android:textColor="@color/text_dark"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -369,7 +413,8 @@
                     android:paddingEnd="12dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="#059669"
-                    android:text="버튼별 개별 설정 저장 및 적용"
+                    android:text="@string/btn_save_per_buttons"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="13.5sp"
                     android:textStyle="bold"
@@ -388,7 +433,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="3. 기본 속도 및 반복 설정"
+                    android:text="@string/card3_title"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -409,7 +454,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="기본 클릭 간격 (ms)"
+                            android:text="@string/label_default_interval"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -436,7 +481,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="터치 유지 시간 (ms)"
+                            android:text="@string/label_default_hold"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -471,7 +516,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="랜덤 시간 오차 (±ms)"
+                            android:text="@string/label_jitter_ms"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -498,7 +543,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="랜덤 위치 오차 (±px)"
+                            android:text="@string/label_jitter_px"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
 
@@ -529,7 +574,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="무한 반복"
+                        android:text="@string/chk_infinite_loop"
                         android:textColor="@color/text_dark"
                         android:textSize="13sp" />
 
@@ -537,7 +582,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:text="지정 횟수:"
+                        android:text="@string/label_max_cycles"
                         android:textColor="@color/text_muted"
                         android:textSize="12.5sp" />
 
@@ -570,7 +615,8 @@
                     android:paddingEnd="12dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="#0F172A"
-                    android:text="기본 설정 저장 (버튼별 개별값 유지)"
+                    android:text="@string/btn_save_settings"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="13.5sp"
                     android:textStyle="bold"
@@ -590,7 +636,8 @@
                     android:paddingEnd="12dp"
                     android:includeFontPadding="false"
                     android:backgroundTint="#475569"
-                    android:text="위 기본 간격·유지를 모든 버튼(①~⑤)에 일괄 적용"
+                    android:text="@string/btn_apply_all_targets"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="12.5sp"
                     android:textStyle="bold"
@@ -610,7 +657,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="4. 오토 클릭 즉시 테스트 존"
+                    android:text="@string/card4_title"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -619,7 +666,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="오토 버튼(①~⑤)을 아래 녹색 버튼 위에 올려두고 ▶를 눌러 정상 클릭되는지 바로 확인해 보세요."
+                    android:text="@string/card4_desc"
                     android:textColor="@color/text_muted"
                     android:textSize="12sp" />
 
@@ -638,7 +685,8 @@
                     android:includeFontPadding="false"
                     android:lineSpacingExtra="3dp"
                     android:backgroundTint="@color/brand_emerald"
-                    android:text="여기에 타겟을 올려 테스트\n누적 0회 (길게 누르면 초기화)"
+                    android:text="@string/test_target_label_default"
+                    android:textAllCaps="false"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -658,7 +706,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:gravity="center"
-                    android:text="Allpick 무료 도구 · PC 버전 다운로드 (allpick.org)"
+                    android:text="@string/link_website"
                     android:textColor="@color/brand_blue"
                     android:textSize="12.5sp"
                     android:textStyle="bold" />
@@ -669,7 +717,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="개인정보처리방침 (Privacy Policy) 보기"
+                    android:text="@string/link_privacy"
                     android:textColor="@color/text_muted"
                     android:textSize="12sp" />
             </LinearLayout>

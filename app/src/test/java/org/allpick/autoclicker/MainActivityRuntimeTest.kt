@@ -7,7 +7,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.graphics.Insets
+import androidx.core.os.LocaleListCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -20,8 +26,13 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = AllpickApp::class, qualifiers = "w360dp-h800dp-xhdpi")
+@Config(sdk = [34], application = AllpickApp::class, qualifiers = "en-w360dp-h800dp-xhdpi")
 class MainActivityRuntimeTest {
+
+    @After
+    fun tearDown() {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+    }
 
     @Test
     fun manifestContainsValidAdMobApplicationId() {
@@ -56,6 +67,7 @@ class MainActivityRuntimeTest {
             .visible()
         val activity = controller.get()
 
+        val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
         val btnOpenAppDetails = activity.findViewById<Button>(R.id.btnOpenAppDetails)
         val btnCount5 = activity.findViewById<Button>(R.id.btnCount5)
         val perButtonContainer = activity.findViewById<LinearLayout>(R.id.perButtonContainer)
@@ -63,12 +75,14 @@ class MainActivityRuntimeTest {
         val btnApplyAll = activity.findViewById<Button>(R.id.btnApplyAllTargets)
         val btnTest = activity.findViewById<Button>(R.id.btnTestTarget)
 
+        assertNotNull(btnLanguage)
         assertNotNull(btnOpenAppDetails)
         assertNotNull(btnCount5)
         assertNotNull(perButtonContainer)
         assertNotNull(btnSavePerButtons)
         assertNotNull(btnApplyAll)
         assertNotNull(btnTest)
+        assertTrue("Language button must show globe badge", btnLanguage.text.toString().startsWith("🌐"))
 
         // Switch to 5 targets and verify 5 individual config rows appear
         btnCount5.performClick()
@@ -84,7 +98,7 @@ class MainActivityRuntimeTest {
 
         val allButtons = mutableListOf<Button>()
         collectButtons(root, allButtons)
-        assertTrue("Expected at least 11 buttons in MainActivity", allButtons.size >= 11)
+        assertTrue("Expected at least 12 buttons in MainActivity", allButtons.size >= 12)
 
         for (btn in allButtons) {
             assertEquals(
@@ -108,7 +122,96 @@ class MainActivityRuntimeTest {
         btnTest.performClick()
         btnTest.performClick()
         btnTest.performClick()
-        assertTrue(btnTest.text.toString().contains("누적 3회"))
+        assertEquals(activity.getString(R.string.test_target_label, 3), btnTest.text.toString())
+
+        controller.pause().stop().destroy()
+    }
+
+    @Test
+    fun allFiveLocalesLoadDistinctResourcesAndLaunchMainActivityCleanly() {
+        val seenButtonLabels = mutableSetOf<String>()
+        val expectedShortLabels = mapOf(
+            "en" to "🌐 EN",
+            "ko" to "🌐 KO",
+            "zh" to "🌐 中文",
+            "ja" to "🌐 日本語",
+            "hi" to "🌐 हिन्दी"
+        )
+
+        for (lang in LocaleHelper.SUPPORTED_LANGUAGES) {
+            RuntimeEnvironment.setQualifiers("${lang.tag}-w360dp-h800dp-xhdpi")
+            val controller = Robolectric.buildActivity(MainActivity::class.java)
+                .create()
+                .start()
+                .resume()
+                .visible()
+            val activity = controller.get()
+
+            val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
+            val btnOpenAccessibility = activity.findViewById<Button>(R.id.btnOpenAccessibility)
+            assertEquals(expectedShortLabels[lang.tag], btnLanguage.text.toString())
+            assertTrue(btnOpenAccessibility.text.isNotBlank())
+            seenButtonLabels.add(btnOpenAccessibility.text.toString())
+
+            // Verify multi-arg formatted strings resolve cleanly in every locale
+            assertTrue(activity.getString(R.string.btn_toggle_overlay_open, 3).contains("3"))
+            assertTrue(activity.getString(R.string.toast_applied_all_targets, 200L, 45L).contains("200"))
+            assertTrue(
+                activity.getString(
+                    R.string.toast_target_saved,
+                    1,
+                    activity.getString(R.string.state_on),
+                    5,
+                    150L
+                ).contains("150")
+            )
+            assertTrue(activity.getString(R.string.cross_promo_title).isNotBlank())
+
+            controller.pause().stop().destroy()
+        }
+
+        assertEquals("All 5 locales must provide distinct translated UI strings", 5, seenButtonLabels.size)
+    }
+
+    @Test
+    fun windowInsetsApplyWithoutCompoundingOnRepeatedDispatches() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java)
+            .create()
+            .start()
+            .resume()
+            .visible()
+        val activity = controller.get()
+
+        val root = activity.findViewById<View>(R.id.rootContainer)
+        assertNotNull(root)
+
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(12, 48, 16, 84))
+            .build()
+
+        // First dispatch
+        ViewCompat.dispatchApplyWindowInsets(root, insets)
+        assertEquals(12, root.paddingLeft)
+        assertEquals(48, root.paddingTop)
+        assertEquals(16, root.paddingRight)
+        assertEquals(84, root.paddingBottom)
+
+        // Second dispatch must NOT compound padding
+        ViewCompat.dispatchApplyWindowInsets(root, insets)
+        assertEquals(12, root.paddingLeft)
+        assertEquals(48, root.paddingTop)
+        assertEquals(16, root.paddingRight)
+        assertEquals(84, root.paddingBottom)
+
+        // Also verify base padding preservation without compounding
+        val paddedView = View(activity).apply { setPadding(10, 20, 30, 40) }
+        SystemBarsHelper.applySystemBarPadding(paddedView)
+        ViewCompat.dispatchApplyWindowInsets(paddedView, insets)
+        ViewCompat.dispatchApplyWindowInsets(paddedView, insets)
+        assertEquals(22, paddedView.paddingLeft)
+        assertEquals(68, paddedView.paddingTop)
+        assertEquals(46, paddedView.paddingRight)
+        assertEquals(124, paddedView.paddingBottom)
 
         controller.pause().stop().destroy()
     }

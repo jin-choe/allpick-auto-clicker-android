@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">오토 클릭커</string>
+    <string name="accessibility_service_label">Allpick 오토 클릭커 자동 터치</string>
+    <string name="accessibility_service_description">사용자가 화면에 직접 배치한 최대 5개의 터치 포인트(①~⑤)에 자동 클릭 제스처를 실행하기 위해 접근성 권한을 사용합니다. 화면 텍스트나 개인정보는 일절 수집하지 않습니다.</string>
+
+    <string name="language_dialog_title">언어 선택</string>
+    <string name="cd_language_button">언어 변경</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+
+    <string name="header_title">Allpick 오토 클릭커</string>
+    <string name="header_subtitle">최대 5개 멀티 오토 버튼 · 개별 속도 설정 · 안전 정지</string>
+
+    <string name="card1_title">1. 접근성 권한 상태</string>
+    <string name="status_permission_needed">● 권한 필요</string>
+    <string name="status_permission_active">● 활성화됨</string>
+    <string name="card1_desc">자동 터치 실행을 위해 [설치된 앱 → Allpick 오토 클릭커] 접근성을 1회만 켜주세요. 화면 내용이나 개인정보는 수집하지 않습니다.</string>
+    <string name="btn_open_accessibility">접근성 권한 설정 열기</string>
+    <string name="btn_check_accessibility">접근성 설정 다시 확인</string>
+    <string name="restricted_guide_title">⚠️ 회색으로 막혀 \'액세스 거부됨\'이 뜨나요? (Android 13~15)</string>
+    <string name="restricted_guide_steps">① 위 [접근성 권한 설정 열기]에서 Allpick을 한 번 눌러 차단 안내 확인\n② 아래 [앱 정보 바로 열기] → 우측 상단 ⋮ (점 3개) → [제한된 설정 허용]\n③ 다시 [접근성 권한 설정 열기] → 설치된 앱 → Allpick 사용(ON)</string>
+    <string name="btn_open_app_details">앱 정보 바로 열기 (우측 상단 ⋮ → 제한된 설정 허용)</string>
+    <string name="btn_overlay_compat_off">화면 녹화 시 버튼 표시 켜기 (다른 앱 위에 표시 · 선택)</string>
+    <string name="btn_overlay_compat_on">✓ 화면 녹화 오버레이 호환 켜짐 (녹화 시 ①~⑤ 표시)</string>
+
+    <string name="card2_title">2. 오토 버튼 개수 선택 (최대 5개)</string>
+    <string name="card2_desc">①~⑤ 버튼을 화면에 드래그해 배치하고, 각 버튼을 짧게 탭하면 개별 대기·유지 시간을 바꿀 수 있습니다.</string>
+    <string name="btn_count_1">1개</string>
+    <string name="btn_count_2">2개</string>
+    <string name="btn_count_3">3개</string>
+    <string name="btn_count_4">4개</string>
+    <string name="btn_count_5">5개</string>
+    <string name="btn_toggle_overlay_open">▶ 플로팅 오토 클릭 바 켜기 (%1$d개)</string>
+    <string name="btn_toggle_overlay_open_default">▶ 플로팅 오토 클릭 바 켜기 (1개)</string>
+    <string name="btn_toggle_overlay_close">■ 플로팅 오토 클릭 바 닫기</string>
+    <string name="per_button_section_title">버튼별 개별 설정 (ON/OFF · 연타 횟수 · 대기 ms · 유지 ms)</string>
+    <string name="btn_save_per_buttons">버튼별 개별 설정 저장 및 적용</string>
+
+    <string name="card3_title">3. 기본 속도 및 반복 설정</string>
+    <string name="label_default_interval">기본 클릭 간격 (ms)</string>
+    <string name="label_default_hold">터치 유지 시간 (ms)</string>
+    <string name="label_jitter_ms">랜덤 시간 오차 (±ms)</string>
+    <string name="label_jitter_px">랜덤 위치 오차 (±px)</string>
+    <string name="chk_infinite_loop">무한 반복</string>
+    <string name="label_max_cycles">지정 횟수:</string>
+    <string name="btn_save_settings">기본 설정 저장 (버튼별 개별값 유지)</string>
+    <string name="btn_apply_all_targets">위 기본 간격·유지를 모든 버튼(①~⑤)에 일괄 적용</string>
+
+    <string name="card4_title">4. 오토 클릭 즉시 테스트 존</string>
+    <string name="card4_desc">오토 버튼(①~⑤)을 아래 녹색 버튼 위에 올려두고 ▶를 눌러 정상 클릭되는지 바로 확인해 보세요.</string>
+    <string name="test_target_label">여기에 타겟을 올려 테스트\n누적 %1$d회 (길게 누르면 초기화)</string>
+    <string name="test_target_label_default">여기에 타겟을 올려 테스트\n누적 0회 (길게 누르면 초기화)</string>
+    <string name="link_website">Allpick 무료 도구 · PC 버전 다운로드 (allpick.org)</string>
+    <string name="link_privacy">개인정보처리방침 (Privacy Policy) 보기</string>
+
+    <string name="per_button_enable_label">오토 버튼 #%1$d 사용</string>
+    <string name="input_label_repeat">연타(회)</string>
+    <string name="input_label_delay">대기(ms)</string>
+    <string name="input_label_hold">유지(ms)</string>
+
+    <string name="toast_app_details_hint">우측 상단 ⋮ (점 3개) → [제한된 설정 허용]을 누른 뒤 접근성을 켜주세요.</string>
+    <string name="toast_app_details_fallback">설정 → 애플리케이션 → Allpick 오토 클릭커 → 우측 상단 ⋮ → 제한된 설정 허용</string>
+    <string name="toast_overlay_compat_hint">Allpick 오토 클릭커 허용 후 플로팅 바를 다시 켜면 화면 녹화에 정상 표시됩니다.</string>
+    <string name="toast_overlay_compat_fallback">설정 → 앱 → 다른 앱 위에 표시 → Allpick 오토 클릭커 허용</string>
+
+    <string name="disclosure_title">접근성 서비스(AccessibilityService) 권한 안내 및 동의</string>
+    <string name="disclosure_message">Allpick 오토 클릭커는 사용자가 직접 화면에 배치한 최대 5개 위치(①~⑤)에 자동 터치 제스처를 수행하고, 화면 위 플로팅 제어 바를 표시하기 위해 Android 접근성 서비스(AccessibilityService API)를 사용합니다.\n\n• 화면 텍스트, 비밀번호, 금융 정보, 개인정보를 절대 읽거나 저장·수집·외부 전송하지 않습니다.\n• 사용자가 시작(▶) 버튼을 눌렀을 때만 지정된 위치를 클릭하며, 언제든 접근성 설정에서 권한을 해제할 수 있습니다.\n\n위 내용에 동의하고 접근성 권한 설정 화면으로 이동하시겠습니까?</string>
+    <string name="disclosure_agree">동의하고 설정 열기</string>
+    <string name="disclosure_privacy">개인정보처리방침</string>
+    <string name="disclosure_decline">거부</string>
+
+    <string name="toast_accessibility_settings_fallback">설정 → 접근성 메뉴에서 Allpick 오토 클릭커를 켜주세요.</string>
+    <string name="toast_per_buttons_saved">버튼 %1$d개의 개별 설정이 저장되었습니다.</string>
+    <string name="toast_applied_all_targets">모든 버튼에 일괄 적용됨 (간격 %1$dms / 유지 %2$dms)</string>
+    <string name="toast_default_settings_saved">기본 설정 저장됨 (기존 버튼별 개별 설정 유지)</string>
+    <string name="toast_service_not_connected">접근성 서비스가 연결되지 않았습니다. 접근성 설정에서 Allpick 오토 클릭커를 껐다가 다시 켜주세요.</string>
+
+    <string name="toast_overlay_failed">오버레이를 표시할 수 없습니다. 접근성 권한을 다시 켜주세요.</string>
+    <string name="toast_stop_before_add">실행 중지 후 버튼을 추가해 주세요.</string>
+    <string name="toast_stop_before_remove">실행 중지 후 버튼을 삭제해 주세요.</string>
+    <string name="toast_max_targets">오토 버튼은 최대 %1$d개까지 추가할 수 있습니다.</string>
+    <string name="toast_min_targets">최소 1개의 오토 버튼은 유지해야 합니다.</string>
+    <string name="dialog_target_title">오토 버튼 #%1$d 개별 설정</string>
+    <string name="dialog_target_enable">이 버튼(#%1$d) 활성화 (체크 해제 시 건너뜀)</string>
+    <string name="dialog_target_repeat_label">연속 클릭 횟수 (1~%1$d회)</string>
+    <string name="dialog_target_delay_label">클릭 후 다음 동작까지 대기 시간 (ms · 최소 %1$dms)</string>
+    <string name="dialog_target_hold_label">터치 유지 시간 (ms · 20~2000ms)</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="toast_target_saved">#%1$d 저장됨 (%2$s · %3$d회 · 대기 %4$dms)</string>
+    <string name="toast_target_dialog_failed">설정 창을 열 수 없습니다. 메인 앱에서 버튼별 설정을 변경해 주세요.</string>
+    <string name="toast_no_enabled_targets">활성화된 오토 버튼이 없습니다. 최소 1개 버튼을 켜주세요.</string>
+    <string name="badge_cycle_count">%1$d회</string>
+
+    <string name="cross_promo_title">Allpick 다른 무료 앱</string>
+    <string name="cross_promo_subtitle">Google Play에서 바로 다운로드하세요</string>
+    <string name="cross_promo_cta">Google Play 받기 →</string>
+</resources>

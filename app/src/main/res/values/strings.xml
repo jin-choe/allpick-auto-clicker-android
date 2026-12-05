@@ -1,6 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">오토 클릭커</string>
-    <string name="accessibility_service_label">Allpick 오토 클릭커 자동 터치</string>
-    <string name="accessibility_service_description">사용자가 화면에 직접 배치한 최대 5개의 터치 포인트(①~⑤)에 자동 클릭 제스처를 실행하기 위해 접근성 권한을 사용합니다. 화면 텍스트나 개인정보는 일절 수집하지 않습니다.</string>
+    <string name="app_name">Auto Clicker</string>
+    <string name="accessibility_service_label">Allpick Auto Clicker Auto-Touch</string>
+    <string name="accessibility_service_description">Uses accessibility permission to perform automatic tap gestures on up to 5 user-placed touch points (①–⑤). Does not collect screen text or any personal information.</string>
+
+    <string name="language_dialog_title">Language</string>
+    <string name="cd_language_button">Change language</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="header_title">Allpick Auto Clicker</string>
+    <string name="header_subtitle">Up to 5 multi auto-buttons · Per-button speed · Safe stop</string>
+
+    <string name="card1_title">1. Accessibility Permission</string>
+    <string name="status_permission_needed">● Required</string>
+    <string name="status_permission_active">● Active</string>
+    <string name="card1_desc">Enable accessibility once under [Installed apps → Allpick Auto Clicker] to run auto-taps. No screen content or personal data is collected.</string>
+    <string name="btn_open_accessibility">Open Accessibility Settings</string>
+    <string name="btn_check_accessibility">Review Accessibility Settings</string>
+    <string name="restricted_guide_title">⚠️ Greyed out with \'Restricted setting\'? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① Tap [Open Accessibility Settings] above and tap Allpick once to see the notice\n② Tap [Open App Info] below → top-right ⋮ menu → [Allow restricted settings]\n③ Return to [Open Accessibility Settings] → Installed apps → Turn Allpick ON</string>
+    <string name="btn_open_app_details">Open App Info (Top-right ⋮ → Allow restricted settings)</string>
+    <string name="btn_overlay_compat_off">Show Buttons During Screen Recording (Draw over apps · Optional)</string>
+    <string name="btn_overlay_compat_on">✓ Screen Recording Overlay Compatible (①–⑤ visible in recordings)</string>
+
+    <string name="card2_title">2. Auto Button Count (Up to 5)</string>
+    <string name="card2_desc">Drag ①–⑤ targets anywhere on screen. Tap any target briefly to change its individual delay and hold duration.</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ Start Floating Auto-Click Bar (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ Start Floating Auto-Click Bar (1)</string>
+    <string name="btn_toggle_overlay_close">■ Close Floating Auto-Click Bar</string>
+    <string name="per_button_section_title">Per-Button Settings (ON/OFF · Repeats · Delay ms · Hold ms)</string>
+    <string name="btn_save_per_buttons">Save &amp; Apply Per-Button Settings</string>
+
+    <string name="card3_title">3. Default Speed &amp; Loop Settings</string>
+    <string name="label_default_interval">Default Interval (ms)</string>
+    <string name="label_default_hold">Touch Hold Duration (ms)</string>
+    <string name="label_jitter_ms">Random Time Jitter (±ms)</string>
+    <string name="label_jitter_px">Random Position Jitter (±px)</string>
+    <string name="chk_infinite_loop">Infinite loop</string>
+    <string name="label_max_cycles">Cycles:</string>
+    <string name="btn_save_settings">Save Default Settings (Keep per-button values)</string>
+    <string name="btn_apply_all_targets">Apply Default Interval &amp; Hold to All Buttons (①–⑤)</string>
+
+    <string name="card4_title">4. Instant Auto-Click Test Pad</string>
+    <string name="card4_desc">Place target button(s) (①–⑤) over the green button below and press ▶ to verify taps immediately.</string>
+    <string name="test_target_label">Place target here to test\nTotal: %1$d (long press to reset)</string>
+    <string name="test_target_label_default">Place target here to test\nTotal: 0 (long press to reset)</string>
+    <string name="link_website">Allpick Free Tools · Download PC Version (allpick.org)</string>
+    <string name="link_privacy">View Privacy Policy</string>
+
+    <string name="per_button_enable_label">Enable Auto Button #%1$d</string>
+    <string name="input_label_repeat">Repeats</string>
+    <string name="input_label_delay">Delay (ms)</string>
+    <string name="input_label_hold">Hold (ms)</string>
+
+    <string name="toast_app_details_hint">Tap top-right ⋮ menu → [Allow restricted settings], then enable Accessibility.</string>
+    <string name="toast_app_details_fallback">Go to Settings → Apps → Allpick Auto Clicker → top-right ⋮ → Allow restricted settings</string>
+    <string name="toast_overlay_compat_hint">Allow Allpick Auto Clicker, then reopen the floating bar so buttons appear in screen recordings.</string>
+    <string name="toast_overlay_compat_fallback">Go to Settings → Apps → Display over other apps → Allow Allpick Auto Clicker</string>
+
+    <string name="disclosure_title">Accessibility Service Permission &amp; Consent</string>
+    <string name="disclosure_message">Allpick Auto Clicker uses the Android AccessibilityService API to perform automatic touch gestures on up to 5 user-placed screen locations (①–⑤) and display the floating control bar.\n\n• We never read, store, collect, or transmit screen text, passwords, financial data, or personal information.\n• Taps only run when you press Start (▶), and you can revoke permission anytime in Accessibility Settings.\n\nDo you agree and wish to open Accessibility Settings?</string>
+    <string name="disclosure_agree">Agree &amp; Open Settings</string>
+    <string name="disclosure_privacy">Privacy Policy</string>
+    <string name="disclosure_decline">Decline</string>
+
+    <string name="toast_accessibility_settings_fallback">Please enable Allpick Auto Clicker under Settings → Accessibility.</string>
+    <string name="toast_per_buttons_saved">Saved individual settings for %1$d button(s).</string>
+    <string name="toast_applied_all_targets">Applied to all buttons (Interval %1$dms / Hold %2$dms)</string>
+    <string name="toast_default_settings_saved">Default settings saved (per-button settings preserved)</string>
+    <string name="toast_service_not_connected">Accessibility service is not connected. Please toggle Allpick Auto Clicker off and back on in Accessibility Settings.</string>
+
+    <string name="toast_overlay_failed">Cannot display overlay. Please re-enable Accessibility permission.</string>
+    <string name="toast_stop_before_add">Stop auto-clicking before adding a button.</string>
+    <string name="toast_stop_before_remove">Stop auto-clicking before removing a button.</string>
+    <string name="toast_max_targets">You can add up to %1$d auto buttons.</string>
+    <string name="toast_min_targets">At least 1 auto button must remain.</string>
+    <string name="dialog_target_title">Auto Button #%1$d Settings</string>
+    <string name="dialog_target_enable">Enable button #%1$d (unchecked to skip)</string>
+    <string name="dialog_target_repeat_label">Consecutive taps (1–%1$d)</string>
+    <string name="dialog_target_delay_label">Wait before next action (ms · min %1$dms)</string>
+    <string name="dialog_target_hold_label">Touch hold duration (ms · 20–2000ms)</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="toast_target_saved">#%1$d saved (%2$s · %3$dx · wait %4$dms)</string>
+    <string name="toast_target_dialog_failed">Cannot open settings dialog. Please edit per-button settings in the main app.</string>
+    <string name="toast_no_enabled_targets">No enabled auto buttons. Please enable at least 1 button.</string>
+    <string name="badge_cycle_count">%1$dx</string>
+
+    <string name="cross_promo_title">More Free Apps by Allpick</string>
+    <string name="cross_promo_subtitle">Download directly from Google Play</string>
+    <string name="cross_promo_cta">Get on Google Play →</string>
 </resources>

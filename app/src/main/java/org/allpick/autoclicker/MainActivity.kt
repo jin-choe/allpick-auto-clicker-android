@@ -21,8 +21,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -42,6 +40,8 @@ class MainActivity : AppCompatActivity() {
         val edtHold: EditText
     )
 
+    private lateinit var rootContainer: LinearLayout
+    private lateinit var btnLanguage: Button
     private lateinit var tvPermissionStatus: TextView
     private lateinit var btnOpenAccessibility: Button
     private lateinit var layoutRestrictedGuide: LinearLayout
@@ -72,8 +72,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(
+            activity = this,
+            lightStatusBars = false,
+            lightNavigationBars = false
+        )
         setContentView(R.layout.activity_main)
 
+        rootContainer = findViewById(R.id.rootContainer)
+        btnLanguage = findViewById(R.id.btnLanguage)
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         btnOpenAccessibility = findViewById(R.id.btnOpenAccessibility)
         layoutRestrictedGuide = findViewById(R.id.layoutRestrictedGuide)
@@ -103,7 +110,8 @@ class MainActivity : AppCompatActivity() {
         tvPrivacyLink = findViewById(R.id.tvPrivacyLink)
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
-        applySystemBarInsets()
+        SystemBarsHelper.applySystemBarPadding(rootContainer)
+        updateLanguageButtonLabel()
         loadInitialState()
         bindListeners()
         setupBannerAd()
@@ -111,31 +119,10 @@ class MainActivity : AppCompatActivity() {
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
-    private fun applySystemBarInsets() {
-        val header = findViewById<LinearLayout>(R.id.headerContainer)
-        val headerBaseTop = header.paddingTop
-        val bannerBaseBottom = adBannerContainer.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(window.decorView.rootView) { _, insets ->
-            val sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            header.setPadding(
-                header.paddingLeft,
-                headerBaseTop + sysBars.top,
-                header.paddingRight,
-                header.paddingBottom
-            )
-            adBannerContainer.setPadding(
-                adBannerContainer.paddingLeft,
-                adBannerContainer.paddingTop,
-                adBannerContainer.paddingRight,
-                bannerBaseBottom + sysBars.bottom
-            )
-            insets
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         bannerAdView?.resume()
+        updateLanguageButtonLabel()
         AutoClickAccessibilityService.stateListener = {
             refreshUiState()
             rebuildPerButtonRows()
@@ -154,6 +141,10 @@ class MainActivity : AppCompatActivity() {
         bannerAdView?.destroy()
         bannerAdView = null
         super.onDestroy()
+    }
+
+    private fun updateLanguageButtonLabel() {
+        btnLanguage.text = LocaleHelper.buttonLabel(this)
     }
 
     private fun loadInitialState() {
@@ -178,6 +169,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindListeners() {
+        btnLanguage.setOnClickListener {
+            LocaleHelper.showLanguagePicker(this)
+        }
+
         btnOpenAccessibility.setOnClickListener {
             if (isAccessibilityServiceActive()) {
                 openAccessibilitySettingsSafe()
@@ -195,13 +190,13 @@ class MainActivity : AppCompatActivity() {
                 startActivity(intent)
                 Toast.makeText(
                     this,
-                    "우측 상단 ⋮ (점 3개) → [제한된 설정 허용]을 누른 뒤 접근성을 켜주세요.",
+                    getString(R.string.toast_app_details_hint),
                     Toast.LENGTH_LONG
                 ).show()
             } catch (_: Exception) {
                 Toast.makeText(
                     this,
-                    "설정 → 애플리케이션 → Allpick 오토 클릭커 → 우측 상단 ⋮ → 제한된 설정 허용",
+                    getString(R.string.toast_app_details_fallback),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -217,13 +212,13 @@ class MainActivity : AppCompatActivity() {
                     startActivity(intent)
                     Toast.makeText(
                         this,
-                        "Allpick 오토 클릭커 허용 후 플로팅 바를 다시 켜면 화면 녹화에 정상 표시됩니다.",
+                        getString(R.string.toast_overlay_compat_hint),
                         Toast.LENGTH_LONG
                     ).show()
                 } catch (_: Exception) {
                     Toast.makeText(
                         this,
-                        "설정 → 앱 → 다른 앱 위에 표시 → Allpick 오토 클릭커 허용",
+                        getString(R.string.toast_overlay_compat_fallback),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -239,6 +234,8 @@ class MainActivity : AppCompatActivity() {
                 rebuildPerButtonRows()
                 if (AutoClickAccessibilityService.isOverlayVisibleNow) {
                     sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
+                } else {
+                    refreshUiState()
                 }
             }
         }
@@ -275,11 +272,11 @@ class MainActivity : AppCompatActivity() {
 
         btnTestTarget.setOnClickListener {
             testClickCount++
-            btnTestTarget.text = "여기에 타겟을 올려 테스트\n누적 ${testClickCount}회 (길게 누르면 초기화)"
+            btnTestTarget.text = getString(R.string.test_target_label, testClickCount)
         }
         btnTestTarget.setOnLongClickListener {
             testClickCount = 0
-            btnTestTarget.text = "여기에 타겟을 올려 테스트\n누적 0회 (길게 누르면 초기화)"
+            btnTestTarget.text = getString(R.string.test_target_label, 0)
             true
         }
 
@@ -292,25 +289,16 @@ class MainActivity : AppCompatActivity() {
      * to Android AccessibilityService settings.
      */
     fun showAccessibilityProminentDisclosure() {
-        val message = """
-            Allpick 오토 클릭커는 사용자가 직접 화면에 배치한 최대 5개 위치(①~⑤)에 자동 터치 제스처를 수행하고, 화면 위 플로팅 제어 바를 표시하기 위해 Android 접근성 서비스(AccessibilityService API)를 사용합니다.
-
-            • 화면 텍스트, 비밀번호, 금융 정보, 개인정보를 절대 읽거나 저장·수집·외부 전송하지 않습니다.
-            • 사용자가 시작(▶) 버튼을 눌렀을 때만 지정된 위치를 클릭하며, 언제든 접근성 설정에서 권한을 해제할 수 있습니다.
-
-            위 내용에 동의하고 접근성 권한 설정 화면으로 이동하시겠습니까?
-        """.trimIndent()
-
         AlertDialog.Builder(this)
-            .setTitle("접근성 서비스(AccessibilityService) 권한 안내 및 동의")
-            .setMessage(message)
-            .setPositiveButton("동의하고 설정 열기") { _, _ ->
+            .setTitle(R.string.disclosure_title)
+            .setMessage(R.string.disclosure_message)
+            .setPositiveButton(R.string.disclosure_agree) { _, _ ->
                 openAccessibilitySettingsSafe()
             }
-            .setNeutralButton("개인정보처리방침") { _, _ ->
+            .setNeutralButton(R.string.disclosure_privacy) { _, _ ->
                 openUrlSafe(PRIVACY_POLICY_URL)
             }
-            .setNegativeButton("거부", null)
+            .setNegativeButton(R.string.disclosure_decline, null)
             .show()
     }
 
@@ -318,7 +306,11 @@ class MainActivity : AppCompatActivity() {
         try {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         } catch (_: Exception) {
-            Toast.makeText(this, "설정 → 접근성 메뉴에서 Allpick 오토 클릭커를 켜주세요.", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                getString(R.string.toast_accessibility_settings_fallback),
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 
@@ -372,7 +364,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             val chkEnabled = CheckBox(this).apply {
-                text = "오토 버튼 #${pt.id} 사용"
+                text = getString(R.string.per_button_enable_label, pt.id)
                 isChecked = pt.enabled
                 setTextColor(Color.parseColor("#0F172A"))
                 textSize = 13f
@@ -394,9 +386,21 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            val (colRepeat, edtRepeat) = makeLabeledNumberInput("연타(회)", pt.repeatCount.toString(), dp(6))
-            val (colDelay, edtDelay) = makeLabeledNumberInput("대기(ms)", pt.delayMs.toString(), dp(6))
-            val (colHold, edtHold) = makeLabeledNumberInput("유지(ms)", pt.holdMs.toString(), 0)
+            val (colRepeat, edtRepeat) = makeLabeledNumberInput(
+                getString(R.string.input_label_repeat),
+                pt.repeatCount.toString(),
+                dp(6)
+            )
+            val (colDelay, edtDelay) = makeLabeledNumberInput(
+                getString(R.string.input_label_delay),
+                pt.delayMs.toString(),
+                dp(6)
+            )
+            val (colHold, edtHold) = makeLabeledNumberInput(
+                getString(R.string.input_label_hold),
+                pt.holdMs.toString(),
+                0
+            )
 
             fieldsLine.addView(colRepeat)
             fieldsLine.addView(colDelay)
@@ -461,7 +465,11 @@ class MainActivity : AppCompatActivity() {
         AutoClickAccessibilityService.instance?.syncTargetsFromPrefs()
 
         if (!silent) {
-            Toast.makeText(this, "버튼 ${selectedTargetCount}개의 개별 설정이 저장되었습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                getString(R.string.toast_per_buttons_saved, selectedTargetCount),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -507,9 +515,9 @@ class MainActivity : AppCompatActivity() {
 
         if (!silent) {
             val msg = if (overwriteAllTargets) {
-                "모든 버튼에 일괄 적용됨 (간격 ${interval}ms / 유지 ${hold}ms)"
+                getString(R.string.toast_applied_all_targets, interval, hold)
             } else {
-                "기본 설정 저장됨 (기존 버튼별 개별 설정 유지)"
+                getString(R.string.toast_default_settings_saved)
             }
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
         }
@@ -531,33 +539,33 @@ class MainActivity : AppCompatActivity() {
     private fun refreshUiState() {
         val active = isAccessibilityServiceActive()
         if (active) {
-            tvPermissionStatus.text = "● 활성화됨"
+            tvPermissionStatus.text = getString(R.string.status_permission_active)
             tvPermissionStatus.setTextColor(Color.parseColor("#059669"))
-            btnOpenAccessibility.text = "접근성 설정 다시 확인"
+            btnOpenAccessibility.text = getString(R.string.btn_check_accessibility)
             btnOpenAccessibility.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
             layoutRestrictedGuide.visibility = View.GONE
         } else {
-            tvPermissionStatus.text = "● 권한 필요"
+            tvPermissionStatus.text = getString(R.string.status_permission_needed)
             tvPermissionStatus.setTextColor(Color.parseColor("#E11D48"))
-            btnOpenAccessibility.text = "접근성 권한 설정 열기"
+            btnOpenAccessibility.text = getString(R.string.btn_open_accessibility)
             btnOpenAccessibility.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#D97706"))
             layoutRestrictedGuide.visibility = View.VISIBLE
         }
 
         val overlayCompatOn = Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)
         if (overlayCompatOn) {
-            btnOverlayCompat.text = "✓ 화면 녹화 오버레이 호환 켜짐 (녹화 시 ①~⑤ 표시)"
+            btnOverlayCompat.text = getString(R.string.btn_overlay_compat_on)
             btnOverlayCompat.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#059669"))
         } else {
-            btnOverlayCompat.text = "화면 녹화 시 버튼 표시 켜기 (다른 앱 위에 표시 · 선택)"
+            btnOverlayCompat.text = getString(R.string.btn_overlay_compat_off)
             btnOverlayCompat.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
         }
 
         if (AutoClickAccessibilityService.isOverlayVisibleNow) {
-            btnToggleOverlay.text = "■ 플로팅 오토 클릭 바 닫기"
+            btnToggleOverlay.text = getString(R.string.btn_toggle_overlay_close)
             btnToggleOverlay.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#E11D48"))
         } else {
-            btnToggleOverlay.text = "▶ 플로팅 오토 클릭 바 켜기 (${selectedTargetCount}개)"
+            btnToggleOverlay.text = getString(R.string.btn_toggle_overlay_open, selectedTargetCount)
             btnToggleOverlay.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#2563EB"))
         }
     }
@@ -584,7 +592,7 @@ class MainActivity : AppCompatActivity() {
         }
         Toast.makeText(
             this,
-            "접근성 서비스가 연결되지 않았습니다. 접근성 설정에서 Allpick 오토 클릭커를 껐다가 다시 켜주세요.",
+            getString(R.string.toast_service_not_connected),
             Toast.LENGTH_LONG
         ).show()
         openAccessibilitySettingsSafe()
@@ -597,8 +605,13 @@ class MainActivity : AppCompatActivity() {
                 adUnitId = BuildConfig.ADMOB_BANNER_ID
                 setAdSize(AdSize.BANNER)
             }
+            val lp = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER_HORIZONTAL
+            )
             adBannerContainer.removeAllViews()
-            adBannerContainer.addView(adView)
+            adBannerContainer.addView(adView, lp)
             adView.loadAd(AdRequest.Builder().build())
             bannerAdView = adView
         } catch (_: Throwable) {

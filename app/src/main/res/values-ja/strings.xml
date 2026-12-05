@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">オートクリッカー</string>
+    <string name="accessibility_service_label">Allpick オートクリッカー 自動タッチ</string>
+    <string name="accessibility_service_description">ユーザーが画面上に配置した最大5か所のタッチポイント（①〜⑤）で自動タップを実行するためにユーザー補助権限を使用します。画面のテキストや個人情報は一切収集しません。</string>
+
+    <string name="language_dialog_title">言語を選択</string>
+    <string name="cd_language_button">言語を変更</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+
+    <string name="header_title">Allpick オートクリッカー</string>
+    <string name="header_subtitle">最大5個のマルチ自動ボタン · 個別速度設定 · 安全停止</string>
+
+    <string name="card1_title">1. ユーザー補助の権限状態</string>
+    <string name="status_permission_needed">● 権限が必要</string>
+    <string name="status_permission_active">● 有効</string>
+    <string name="card1_desc">自動タッチを実行するため、［インストール済みアプリ → Allpick オートクリッカー］のユーザー補助を1回だけ有効にしてください。画面内容や個人情報は収集しません。</string>
+    <string name="btn_open_accessibility">ユーザー補助設定を開く</string>
+    <string name="btn_check_accessibility">ユーザー補助設定を再確認</string>
+    <string name="restricted_guide_title">⚠️ グレーアウトして「制限付き設定」と表示されますか？（Android 13〜15）</string>
+    <string name="restricted_guide_steps">① 上の［ユーザー補助設定を開く］でAllpickを一度タップして案内を確認\n② 下の［アプリ情報を開く］→ 右上の ⋮ →［制限付き設定を許可］\n③ 再度［ユーザー補助設定を開く］→ インストール済みアプリ → AllpickをON</string>
+    <string name="btn_open_app_details">アプリ情報を開く（右上 ⋮ → 制限付き設定を許可）</string>
+    <string name="btn_overlay_compat_off">画面録画中にボタンを表示（他のアプリの上に重ねて表示 · 任意）</string>
+    <string name="btn_overlay_compat_on">✓ 画面録画オーバーレイ互換 ON（録画時に ①〜⑤ を表示）</string>
+
+    <string name="card2_title">2. 自動ボタン数を選択（最大5個）</string>
+    <string name="card2_desc">①〜⑤ボタンを画面上の好きな位置へドラッグし、短くタップすると個別の待機・長押し時間を変更できます。</string>
+    <string name="btn_count_1">1個</string>
+    <string name="btn_count_2">2個</string>
+    <string name="btn_count_3">3個</string>
+    <string name="btn_count_4">4個</string>
+    <string name="btn_count_5">5個</string>
+    <string name="btn_toggle_overlay_open">▶ フローティング自動クリックバーを表示（%1$d個）</string>
+    <string name="btn_toggle_overlay_open_default">▶ フローティング自動クリックバーを表示（1個）</string>
+    <string name="btn_toggle_overlay_close">■ フローティング自動クリックバーを閉じる</string>
+    <string name="per_button_section_title">ボタン別設定（ON/OFF · 連打回数 · 待機 ms · 長押し ms）</string>
+    <string name="btn_save_per_buttons">ボタン別設定を保存して適用</string>
+
+    <string name="card3_title">3. 基本速度と繰り返し設定</string>
+    <string name="label_default_interval">基本クリック間隔 (ms)</string>
+    <string name="label_default_hold">タッチ長押し時間 (ms)</string>
+    <string name="label_jitter_ms">ランダム時間ゆらぎ (±ms)</string>
+    <string name="label_jitter_px">ランダム位置ゆらぎ (±px)</string>
+    <string name="chk_infinite_loop">無限ループ</string>
+    <string name="label_max_cycles">指定回数：</string>
+    <string name="btn_save_settings">基本設定を保存（ボタン別設定を維持）</string>
+    <string name="btn_apply_all_targets">上記の基本間隔・長押し時間を全ボタン（①〜⑤）に一括適用</string>
+
+    <string name="card4_title">4. オートクリック即席テストエリア</string>
+    <string name="card4_desc">自動ボタン（①〜⑤）を下の緑色ボタンに重ねて ▶ を押し、正常にクリックされるかすぐ確認できます。</string>
+    <string name="test_target_label">ここにターゲットを置いてテスト\n累計 %1$d回（長押しでリセット）</string>
+    <string name="test_target_label_default">ここにターゲットを置いてテスト\n累計 0回（長押しでリセット）</string>
+    <string name="link_website">Allpick 無料ツール · PC版ダウンロード (allpick.org)</string>
+    <string name="link_privacy">プライバシーポリシーを見る</string>
+
+    <string name="per_button_enable_label">自動ボタン #%1$d を有効にする</string>
+    <string name="input_label_repeat">連打(回)</string>
+    <string name="input_label_delay">待機(ms)</string>
+    <string name="input_label_hold">長押し(ms)</string>
+
+    <string name="toast_app_details_hint">右上の ⋮ →［制限付き設定を許可］をタップしてからユーザー補助を有効にしてください。</string>
+    <string name="toast_app_details_fallback">設定 → アプリ → Allpick オートクリッカー → 右上 ⋮ → 制限付き設定を許可</string>
+    <string name="toast_overlay_compat_hint">Allpick オートクリッカーを許可してフローティングバーを開き直すと、画面録画に表示されます。</string>
+    <string name="toast_overlay_compat_fallback">設定 → アプリ → 他のアプリの上に重ねて表示 → Allpick オートクリッカーを許可</string>
+
+    <string name="disclosure_title">ユーザー補助サービス権限のご案内と同意</string>
+    <string name="disclosure_message">Allpick オートクリッカーは、ユーザーが画面上に配置した最大5か所（①〜⑤）への自動タッチ実行とフローティング操作バー表示のために、Androidのユーザー補助サービス（AccessibilityService API）を使用します。\n\n• 画面のテキスト、パスワード、金融情報、個人情報を読み取ったり保存・収集・外部送信することは一切ありません。\n• 開始（▶）ボタンを押した時のみ指定位置をタップし、いつでもユーザー補助設定から権限を解除できます。\n\n上記に同意してユーザー補助設定画面を開きますか？</string>
+    <string name="disclosure_agree">同意して設定を開く</string>
+    <string name="disclosure_privacy">プライバシーポリシー</string>
+    <string name="disclosure_decline">拒否</string>
+
+    <string name="toast_accessibility_settings_fallback">設定 → ユーザー補助から Allpick オートクリッカーを有効にしてください。</string>
+    <string name="toast_per_buttons_saved">%1$d個のボタン別設定を保存しました。</string>
+    <string name="toast_applied_all_targets">全ボタンに一括適用しました（間隔 %1$dms / 長押し %2$dms）</string>
+    <string name="toast_default_settings_saved">基本設定を保存しました（ボタン別の個別設定を維持）</string>
+    <string name="toast_service_not_connected">ユーザー補助サービスが接続されていません。ユーザー補助設定で Allpick オートクリッカーを一度オフにして再度オンにしてください。</string>
+
+    <string name="toast_overlay_failed">オーバーレイを表示できません。ユーザー補助権限を再度有効にしてください。</string>
+    <string name="toast_stop_before_add">実行を停止してからボタンを追加してください。</string>
+    <string name="toast_stop_before_remove">実行を停止してからボタンを削除してください。</string>
+    <string name="toast_max_targets">自動ボタンは最大%1$d個まで追加できます。</string>
+    <string name="toast_min_targets">最低1個の自動ボタンを残す必要があります。</string>
+    <string name="dialog_target_title">自動ボタン #%1$d の個別設定</string>
+    <string name="dialog_target_enable">このボタン（#%1$d）を有効化（オフでスキップ）</string>
+    <string name="dialog_target_repeat_label">連続クリック回数（1〜%1$d回）</string>
+    <string name="dialog_target_delay_label">クリック後の待機時間（ms · 最小 %1$dms）</string>
+    <string name="dialog_target_hold_label">タッチ長押し時間（ms · 20〜2000ms）</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="toast_target_saved">#%1$d を保存（%2$s · %3$d回 · 待機 %4$dms）</string>
+    <string name="toast_target_dialog_failed">設定ウィンドウを開けません。メインアプリからボタン別設定を変更してください。</string>
+    <string name="toast_no_enabled_targets">有効な自動ボタンがありません。最低1個のボタンを有効にしてください。</string>
+    <string name="badge_cycle_count">%1$d回</string>
+
+    <string name="cross_promo_title">Allpickの他の無料アプリ</string>
+    <string name="cross_promo_subtitle">Google Playから今すぐダウンロード</string>
+    <string name="cross_promo_cta">Google Playで入手 →</string>
+</resources>

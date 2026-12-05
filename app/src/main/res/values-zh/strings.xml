@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">自动点击器</string>
+    <string name="accessibility_service_label">Allpick 自动点击器自动触控</string>
+    <string name="accessibility_service_description">使用无障碍权限在用户手动放置的最多 5 个触控点（①~⑤）上执行自动点击手势。绝不收集屏幕文本或任何个人信息。</string>
+
+    <string name="language_dialog_title">选择语言</string>
+    <string name="cd_language_button">切换语言</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+
+    <string name="header_title">Allpick 自动点击器</string>
+    <string name="header_subtitle">最多 5 个多点自动按钮 · 独立速度设置 · 安全停止</string>
+
+    <string name="card1_title">1. 无障碍权限状态</string>
+    <string name="status_permission_needed">● 需要权限</string>
+    <string name="status_permission_active">● 已启用</string>
+    <string name="card1_desc">请在 [已安装的应用 → Allpick 自动点击器] 中开启一次无障碍服务即可自动点击。绝不收集屏幕内容或个人信息。</string>
+    <string name="btn_open_accessibility">打开无障碍权限设置</string>
+    <string name="btn_check_accessibility">重新检查无障碍设置</string>
+    <string name="restricted_guide_title">⚠️ 显示灰色并提示「受限设置」？（Android 13~15）</string>
+    <string name="restricted_guide_steps">① 先点上方 [打开无障碍权限设置] 中的 Allpick 一次，查看拦截提示\n② 点下方 [立即打开应用信息] → 右上角 ⋮（三个点）→ [允许受限设置]\n③ 再返回 [打开无障碍权限设置] → 已安装的应用 → 开启 Allpick</string>
+    <string name="btn_open_app_details">立即打开应用信息（右上角 ⋮ → 允许受限设置）</string>
+    <string name="btn_overlay_compat_off">录屏时显示按钮（悬浮窗权限 · 可选）</string>
+    <string name="btn_overlay_compat_on">✓ 已开启录屏悬浮窗兼容（录屏时显示 ①~⑤）</string>
+
+    <string name="card2_title">2. 选择自动按钮数量（最多 5 个）</string>
+    <string name="card2_desc">将 ①~⑤ 按钮拖动到屏幕任意位置，轻点单个按钮即可修改其独立等待与按住时间。</string>
+    <string name="btn_count_1">1个</string>
+    <string name="btn_count_2">2个</string>
+    <string name="btn_count_3">3个</string>
+    <string name="btn_count_4">4个</string>
+    <string name="btn_count_5">5个</string>
+    <string name="btn_toggle_overlay_open">▶ 开启悬浮自动点击栏（%1$d个）</string>
+    <string name="btn_toggle_overlay_open_default">▶ 开启悬浮自动点击栏（1个）</string>
+    <string name="btn_toggle_overlay_close">■ 关闭悬浮自动点击栏</string>
+    <string name="per_button_section_title">各按钮独立设置（开关 · 连点次数 · 等待 ms · 按住 ms）</string>
+    <string name="btn_save_per_buttons">保存并应用各按钮独立设置</string>
+
+    <string name="card3_title">3. 默认速度与循环设置</string>
+    <string name="label_default_interval">默认点击间隔 (ms)</string>
+    <string name="label_default_hold">触控按住时长 (ms)</string>
+    <string name="label_jitter_ms">随机时间偏移 (±ms)</string>
+    <string name="label_jitter_px">随机位置偏移 (±px)</string>
+    <string name="chk_infinite_loop">无限循环</string>
+    <string name="label_max_cycles">指定次数：</string>
+    <string name="btn_save_settings">保存默认设置（保留各按钮独立值）</string>
+    <string name="btn_apply_all_targets">将上方默认间隔与按住时长批量应用到所有按钮（①~⑤）</string>
+
+    <string name="card4_title">4. 自动点击即时测试区</string>
+    <string name="card4_desc">将自动按钮（①~⑤）拖到下方绿色按钮上，点击 ▶ 即可立即测试点击效果。</string>
+    <string name="test_target_label">将目标拖到这里测试\n累计 %1$d 次（长按重置）</string>
+    <string name="test_target_label_default">将目标拖到这里测试\n累计 0 次（长按重置）</string>
+    <string name="link_website">Allpick 免费工具 · 下载电脑版 (allpick.org)</string>
+    <string name="link_privacy">查看隐私政策 (Privacy Policy)</string>
+
+    <string name="per_button_enable_label">启用自动按钮 #%1$d</string>
+    <string name="input_label_repeat">连点(次)</string>
+    <string name="input_label_delay">等待(ms)</string>
+    <string name="input_label_hold">按住(ms)</string>
+
+    <string name="toast_app_details_hint">请点击右上角 ⋮（三个点）→ [允许受限设置]，然后再开启无障碍权限。</string>
+    <string name="toast_app_details_fallback">设置 → 应用 → Allpick 自动点击器 → 右上角 ⋮ → 允许受限设置</string>
+    <string name="toast_overlay_compat_hint">允许 Allpick 自动点击器后重新打开悬浮栏，即可在录屏中正常显示按钮。</string>
+    <string name="toast_overlay_compat_fallback">设置 → 应用 → 显示在其他应用上层 → 允许 Allpick 自动点击器</string>
+
+    <string name="disclosure_title">无障碍服务（AccessibilityService）权限说明与同意</string>
+    <string name="disclosure_message">Allpick 自动点击器使用 Android 无障碍服务（AccessibilityService API）在用户手动放置的最多 5 个屏幕位置（①~⑤）执行自动触控手势，并显示屏幕悬浮控制栏。\n\n• 绝不读取、保存、收集或向外传输屏幕文本、密码、金融信息或个人隐私。\n• 仅在您按下开始（▶）按钮时点击指定位置，您随时可在无障碍设置中撤销权限。\n\n您是否同意上述内容并前往无障碍权限设置页面？</string>
+    <string name="disclosure_agree">同意并打开设置</string>
+    <string name="disclosure_privacy">隐私政策</string>
+    <string name="disclosure_decline">拒绝</string>
+
+    <string name="toast_accessibility_settings_fallback">请在「设置 → 无障碍」菜单中开启 Allpick 自动点击器。</string>
+    <string name="toast_per_buttons_saved">已保存 %1$d 个按钮的独立设置。</string>
+    <string name="toast_applied_all_targets">已批量应用到全部按钮（间隔 %1$dms / 按住 %2$dms）</string>
+    <string name="toast_default_settings_saved">默认设置已保存（保留各按钮现有独立设置）</string>
+    <string name="toast_service_not_connected">无障碍服务未连接。请在无障碍设置中关闭并重新开启 Allpick 自动点击器。</string>
+
+    <string name="toast_overlay_failed">无法显示悬浮窗，请重新开启无障碍权限。</string>
+    <string name="toast_stop_before_add">请先停止运行再添加按钮。</string>
+    <string name="toast_stop_before_remove">请先停止运行再删除按钮。</string>
+    <string name="toast_max_targets">最多只能添加 %1$d 个自动按钮。</string>
+    <string name="toast_min_targets">至少需要保留 1 个自动按钮。</string>
+    <string name="dialog_target_title">自动按钮 #%1$d 独立设置</string>
+    <string name="dialog_target_enable">启用此按钮（#%1$d，取消勾选将跳过）</string>
+    <string name="dialog_target_repeat_label">连续点击次数（1~%1$d次）</string>
+    <string name="dialog_target_delay_label">点击后等待下次操作时间（ms · 最低 %1$dms）</string>
+    <string name="dialog_target_hold_label">触控按住时长（ms · 20~2000ms）</string>
+    <string name="state_on">开</string>
+    <string name="state_off">关</string>
+    <string name="toast_target_saved">#%1$d 已保存（%2$s · %3$d次 · 等待 %4$dms）</string>
+    <string name="toast_target_dialog_failed">无法打开设置弹窗，请在主应用中修改各按钮设置。</string>
+    <string name="toast_no_enabled_targets">没有已启用的自动按钮，请至少启用 1 个按钮。</string>
+    <string name="badge_cycle_count">%1$d次</string>
+
+    <string name="cross_promo_title">Allpick 更多免费应用</string>
+    <string name="cross_promo_subtitle">在 Google Play 直接下载</string>
+    <string name="cross_promo_cta">前往 Google Play 下载 →</string>
+</resources>

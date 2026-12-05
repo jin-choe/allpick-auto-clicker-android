@@ -30,6 +30,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.StringRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -189,7 +190,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         if (!buildControlBar()) {
             Toast.makeText(
                 this,
-                "오버레이를 표시할 수 없습니다. 접근성 권한을 다시 켜주세요.",
+                str(R.string.toast_overlay_failed),
                 Toast.LENGTH_LONG
             ).show()
             return
@@ -333,7 +334,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         // Add target (+)
         val addBtn = makeCircleButton("+", "#059669") {
             if (isRunningNow) {
-                Toast.makeText(this, "실행 중지 후 버튼을 추가해 주세요.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, str(R.string.toast_stop_before_add), Toast.LENGTH_SHORT).show()
             } else {
                 addNewTarget(showToastOnMax = true)
             }
@@ -343,7 +344,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         // Remove target (-)
         val subBtn = makeCircleButton("−", "#475569") {
             if (isRunningNow) {
-                Toast.makeText(this, "실행 중지 후 버튼을 삭제해 주세요.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, str(R.string.toast_stop_before_remove), Toast.LENGTH_SHORT).show()
             } else {
                 removeLastTarget(showToastOnMin = true)
             }
@@ -429,7 +430,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
             if (showToastOnMax) {
                 Toast.makeText(
                     this,
-                    "오토 버튼은 최대 ${ClickPrefs.MAX_TARGETS}개까지 추가할 수 있습니다.",
+                    str(R.string.toast_max_targets, ClickPrefs.MAX_TARGETS),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -502,7 +503,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
     private fun removeLastTarget(showToastOnMin: Boolean) {
         if (targetHolders.size <= 1) {
             if (showToastOnMin) {
-                Toast.makeText(this, "최소 1개의 오토 버튼은 유지해야 합니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, str(R.string.toast_min_targets), Toast.LENGTH_SHORT).show()
             }
             return
         }
@@ -529,21 +530,22 @@ class AutoClickAccessibilityService : AccessibilityService() {
     }
 
     private fun showTargetConfigDialog(holder: TargetHolder) {
-        val themedCtx = ContextThemeWrapper(this, R.style.Theme_AllpickAutoClicker)
+        val localized = LocaleHelper.localizedContext(this)
+        val themedCtx = ContextThemeWrapper(localized, R.style.Theme_AllpickAutoClicker)
         val container = LinearLayout(themedCtx).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(14), dp(20), dp(8))
         }
 
         val chkEnabled = CheckBox(themedCtx).apply {
-            text = "이 버튼(#${holder.point.id}) 활성화 (체크 해제 시 건너뜀)"
+            text = localized.getString(R.string.dialog_target_enable, holder.point.id)
             isChecked = holder.point.enabled
             setTextColor(Color.parseColor("#0F172A"))
             textSize = 13.5f
         }
 
         val lblRepeat = TextView(themedCtx).apply {
-            text = "연속 클릭 횟수 (1~${ClickPrefs.MAX_REPEAT}회)"
+            text = localized.getString(R.string.dialog_target_repeat_label, ClickPrefs.MAX_REPEAT)
             textSize = 13f
             setTextColor(Color.parseColor("#334155"))
             setPadding(0, dp(10), 0, 0)
@@ -554,7 +556,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         }
 
         val lblDelay = TextView(themedCtx).apply {
-            text = "클릭 후 다음 동작까지 대기 시간 (ms · 최소 ${ClickPrefs.MIN_INTERVAL_MS}ms)"
+            text = localized.getString(R.string.dialog_target_delay_label, ClickPrefs.MIN_INTERVAL_MS)
             textSize = 13f
             setTextColor(Color.parseColor("#334155"))
             setPadding(0, dp(10), 0, 0)
@@ -565,7 +567,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         }
 
         val lblHold = TextView(themedCtx).apply {
-            text = "터치 유지 시간 (ms · 20~2000ms)"
+            text = localized.getString(R.string.dialog_target_hold_label)
             textSize = 13f
             setTextColor(Color.parseColor("#334155"))
             setPadding(0, dp(10), 0, 0)
@@ -584,9 +586,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
         container.addView(edtHold)
 
         val dialog = AlertDialog.Builder(themedCtx)
-            .setTitle("오토 버튼 #${holder.point.id} 개별 설정")
+            .setTitle(localized.getString(R.string.dialog_target_title, holder.point.id))
             .setView(container)
-            .setPositiveButton("저장") { _, _ ->
+            .setPositiveButton(localized.getString(R.string.action_save)) { _, _ ->
                 val r = edtRepeat.text.toString().toIntOrNull() ?: holder.point.repeatCount
                 val d = edtDelay.text.toString().toLongOrNull() ?: holder.point.delayMs
                 val h = edtHold.text.toString().toLongOrNull() ?: holder.point.holdMs
@@ -597,20 +599,31 @@ class AutoClickAccessibilityService : AccessibilityService() {
                 holder.view.alpha = if (holder.point.enabled) 0.96f else 0.30f
                 persistTargets()
                 notifyStateChanged()
+                val stateLabel = if (holder.point.enabled) {
+                    localized.getString(R.string.state_on)
+                } else {
+                    localized.getString(R.string.state_off)
+                }
                 Toast.makeText(
                     this,
-                    "#${holder.point.id} 저장됨 (${if (holder.point.enabled) "ON" else "OFF"} · ${holder.point.repeatCount}회 · 대기 ${holder.point.delayMs}ms)",
+                    localized.getString(
+                        R.string.toast_target_saved,
+                        holder.point.id,
+                        stateLabel,
+                        holder.point.repeatCount,
+                        holder.point.delayMs
+                    ),
                     Toast.LENGTH_SHORT
                 ).show()
             }
-            .setNegativeButton("취소", null)
+            .setNegativeButton(localized.getString(R.string.action_cancel), null)
             .create()
 
         try {
             dialog.window?.setType(resolveOverlayWindowType())
             dialog.show()
         } catch (_: Exception) {
-            Toast.makeText(this, "설정 창을 열 수 없습니다. 메인 앱에서 버튼별 설정을 변경해 주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, localized.getString(R.string.toast_target_dialog_failed), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -618,7 +631,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         if (isRunningNow) return
         val enabledCount = targetHolders.count { it.point.enabled }
         if (targetHolders.isEmpty() || enabledCount == 0) {
-            Toast.makeText(this, "활성화된 오토 버튼이 없습니다. 최소 1개 버튼을 켜주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, str(R.string.toast_no_enabled_targets), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -683,7 +696,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
                 }
 
                 totalCycleCount++
-                lblCountBadge?.text = "${totalCycleCount}회"
+                lblCountBadge?.text = str(R.string.badge_cycle_count, totalCycleCount)
 
                 if (!settings.infiniteLoop && totalCycleCount >= settings.maxCycles) {
                     stopClicking(triggerAd = true)
@@ -775,7 +788,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         if (isRunningNow) {
             playBtn.text = "⏸"
             bg?.setColor(Color.parseColor("#E11D48"))
-            lblCountBadge?.text = "${totalCycleCount}회"
+            lblCountBadge?.text = str(R.string.badge_cycle_count, totalCycleCount)
         } else {
             playBtn.text = "▶"
             bg?.setColor(Color.parseColor("#2563EB"))
@@ -870,6 +883,11 @@ class AutoClickAccessibilityService : AccessibilityService() {
 
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density + 0.5f).toInt()
+
+    private fun str(@StringRes resId: Int, vararg args: Any): String {
+        val ctx = LocaleHelper.localizedContext(this)
+        return if (args.isEmpty()) ctx.getString(resId) else ctx.getString(resId, *args)
+    }
 
     private fun notifyStateChanged() {
         mainHandler.post { stateListener?.invoke() }

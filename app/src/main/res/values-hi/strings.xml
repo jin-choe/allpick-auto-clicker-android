@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ऑटो क्लिकर</string>
+    <string name="accessibility_service_label">Allpick ऑटो क्लिकर ऑटो-टच</string>
+    <string name="accessibility_service_description">उपयोगकर्ता द्वारा स्क्रीन पर रखे गए अधिकतम 5 टच पॉइंट (①–⑤) पर ऑटोमैटिक टैप जेस्चर करने के लिए एक्सेसिबिलिटी अनुमति का उपयोग करता है। स्क्रीन का टेक्स्ट या कोई भी व्यक्तिगत जानकारी एकत्र नहीं की जाती।</string>
+
+    <string name="language_dialog_title">भाषा चुनें</string>
+    <string name="cd_language_button">भाषा बदलें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+
+    <string name="header_title">Allpick ऑटो क्लिकर</string>
+    <string name="header_subtitle">अधिकतम 5 मल्टी ऑटो-बटन · अलग गति सेटिंग · सुरक्षित स्टॉप</string>
+
+    <string name="card1_title">1. एक्सेसिबिलिटी अनुमति स्थिति</string>
+    <string name="status_permission_needed">● आवश्यक</string>
+    <string name="status_permission_active">● सक्रिय</string>
+    <string name="card1_desc">ऑटो-टैप चलाने के लिए [इंस्टॉल किए गए ऐप्स → Allpick ऑटो क्लिकर] में एक्सेसिबिलिटी को एक बार चालू करें। स्क्रीन सामग्री या व्यक्तिगत डेटा एकत्र नहीं किया जाता।</string>
+    <string name="btn_open_accessibility">एक्सेसिबिलिटी सेटिंग्स खोलें</string>
+    <string name="btn_check_accessibility">एक्सेसिबिलिटी सेटिंग्स फिर देखें</string>
+    <string name="restricted_guide_title">⚠️ ग्रे होकर \'प्रतिबंधित सेटिंग\' दिख रहा है? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① ऊपर [एक्सेसिबिलिटी सेटिंग्स खोलें] में Allpick को एक बार टैप कर सूचना देखें\n② नीचे [ऐप जानकारी खोलें] → ऊपर दाएं ⋮ मेनू → [प्रतिबंधित सेटिंग्स की अनुमति दें]\n③ फिर [एक्सेसिबिलिटी सेटिंग्स खोलें] → इंस्टॉल किए गए ऐप्स → Allpick चालू (ON) करें</string>
+    <string name="btn_open_app_details">ऐप जानकारी खोलें (ऊपर दाएं ⋮ → प्रतिबंधित सेटिंग्स की अनुमति दें)</string>
+    <string name="btn_overlay_compat_off">स्क्रीन रिकॉर्डिंग में बटन दिखाएं (अन्य ऐप्स के ऊपर · वैकल्पिक)</string>
+    <string name="btn_overlay_compat_on">✓ स्क्रीन रिकॉर्डिंग ओवरले चालू (रिकॉर्डिंग में ①–⑤ दिखेंगे)</string>
+
+    <string name="card2_title">2. ऑटो बटन संख्या चुनें (अधिकतम 5)</string>
+    <string name="card2_desc">①–⑤ बटन को स्क्रीन पर खींचकर रखें। प्रत्येक बटन को हल्का टैप करके उसका अलग विलंब व होल्ड समय बदलें।</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ फ्लोटिंग ऑटो-क्लिक बार शुरू करें (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ फ्लोटिंग ऑटो-क्लिक बार शुरू करें (1)</string>
+    <string name="btn_toggle_overlay_close">■ फ्लोटिंग ऑटो-क्लिक बार बंद करें</string>
+    <string name="per_button_section_title">प्रत्येक बटन की सेटिंग (ON/OFF · दोहराव · विलंब ms · होल्ड ms)</string>
+    <string name="btn_save_per_buttons">प्रत्येक बटन की सेटिंग सहेजें व लागू करें</string>
+
+    <string name="card3_title">3. डिफ़ॉल्ट गति और दोहराव सेटिंग्स</string>
+    <string name="label_default_interval">डिफ़ॉल्ट अंतराल (ms)</string>
+    <string name="label_default_hold">टच होल्ड अवधि (ms)</string>
+    <string name="label_jitter_ms">रैंडम समय अंतर (±ms)</string>
+    <string name="label_jitter_px">रैंडम स्थिति अंतर (±px)</string>
+    <string name="chk_infinite_loop">अनंत दोहराव</string>
+    <string name="label_max_cycles">चक्र संख्या:</string>
+    <string name="btn_save_settings">डिफ़ॉल्ट सेटिंग सहेजें (बटन के अलग मान बने रहेंगे)</string>
+    <string name="btn_apply_all_targets">ऊपर का डिफ़ॉल्ट अंतराल व होल्ड सभी बटन (①–⑤) पर लागू करें</string>
+
+    <string name="card4_title">4. त्वरित ऑटो-क्लिक टेस्ट पैड</string>
+    <string name="card4_desc">नीचे हरे बटन पर ऑटो बटन (①–⑤) रखें और तुरंत टैप जाँचने के लिए ▶ दबाएँ।</string>
+    <string name="test_target_label">परीक्षण के लिए टारगेट यहाँ रखें\nकुल %1$d बार (रीसेट के लिए देर तक दबाएँ)</string>
+    <string name="test_target_label_default">परीक्षण के लिए टारगेट यहाँ रखें\nकुल 0 बार (रीसेट के लिए देर तक दबाएँ)</string>
+    <string name="link_website">Allpick मुफ्त टूल्स · PC संस्करण डाउनलोड (allpick.org)</string>
+    <string name="link_privacy">गोपनीयता नीति (Privacy Policy) देखें</string>
+
+    <string name="per_button_enable_label">ऑटो बटन #%1$d चालू करें</string>
+    <string name="input_label_repeat">दोहराव</string>
+    <string name="input_label_delay">विलंब (ms)</string>
+    <string name="input_label_hold">होल्ड (ms)</string>
+
+    <string name="toast_app_details_hint">ऊपर दाएं ⋮ मेनू → [प्रतिबंधित सेटिंग्स की अनुमति दें] टैप करें, फिर एक्सेसिबिलिटी चालू करें।</string>
+    <string name="toast_app_details_fallback">सेटिंग्स → ऐप्स → Allpick ऑटो क्लिकर → ऊपर दाएं ⋮ → प्रतिबंधित सेटिंग्स की अनुमति दें</string>
+    <string name="toast_overlay_compat_hint">Allpick ऑटो क्लिकर को अनुमति दें और फ्लोटिंग बार फिर खोलें ताकि स्क्रीन रिकॉर्डिंग में बटन दिखें।</string>
+    <string name="toast_overlay_compat_fallback">सेटिंग्स → ऐप्स → अन्य ऐप्स के ऊपर दिखाएँ → Allpick ऑटो क्लिकर को अनुमति दें</string>
+
+    <string name="disclosure_title">एक्सेसिबिलिटी सेवा अनुमति और सहमति</string>
+    <string name="disclosure_message">Allpick ऑटो क्लिकर स्क्रीन पर आपके द्वारा रखे गए अधिकतम 5 स्थानों (①–⑤) पर ऑटोमैटिक टच जेस्चर चलाने और फ्लोटिंग कंट्रोल बार दिखाने के लिए Android AccessibilityService API का उपयोग करता है।\n\n• हम स्क्रीन का टेक्स्ट, पासवर्ड, वित्तीय डेटा या कोई व्यक्तिगत जानकारी कभी नहीं पढ़ते, सहेजते, एकत्र करते या बाहर भेजते।\n• केवल आपके द्वारा स्टार्ट (▶) दबाने पर ही टैप चलता है, और आप एक्सेसिबिलिटी सेटिंग्स में कभी भी अनुमति हटा सकते हैं।\n\nक्या आप सहमत हैं और एक्सेसिबिलिटी सेटिंग्स खोलना चाहते हैं?</string>
+    <string name="disclosure_agree">सहमत हों और सेटिंग्स खोलें</string>
+    <string name="disclosure_privacy">गोपनीयता नीति</string>
+    <string name="disclosure_decline">अस्वीकार</string>
+
+    <string name="toast_accessibility_settings_fallback">कृपया सेटिंग्स → एक्सेसिबिलिटी में Allpick ऑटो क्लिकर चालू करें।</string>
+    <string name="toast_per_buttons_saved">%1$d बटन की अलग सेटिंग्स सहेजी गईं।</string>
+    <string name="toast_applied_all_targets">सभी बटन पर लागू हुआ (अंतराल %1$dms / होल्ड %2$dms)</string>
+    <string name="toast_default_settings_saved">डिफ़ॉल्ट सेटिंग्स सहेजी गईं (प्रत्येक बटन की सेटिंग सुरक्षित)</string>
+    <string name="toast_service_not_connected">एक्सेसिबिलिटी सेवा कनेक्ट नहीं है। कृपया एक्सेसिबिलिटी सेटिंग्स में Allpick ऑटो क्लिकर को बंद करके फिर से चालू करें।</string>
+
+    <string name="toast_overlay_failed">ओवरले नहीं दिख सका। कृपया एक्सेसिबिलिटी अनुमति फिर से चालू करें।</string>
+    <string name="toast_stop_before_add">बटन जोड़ने से पहले ऑटो-क्लिकिंग रोकें।</string>
+    <string name="toast_stop_before_remove">बटन हटाने से पहले ऑटो-क्लिकिंग रोकें।</string>
+    <string name="toast_max_targets">आप अधिकतम %1$d ऑटो बटन जोड़ सकते हैं।</string>
+    <string name="toast_min_targets">कम से कम 1 ऑटो बटन रहना आवश्यक है।</string>
+    <string name="dialog_target_title">ऑटो बटन #%1$d सेटिंग्स</string>
+    <string name="dialog_target_enable">बटन #%1$d सक्षम करें (अनचेक करने पर छूटेगा)</string>
+    <string name="dialog_target_repeat_label">लगातार टैप संख्या (1–%1$d)</string>
+    <string name="dialog_target_delay_label">अगली क्रिया से पहले प्रतीक्षा (ms · न्यूनतम %1$dms)</string>
+    <string name="dialog_target_hold_label">टच होल्ड अवधि (ms · 20–2000ms)</string>
+    <string name="state_on">चालू</string>
+    <string name="state_off">बंद</string>
+    <string name="toast_target_saved">#%1$d सहेजा गया (%2$s · %3$d बार · प्रतीक्षा %4$dms)</string>
+    <string name="toast_target_dialog_failed">सेटिंग्स विंडो नहीं खुल सकी। कृपया मुख्य ऐप में प्रत्येक बटन की सेटिंग बदलें।</string>
+    <string name="toast_no_enabled_targets">कोई सक्रिय ऑटो बटन नहीं है। कृपया कम से कम 1 बटन चालू करें।</string>
+    <string name="badge_cycle_count">%1$d</string>
+
+    <string name="cross_promo_title">Allpick के अन्य मुफ्त ऐप्स</string>
+    <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
+    <string name="cross_promo_cta">Google Play से पाएं →</string>
+</resources>
