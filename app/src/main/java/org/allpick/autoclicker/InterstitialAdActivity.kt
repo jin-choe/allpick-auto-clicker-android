@@ -13,7 +13,7 @@ class InterstitialAdActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (AutoClickAccessibilityService.isRunningNow) {
+        if (AutoClickAccessibilityService.isRunningNow || AdFreeBillingManager.isAdFree(this)) {
             finish()
             return
         }

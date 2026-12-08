@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.autoclicker"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.2.0"
+        versionCode = 10
+        versionName = "1.3.0"
 
         // Google official AdMob test IDs by default.
         // Note: GitHub Actions passes empty string "" for unset secrets, so treat blank as unset!
@@ -93,6 +93,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.google.android.gms:play-services-ads:24.1.0")
+    implementation("com.android.billingclient:billing-ktx:7.1.1")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")

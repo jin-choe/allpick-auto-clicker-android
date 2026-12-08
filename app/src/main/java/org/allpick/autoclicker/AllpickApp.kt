@@ -12,6 +12,7 @@ class AllpickApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AdFreeBillingManager.init(this)
         appScope.launch {
             try {
                 MobileAds.initialize(this@AllpickApp) {

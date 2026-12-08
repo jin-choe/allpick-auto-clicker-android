@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rootContainer: LinearLayout
     private lateinit var btnLanguage: Button
+    private lateinit var btnRemoveAds: Button
     private lateinit var tvPermissionStatus: TextView
     private lateinit var btnOpenAccessibility: Button
     private lateinit var layoutRestrictedGuide: LinearLayout
@@ -70,6 +71,12 @@ class MainActivity : AppCompatActivity() {
     private var selectedTargetCount = 1
     private var testClickCount = 0
 
+    private val billingStateListener: (Boolean) -> Unit = { _ ->
+        if (!isFinishing && !isDestroyed) {
+            refreshAdFreeUi()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         SystemBarsHelper.enableEdgeToEdge(
@@ -81,6 +88,7 @@ class MainActivity : AppCompatActivity() {
 
         rootContainer = findViewById(R.id.rootContainer)
         btnLanguage = findViewById(R.id.btnLanguage)
+        btnRemoveAds = findViewById(R.id.btnRemoveAds)
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         btnOpenAccessibility = findViewById(R.id.btnOpenAccessibility)
         layoutRestrictedGuide = findViewById(R.id.layoutRestrictedGuide)
@@ -114,14 +122,20 @@ class MainActivity : AppCompatActivity() {
         updateLanguageButtonLabel()
         loadInitialState()
         bindListeners()
-        setupBannerAd()
+        AdFreeBillingManager.init(this)
+        AdFreeBillingManager.addListener(billingStateListener)
+        refreshAdFreeUi()
         AdManager.preloadInterstitial(this)
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
         super.onResume()
-        bannerAdView?.resume()
+        AdFreeBillingManager.refreshPurchases(this)
+        refreshAdFreeUi()
+        if (!AdFreeBillingManager.isAdFree(this)) {
+            bannerAdView?.resume()
+        }
         updateLanguageButtonLabel()
         AutoClickAccessibilityService.stateListener = {
             refreshUiState()
@@ -138,6 +152,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        AdFreeBillingManager.removeListener(billingStateListener)
         bannerAdView?.destroy()
         bannerAdView = null
         super.onDestroy()
@@ -171,6 +186,10 @@ class MainActivity : AppCompatActivity() {
     private fun bindListeners() {
         btnLanguage.setOnClickListener {
             LocaleHelper.showLanguagePicker(this)
+        }
+
+        btnRemoveAds.setOnClickListener {
+            AdFreeDialog.show(this)
         }
 
         btnOpenAccessibility.setOnClickListener {
@@ -253,8 +272,12 @@ class MainActivity : AppCompatActivity() {
             savePerButtonRows(silent = true)
             if (AutoClickAccessibilityService.isOverlayVisibleNow) {
                 sendServiceAction(AutoClickAccessibilityService.ACTION_HIDE_OVERLAY)
-            } else {
+            } else if (AutoClickAccessibilityService.instance == null) {
                 sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
+            } else {
+                AdManager.showBeforeAction(this) {
+                    sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
+                }
             }
         }
 
@@ -598,8 +621,35 @@ class MainActivity : AppCompatActivity() {
         openAccessibilitySettingsSafe()
     }
 
+    private fun refreshAdFreeUi() {
+        val isAdFree = AdFreeBillingManager.isAdFree(this)
+        if (isAdFree) {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads_active)
+            btnRemoveAds.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#065F46"))
+            btnRemoveAds.setTextColor(Color.parseColor("#D1FAE5"))
+            bannerAdView?.destroy()
+            bannerAdView = null
+            adBannerContainer.removeAllViews()
+            adBannerContainer.visibility = View.GONE
+            AdManager.clearCachedAd()
+        } else {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads)
+            btnRemoveAds.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#1E293B"))
+            btnRemoveAds.setTextColor(Color.parseColor("#FDE68A"))
+            adBannerContainer.visibility = View.VISIBLE
+            if (bannerAdView == null) {
+                setupBannerAd()
+            }
+        }
+    }
+
     private fun setupBannerAd() {
+        if (AdFreeBillingManager.isAdFree(this)) {
+            adBannerContainer.visibility = View.GONE
+            return
+        }
         if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        if (bannerAdView != null) return
         try {
             val adView = AdView(this).apply {
                 adUnitId = BuildConfig.ADMOB_BANNER_ID

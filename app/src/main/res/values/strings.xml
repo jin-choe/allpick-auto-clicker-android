@@ -96,4 +96,28 @@
     <string name="cross_promo_title">More Free Apps by Allpick</string>
     <string name="cross_promo_subtitle">Download directly from Google Play</string>
     <string name="cross_promo_cta">Get on Google Play →</string>
+
+    <string name="btn_remove_ads">✨ Remove Ads</string>
+    <string name="btn_remove_ads_active">✓ Ad-Free Active</string>
+    <string name="adfree_dialog_title">Remove All Ads</string>
+    <string name="adfree_dialog_subtitle">Enjoy Allpick Auto Clicker with zero banners and zero interstitial ads.</string>
+    <string name="adfree_active_badge">✓ Ad-Free Subscription Active</string>
+    <string name="adfree_plan_monthly_title">Monthly Plan</string>
+    <string name="adfree_plan_monthly_desc">Flexible monthly subscription · Cancel anytime</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / month</string>
+    <string name="adfree_plan_yearly_title">Yearly Plan</string>
+    <string name="adfree_plan_yearly_desc">Best value · Save 50% compared to monthly</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / year</string>
+    <string name="adfree_badge_50_off">50% OFF</string>
+    <string name="adfree_btn_subscribe">Subscribe</string>
+    <string name="adfree_billing_note">Subscriptions are billed through Google Play and renew automatically unless cancelled at least 24 hours before renewal.</string>
+    <string name="adfree_btn_restore">Restore Purchases</string>
+    <string name="adfree_btn_close">Close</string>
+    <string name="billing_not_ready">Google Play Billing is loading product info. Please try again in a moment.</string>
+    <string name="billing_purchase_success">Ad-Free activated! All ads have been removed.</string>
+    <string name="billing_purchase_pending">Your purchase is pending confirmation from Google Play.</string>
+    <string name="billing_purchase_failed">Purchase could not be completed. Please try again later.</string>
+    <string name="billing_already_subscribed">You already have an active Ad-Free subscription.</string>
+    <string name="billing_restore_found">Active Ad-Free subscription restored!</string>
+    <string name="billing_restore_none">No active Ad-Free subscription found for this account.</string>
 </resources>

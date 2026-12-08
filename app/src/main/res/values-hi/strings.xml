@@ -96,4 +96,28 @@
     <string name="cross_promo_title">Allpick के अन्य मुफ्त ऐप्स</string>
     <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
     <string name="cross_promo_cta">Google Play से पाएं →</string>
+
+    <string name="btn_remove_ads">✨ विज्ञापन हटाएँ</string>
+    <string name="btn_remove_ads_active">✓ विज्ञापन-मुक्त सक्रिय</string>
+    <string name="adfree_dialog_title">सभी विज्ञापन हटाएँ</string>
+    <string name="adfree_dialog_subtitle">बिना किसी बैनर या फ़ुल-स्क्रीन विज्ञापन के Allpick ऑटो क्लिकर का आनंद लें।</string>
+    <string name="adfree_active_badge">✓ विज्ञापन-मुक्त सदस्यता सक्रिय है</string>
+    <string name="adfree_plan_monthly_title">मासिक प्लान</string>
+    <string name="adfree_plan_monthly_desc">लचीली मासिक सदस्यता · कभी भी रद्द करें</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / माह</string>
+    <string name="adfree_plan_yearly_title">वार्षिक प्लान</string>
+    <string name="adfree_plan_yearly_desc">सर्वोत्तम मूल्य · मासिक की तुलना में 50% बचत</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / वर्ष</string>
+    <string name="adfree_badge_50_off">50% OFF</string>
+    <string name="adfree_btn_subscribe">सदस्यता लें</string>
+    <string name="adfree_billing_note">सदस्यता का बिल Google Play के माध्यम से लिया जाता है और नवीनीकरण से 24 घंटे पहले तक कभी भी रद्द किया जा सकता है।</string>
+    <string name="adfree_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="adfree_btn_close">बंद करें</string>
+    <string name="billing_not_ready">Google Play उत्पाद जानकारी लोड हो रही है। कृपया कुछ क्षण बाद पुनः प्रयास करें।</string>
+    <string name="billing_purchase_success">विज्ञापन-मुक्त सक्रिय हो गया! सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_purchase_pending">आपकी खरीदारी Google Play की पुष्टि के लिए लंबित है।</string>
+    <string name="billing_purchase_failed">खरीदारी पूरी नहीं हो सकी। कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="billing_already_subscribed">आपकी विज्ञापन-मुक्त सदस्यता पहले से सक्रिय है।</string>
+    <string name="billing_restore_found">सक्रिय विज्ञापन-मुक्त सदस्यता पुनर्स्थापित हो गई!</string>
+    <string name="billing_restore_none">इस खाते के लिए कोई सक्रिय विज्ञापन-मुक्त सदस्यता नहीं मिली।</string>
 </resources>

@@ -1,11 +1,13 @@
 package org.allpick.autoclicker
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.graphics.Insets
@@ -24,6 +26,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = AllpickApp::class, qualifiers = "en-w360dp-h800dp-xhdpi")
@@ -31,6 +34,9 @@ class MainActivityRuntimeTest {
 
     @After
     fun tearDown() {
+        val ctx = ApplicationProvider.getApplicationContext<AllpickApp>()
+        AdFreeBillingManager.setAdFreeState(ctx, false)
+        ShadowLooper.idleMainLooper()
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
     }
 
@@ -68,6 +74,7 @@ class MainActivityRuntimeTest {
         val activity = controller.get()
 
         val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
+        val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
         val btnOpenAppDetails = activity.findViewById<Button>(R.id.btnOpenAppDetails)
         val btnCount5 = activity.findViewById<Button>(R.id.btnCount5)
         val perButtonContainer = activity.findViewById<LinearLayout>(R.id.perButtonContainer)
@@ -76,6 +83,7 @@ class MainActivityRuntimeTest {
         val btnTest = activity.findViewById<Button>(R.id.btnTestTarget)
 
         assertNotNull(btnLanguage)
+        assertNotNull(btnRemoveAds)
         assertNotNull(btnOpenAppDetails)
         assertNotNull(btnCount5)
         assertNotNull(perButtonContainer)
@@ -83,6 +91,7 @@ class MainActivityRuntimeTest {
         assertNotNull(btnApplyAll)
         assertNotNull(btnTest)
         assertTrue("Language button must show globe badge", btnLanguage.text.toString().startsWith("🌐"))
+        assertEquals(activity.getString(R.string.btn_remove_ads), btnRemoveAds.text.toString())
 
         // Switch to 5 targets and verify 5 individual config rows appear
         btnCount5.performClick()
@@ -166,6 +175,11 @@ class MainActivityRuntimeTest {
                 ).contains("150")
             )
             assertTrue(activity.getString(R.string.cross_promo_title).isNotBlank())
+            assertTrue(activity.getString(R.string.btn_remove_ads).isNotBlank())
+            assertTrue(activity.getString(R.string.adfree_dialog_title).isNotBlank())
+            assertTrue(activity.getString(R.string.adfree_price_monthly_fallback).isNotBlank())
+            assertTrue(activity.getString(R.string.adfree_price_yearly_fallback).isNotBlank())
+            assertTrue(activity.getString(R.string.billing_not_ready).isNotBlank())
 
             controller.pause().stop().destroy()
         }
@@ -240,6 +254,55 @@ class MainActivityRuntimeTest {
         assertFalse(loaded[2].enabled)
         assertEquals(400L, loaded[3].delayMs)
         assertEquals(5, loaded[4].repeatCount)
+    }
+
+    @Test
+    fun adFreeBillingConstantsPersistenceAndUiStateWork() {
+        assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
+        assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
+
+        val ctx = ApplicationProvider.getApplicationContext<AllpickApp>()
+        assertFalse(AdFreeBillingManager.isAdFree(ctx))
+
+        // Persist ad-free state and verify SharedPreferences + UI update
+        AdFreeBillingManager.setAdFreeState(ctx, true)
+        assertTrue(AdFreeBillingManager.isAdFree(ctx))
+        val prefs = ctx.getSharedPreferences("allpick_billing_prefs", Context.MODE_PRIVATE)
+        assertTrue(prefs.getBoolean("is_ad_free", false))
+
+        val controller = Robolectric.buildActivity(MainActivity::class.java)
+            .create()
+            .start()
+            .resume()
+            .visible()
+        val activity = controller.get()
+
+        val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
+        val adBannerContainer = activity.findViewById<FrameLayout>(R.id.adBannerContainer)
+        assertNotNull(btnRemoveAds)
+        assertNotNull(adBannerContainer)
+        assertEquals(activity.getString(R.string.btn_remove_ads_active), btnRemoveAds.text.toString())
+        assertEquals(View.GONE, adBannerContainer.visibility)
+
+        // Verify AdFreeDialog opens cleanly
+        val dialog = AdFreeDialog.show(activity)
+        assertNotNull("AdFreeDialog must show cleanly", dialog)
+        dialog?.dismiss()
+
+        // Verify pre-use ad hook immediately proceeds when ad-free / Robolectric
+        var proceeded = false
+        AdManager.showBeforeAction(activity) { proceeded = true }
+        assertTrue("showBeforeAction must invoke onProceed immediately", proceeded)
+
+        // Toggle back to free tier and verify banner & button state update via listener
+        AdFreeBillingManager.setAdFreeState(ctx, false)
+        ShadowLooper.idleMainLooper()
+        assertFalse(AdFreeBillingManager.isAdFree(ctx))
+        assertEquals(activity.getString(R.string.btn_remove_ads), btnRemoveAds.text.toString())
+        assertEquals(View.VISIBLE, adBannerContainer.visibility)
+
+        controller.pause().stop().destroy()
     }
 
     @Test
