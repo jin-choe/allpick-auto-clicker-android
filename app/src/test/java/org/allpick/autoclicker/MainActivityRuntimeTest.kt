@@ -137,15 +137,30 @@ class MainActivityRuntimeTest {
     }
 
     @Test
-    fun allFiveLocalesLoadDistinctResourcesAndLaunchMainActivityCleanly() {
+    fun allTenLocalesLoadDistinctResourcesAndLaunchMainActivityCleanly() {
         val seenButtonLabels = mutableSetOf<String>()
         val expectedShortLabels = mapOf(
             "en" to "🌐 EN",
             "ko" to "🌐 KO",
             "zh" to "🌐 中文",
             "ja" to "🌐 日本語",
-            "hi" to "🌐 हिन्दी"
+            "hi" to "🌐 हिन्दी",
+            "ru" to "🌐 RU",
+            "es" to "🌐 ES",
+            "pt" to "🌐 PT",
+            "vi" to "🌐 VI",
+            "th" to "🌐 ไทย"
         )
+
+        assertEquals(10, LocaleHelper.SUPPORTED_LANGUAGES.size)
+        assertEquals("pt", LocaleHelper.normalizeTag("pt-BR"))
+        assertEquals("es", LocaleHelper.normalizeTag("es_MX"))
+        assertEquals("zh", LocaleHelper.normalizeTag("zh-Hans-CN"))
+        assertEquals("ru", LocaleHelper.normalizeTag("RU-ru"))
+        assertEquals("vi", LocaleHelper.normalizeTag("vi-VN"))
+        assertEquals("th", LocaleHelper.normalizeTag("th-TH"))
+        assertEquals("en", LocaleHelper.normalizeTag("fr-FR"))
+        assertEquals("en", LocaleHelper.normalizeTag(null))
 
         for (lang in LocaleHelper.SUPPORTED_LANGUAGES) {
             RuntimeEnvironment.setQualifiers("${lang.tag}-w360dp-h800dp-xhdpi")
@@ -184,7 +199,7 @@ class MainActivityRuntimeTest {
             controller.pause().stop().destroy()
         }
 
-        assertEquals("All 5 locales must provide distinct translated UI strings", 5, seenButtonLabels.size)
+        assertEquals("All 10 locales must provide distinct translated UI strings", 10, seenButtonLabels.size)
     }
 
     @Test

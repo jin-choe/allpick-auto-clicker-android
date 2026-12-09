@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Autoclicker</string>
+    <string name="accessibility_service_label">Toque automático de Allpick Autoclicker</string>
+    <string name="accessibility_service_description">Utiliza el permiso de accesibilidad para realizar toques automáticos en hasta 5 puntos de pantalla (①–⑤) colocados por el usuario. No recopila texto de pantalla ni datos personales.</string>
+
+    <string name="language_dialog_title">Idioma</string>
+    <string name="cd_language_button">Cambiar idioma</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <string name="header_title">Allpick Autoclicker</string>
+    <string name="header_subtitle">Hasta 5 botones automáticos · Velocidad individual · Parada segura</string>
+
+    <string name="card1_title">1. Permiso de accesibilidad</string>
+    <string name="status_permission_needed">● Requerido</string>
+    <string name="status_permission_active">● Activo</string>
+    <string name="card1_desc">Activa la accesibilidad una vez en [Aplicaciones instaladas → Allpick Autoclicker] para iniciar toques automáticos. No se recopila contenido de pantalla ni datos personales.</string>
+    <string name="btn_open_accessibility">Abrir ajustes de accesibilidad</string>
+    <string name="btn_check_accessibility">Revisar ajustes de accesibilidad</string>
+    <string name="restricted_guide_title">⚠️ ¿Aparece en gris como \'Ajuste restringido\'? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① Pulsa [Abrir ajustes de accesibilidad] arriba y toca Allpick una vez para ver el aviso\n② Pulsa [Abrir info. de la app] abajo → menú ⋮ arriba a la derecha → [Permitir ajustes restringidos]\n③ Vuelve a [Abrir ajustes de accesibilidad] → Aplicaciones instaladas → Activa Allpick</string>
+    <string name="btn_open_app_details">Abrir info. de la app (⋮ arriba derecha → Permitir ajustes restringidos)</string>
+    <string name="btn_overlay_compat_off">Mostrar botones al grabar pantalla (Mostrar sobre otras apps · Opcional)</string>
+    <string name="btn_overlay_compat_on">✓ Superposición compatible con grabación (①–⑤ visibles al grabar)</string>
+
+    <string name="card2_title">2. Cantidad de botones automáticos (hasta 5)</string>
+    <string name="card2_desc">Arrastra los objetivos ①–⑤ a cualquier lugar de la pantalla. Toca brevemente cualquiera para cambiar su espera y duración de pulsación.</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ Iniciar barra flotante de autoclic (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ Iniciar barra flotante de autoclic (1)</string>
+    <string name="btn_toggle_overlay_close">■ Cerrar barra flotante de autoclic</string>
+    <string name="per_button_section_title">Ajustes por botón (ON/OFF · Repeticiones · Espera ms · Pulsación ms)</string>
+    <string name="btn_save_per_buttons">Guardar y aplicar ajustes por botón</string>
+
+    <string name="card3_title">3. Velocidad predeterminada y bucle</string>
+    <string name="label_default_interval">Intervalo predeterminado (ms)</string>
+    <string name="label_default_hold">Duración del toque (ms)</string>
+    <string name="label_jitter_ms">Variación aleatoria de tiempo (±ms)</string>
+    <string name="label_jitter_px">Variación aleatoria de posición (±px)</string>
+    <string name="chk_infinite_loop">Bucle infinito</string>
+    <string name="label_max_cycles">Ciclos:</string>
+    <string name="btn_save_settings">Guardar ajustes predeterminados (conservar valores por botón)</string>
+    <string name="btn_apply_all_targets">Aplicar intervalo y duración predeterminados a todos (①–⑤)</string>
+
+    <string name="card4_title">4. Zona de prueba instantánea</string>
+    <string name="card4_desc">Coloca uno o más objetivos (①–⑤) sobre el botón verde de abajo y pulsa ▶ para comprobar los toques al instante.</string>
+    <string name="test_target_label">Coloca el objetivo aquí para probar\nTotal: %1$d (mantén pulsado para reiniciar)</string>
+    <string name="test_target_label_default">Coloca el objetivo aquí para probar\nTotal: 0 (mantén pulsado para reiniciar)</string>
+    <string name="link_website">Herramientas gratuitas Allpick · Versión PC (allpick.org)</string>
+    <string name="link_privacy">Ver política de privacidad</string>
+
+    <string name="per_button_enable_label">Activar botón automático #%1$d</string>
+    <string name="input_label_repeat">Repeticiones</string>
+    <string name="input_label_delay">Espera (ms)</string>
+    <string name="input_label_hold">Toque (ms)</string>
+
+    <string name="toast_app_details_hint">Toca el menú ⋮ arriba a la derecha → [Permitir ajustes restringidos] y luego activa Accesibilidad.</string>
+    <string name="toast_app_details_fallback">Ve a Ajustes → Aplicaciones → Allpick Autoclicker → ⋮ arriba a la derecha → Permitir ajustes restringidos</string>
+    <string name="toast_overlay_compat_hint">Permite Allpick Autoclicker y vuelve a abrir la barra flotante para que los botones aparezcan al grabar pantalla.</string>
+    <string name="toast_overlay_compat_fallback">Ve a Ajustes → Aplicaciones → Mostrar sobre otras apps → Permitir Allpick Autoclicker</string>
+
+    <string name="disclosure_title">Permiso y consentimiento de accesibilidad</string>
+    <string name="disclosure_message">Allpick Autoclicker usa la API AccessibilityService de Android para realizar toques automáticos en hasta 5 ubicaciones (①–⑤) elegidas por ti y mostrar la barra de control flotante.\n\n• Nunca leemos, guardamos, recopilamos ni transmitimos texto de pantalla, contraseñas, datos financieros ni información personal.\n• Los toques solo se ejecutan al pulsar Iniciar (▶) y puedes revocar el permiso en cualquier momento en los ajustes de accesibilidad.\n\n¿Aceptas y deseas abrir los ajustes de accesibilidad?</string>
+    <string name="disclosure_agree">Aceptar y abrir ajustes</string>
+    <string name="disclosure_privacy">Política de privacidad</string>
+    <string name="disclosure_decline">Rechazar</string>
+
+    <string name="toast_accessibility_settings_fallback">Activa Allpick Autoclicker en Ajustes → Accesibilidad.</string>
+    <string name="toast_per_buttons_saved">Se guardaron los ajustes individuales de %1$d botón(es).</string>
+    <string name="toast_applied_all_targets">Aplicado a todos los botones (Intervalo %1$dms / Toque %2$dms)</string>
+    <string name="toast_default_settings_saved">Ajustes predeterminados guardados (se conservaron los valores por botón)</string>
+    <string name="toast_service_not_connected">El servicio de accesibilidad no está conectado. Desactiva y vuelve a activar Allpick Autoclicker en Accesibilidad.</string>
+
+    <string name="toast_overlay_failed">No se puede mostrar la superposición. Vuelve a activar el permiso de accesibilidad.</string>
+    <string name="toast_stop_before_add">Detén el autoclic antes de añadir un botón.</string>
+    <string name="toast_stop_before_remove">Detén el autoclic antes de eliminar un botón.</string>
+    <string name="toast_max_targets">Puedes añadir hasta %1$d botones automáticos.</string>
+    <string name="toast_min_targets">Debe permanecer al menos 1 botón automático.</string>
+    <string name="dialog_target_title">Ajustes del botón automático #%1$d</string>
+    <string name="dialog_target_enable">Activar botón #%1$d (desmarcar para omitir)</string>
+    <string name="dialog_target_repeat_label">Toques consecutivos (1–%1$d)</string>
+    <string name="dialog_target_delay_label">Espera antes de la siguiente acción (ms · mín. %1$dms)</string>
+    <string name="dialog_target_hold_label">Duración del toque (ms · 20–2000ms)</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+    <string name="toast_target_saved">#%1$d guardado (%2$s · %3$dx · espera %4$dms)</string>
+    <string name="toast_target_dialog_failed">No se puede abrir el diálogo de ajustes. Edita los botones en la app principal.</string>
+    <string name="toast_no_enabled_targets">No hay botones automáticos activos. Activa al menos 1 botón.</string>
+    <string name="badge_cycle_count">%1$dx</string>
+
+    <string name="cross_promo_title">Más apps gratuitas de Allpick</string>
+    <string name="cross_promo_subtitle">Descarga directamente desde Google Play</string>
+    <string name="cross_promo_cta">Descargar en Google Play →</string>
+
+    <string name="btn_remove_ads">✨ Quitar anuncios</string>
+    <string name="btn_remove_ads_active">✓ Sin anuncios activo</string>
+    <string name="adfree_dialog_title">Quitar todos los anuncios</string>
+    <string name="adfree_dialog_subtitle">Disfruta de Allpick Autoclicker sin banners ni anuncios a pantalla completa.</string>
+    <string name="adfree_active_badge">✓ Suscripción Sin anuncios activa</string>
+    <string name="adfree_plan_monthly_title">Plan mensual</string>
+    <string name="adfree_plan_monthly_desc">Suscripción mensual flexible · Cancela cuando quieras</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / mes</string>
+    <string name="adfree_plan_yearly_title">Plan anual</string>
+    <string name="adfree_plan_yearly_desc">Mejor valor · Ahorra un 50% frente al plan mensual</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / año</string>
+    <string name="adfree_badge_50_off">50% DTO.</string>
+    <string name="adfree_btn_subscribe">Suscribirse</string>
+    <string name="adfree_billing_note">Las suscripciones se cobran mediante Google Play y se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación.</string>
+    <string name="adfree_btn_restore">Restaurar compras</string>
+    <string name="adfree_btn_close">Cerrar</string>
+    <string name="billing_not_ready">Google Play está cargando la información del producto. Inténtalo de nuevo en un momento.</string>
+    <string name="billing_purchase_success">¡Sin anuncios activado! Se han eliminado todos los anuncios.</string>
+    <string name="billing_purchase_pending">Tu compra está pendiente de confirmación por Google Play.</string>
+    <string name="billing_purchase_failed">No se pudo completar la compra. Inténtalo de nuevo más tarde.</string>
+    <string name="billing_already_subscribed">Ya tienes una suscripción Sin anuncios activa.</string>
+    <string name="billing_restore_found">¡Suscripción Sin anuncios restaurada!</string>
+    <string name="billing_restore_none">No se encontró ninguna suscripción Sin anuncios activa en esta cuenta.</string>
+</resources>

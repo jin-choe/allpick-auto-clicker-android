@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ออโต้คลิกเกอร์</string>
+    <string name="accessibility_service_label">Allpick ออโต้คลิกเกอร์ แตะอัตโนมัติ</string>
+    <string name="accessibility_service_description">ใช้สิทธิ์การช่วยสำหรับการเข้าถึงเพื่อแตะหน้าจออัตโนมัติในจุดที่ผู้ใช้กำหนดสูงสุด 5 จุด (①–⑤) ไม่มีการเก็บข้อความบนหน้าจอหรือข้อมูลส่วนบุคคลใดๆ</string>
+
+    <string name="language_dialog_title">ภาษา</string>
+    <string name="cd_language_button">เปลี่ยนภาษา</string>
+    <string name="action_save">บันทึก</string>
+    <string name="action_cancel">ยกเลิก</string>
+
+    <string name="header_title">Allpick ออโต้คลิกเกอร์</string>
+    <string name="header_subtitle">สูงสุด 5 ปุ่มอัตโนมัติ · ตั้งความเร็วแยกปุ่ม · หยุดอย่างปลอดภัย</string>
+
+    <string name="card1_title">1. สิทธิ์การช่วยสำหรับการเข้าถึง</string>
+    <string name="status_permission_needed">● จำเป็นต้องเปิด</string>
+    <string name="status_permission_active">● เปิดใช้งานแล้ว</string>
+    <string name="card1_desc">เปิดสิทธิ์การช่วยสำหรับการเข้าถึงเพียงครั้งเดียวที่ [แอปที่ติดตั้ง → Allpick ออโต้คลิกเกอร์] เพื่อเริ่มแตะอัตโนมัติ ไม่มีการเก็บเนื้อหาหน้าจอหรือข้อมูลส่วนตัว</string>
+    <string name="btn_open_accessibility">เปิดการตั้งค่าการช่วยสำหรับการเข้าถึง</string>
+    <string name="btn_check_accessibility">ตรวจสอบการตั้งค่าการช่วยสำหรับการเข้าถึง</string>
+    <string name="restricted_guide_title">⚠️ ปุ่มเป็นสีเทาและขึ้น \'การตั้งค่าที่จำกัด\' หรือไม่? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① แตะ [เปิดการตั้งค่าการช่วยสำหรับการเข้าถึง] ด้านบน แล้วแตะ Allpick หนึ่งครั้งเพื่อดูข้อความแจ้ง\n② แตะ [เปิดข้อมูลแอป] ด้านล่าง → เมนู ⋮ มุมขวาบน → [อนุญาตการตั้งค่าที่จำกัด]\n③ กลับไปที่ [เปิดการตั้งค่าการช่วยสำหรับการเข้าถึง] → แอปที่ติดตั้ง → เปิด Allpick</string>
+    <string name="btn_open_app_details">เปิดข้อมูลแอป (⋮ มุมขวาบน → อนุญาตการตั้งค่าที่จำกัด)</string>
+    <string name="btn_overlay_compat_off">แสดงปุ่มขณะบันทึกหน้าจอ (แสดงทับแอปอื่น · ตัวเลือกเสริม)</string>
+    <string name="btn_overlay_compat_on">✓ เปิดโหมดรองรับการบันทึกหน้าจอแล้ว (เห็น ①–⑤ ในวิดีโอ)</string>
+
+    <string name="card2_title">2. จำนวนปุ่มอัตโนมัติ (สูงสุด 5 ปุ่ม)</string>
+    <string name="card2_desc">ลากปุ่มเป้าหมาย ①–⑤ ไปวางตรงไหนก็ได้บนหน้าจอ แตะสั้นๆ ที่แต่ละปุ่มเพื่อเปลี่ยนเวลารอและเวลากดค้างแยกกัน</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ เปิดแถบออโต้คลิกลอย (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ เปิดแถบออโต้คลิกลอย (1)</string>
+    <string name="btn_toggle_overlay_close">■ ปิดแถบออโต้คลิกลอย</string>
+    <string name="per_button_section_title">ตั้งค่าแยกแต่ละปุ่ม (เปิด/ปิด · จำนวนซ้ำ · รอ ms · กดค้าง ms)</string>
+    <string name="btn_save_per_buttons">บันทึกและใช้การตั้งค่าแยกปุ่ม</string>
+
+    <string name="card3_title">3. ความเร็วเริ่มต้นและรอบการทำงาน</string>
+    <string name="label_default_interval">ช่วงเวลาเริ่มต้น (ms)</string>
+    <string name="label_default_hold">ระยะเวลากดค้าง (ms)</string>
+    <string name="label_jitter_ms">สุ่มช่วงเวลาคลาดเคลื่อน (±ms)</string>
+    <string name="label_jitter_px">สุ่มตำแหน่งคลาดเคลื่อน (±px)</string>
+    <string name="chk_infinite_loop">วนซ้ำไม่จำกัด</string>
+    <string name="label_max_cycles">จำนวนรอบ:</string>
+    <string name="btn_save_settings">บันทึกค่าเริ่มต้น (คงค่าแยกของแต่ละปุ่มไว้)</string>
+    <string name="btn_apply_all_targets">ใช้ช่วงเวลาและเวลากดค้างเริ่มต้นกับทุกปุ่ม (①–⑤)</string>
+
+    <string name="card4_title">4. พื้นที่ทดสอบออโต้คลิกทันที</string>
+    <string name="card4_desc">วางปุ่มเป้าหมาย (①–⑤) ไว้บนปุ่มสีเขียวด้านล่างแล้วกด ▶ เพื่อทดสอบการแตะได้ทันที</string>
+    <string name="test_target_label">วางเป้าหมายที่นี่เพื่อทดสอบ\nรวม: %1$d ครั้ง (กดค้างเพื่อรีเซ็ต)</string>
+    <string name="test_target_label_default">วางเป้าหมายที่นี่เพื่อทดสอบ\nรวม: 0 ครั้ง (กดค้างเพื่อรีเซ็ต)</string>
+    <string name="link_website">เครื่องมือฟรี Allpick · ดาวน์โหลดเวอร์ชัน PC (allpick.org)</string>
+    <string name="link_privacy">ดูนโยบายความเป็นส่วนตัว</string>
+
+    <string name="per_button_enable_label">เปิดใช้งานปุ่มอัตโนมัติ #%1$d</string>
+    <string name="input_label_repeat">จำนวนซ้ำ</string>
+    <string name="input_label_delay">รอ (ms)</string>
+    <string name="input_label_hold">กดค้าง (ms)</string>
+
+    <string name="toast_app_details_hint">แตะเมนู ⋮ มุมขวาบน → [อนุญาตการตั้งค่าที่จำกัด] แล้วค่อยเปิดการช่วยสำหรับการเข้าถึง</string>
+    <string name="toast_app_details_fallback">ไปที่ การตั้งค่า → แอป → Allpick ออโต้คลิกเกอร์ → ⋮ มุมขวาบน → อนุญาตการตั้งค่าที่จำกัด</string>
+    <string name="toast_overlay_compat_hint">อนุญาต Allpick ออโต้คลิกเกอร์ แล้วเปิดแถบลอยใหม่อีกครั้งเพื่อให้ปุ่มแสดงขณะบันทึกหน้าจอ</string>
+    <string name="toast_overlay_compat_fallback">ไปที่ การตั้งค่า → แอป → แสดงทับแอปอื่น → อนุญาต Allpick ออโต้คลิกเกอร์</string>
+
+    <string name="disclosure_title">สิทธิ์และความยินยอมบริการช่วยสำหรับการเข้าถึง</string>
+    <string name="disclosure_message">Allpick ออโต้คลิกเกอร์ ใช้ Android AccessibilityService API เพื่อแตะหน้าจออัตโนมัติในตำแหน่งที่คุณวางไว้สูงสุด 5 จุด (①–⑤) และแสดงแถบควบคุมลอยบนหน้าจอ\n\n• เราไม่อ่าน บันทึก เก็บ หรือส่งข้อความบนหน้าจอ รหัสผ่าน ข้อมูลทางการเงิน หรือข้อมูลส่วนบุคคลใดๆ ทั้งสิ้น\n• ระบบจะแตะเฉพาะเมื่อคุณกดเริ่ม (▶) เท่านั้น และคุณสามารถปิดสิทธิ์ได้ทุกเมื่อในการตั้งค่าการช่วยสำหรับการเข้าถึง\n\nคุณยินยอมและต้องการเปิดการตั้งค่าการช่วยสำหรับการเข้าถึงหรือไม่?</string>
+    <string name="disclosure_agree">ยินยอมและเปิดการตั้งค่า</string>
+    <string name="disclosure_privacy">นโยบายความเป็นส่วนตัว</string>
+    <string name="disclosure_decline">ปฏิเสธ</string>
+
+    <string name="toast_accessibility_settings_fallback">โปรดเปิด Allpick ออโต้คลิกเกอร์ ที่ การตั้งค่า → การช่วยสำหรับการเข้าถึง</string>
+    <string name="toast_per_buttons_saved">บันทึกการตั้งค่าแยกสำหรับ %1$d ปุ่มแล้ว</string>
+    <string name="toast_applied_all_targets">ใช้กับทุกปุ่มแล้ว (ช่วงเวลา %1$dms / กดค้าง %2$dms)</string>
+    <string name="toast_default_settings_saved">บันทึกการตั้งค่าเริ่มต้นแล้ว (คงค่าแยกของแต่ละปุ่มไว้)</string>
+    <string name="toast_service_not_connected">บริการช่วยสำหรับการเข้าถึงไม่ได้เชื่อมต่อ โปรดปิดแล้วเปิด Allpick ออโต้คลิกเกอร์ ใหม่อีกครั้งในการตั้งค่า</string>
+
+    <string name="toast_overlay_failed">ไม่สามารถแสดงแถบลอยได้ โปรดเปิดสิทธิ์การช่วยสำหรับการเข้าถึงใหม่อีกครั้ง</string>
+    <string name="toast_stop_before_add">โปรดหยุดออโต้คลิกก่อนเพิ่มปุ่ม</string>
+    <string name="toast_stop_before_remove">โปรดหยุดออโต้คลิกก่อนลบปุ่ม</string>
+    <string name="toast_max_targets">เพิ่มปุ่มอัตโนมัติได้สูงสุด %1$d ปุ่ม</string>
+    <string name="toast_min_targets">ต้องมีปุ่มอัตโนมัติอย่างน้อย 1 ปุ่ม</string>
+    <string name="dialog_target_title">ตั้งค่าปุ่มอัตโนมัติ #%1$d</string>
+    <string name="dialog_target_enable">เปิดใช้งานปุ่ม #%1$d (เอาติ๊กออกเพื่อข้าม)</string>
+    <string name="dialog_target_repeat_label">แตะต่อเนื่อง (1–%1$d ครั้ง)</string>
+    <string name="dialog_target_delay_label">เวลารอก่อนการทำงานถัดไป (ms · ขั้นต่ำ %1$dms)</string>
+    <string name="dialog_target_hold_label">ระยะเวลากดค้าง (ms · 20–2000ms)</string>
+    <string name="state_on">เปิด</string>
+    <string name="state_off">ปิด</string>
+    <string name="toast_target_saved">บันทึก #%1$d แล้ว (%2$s · %3$dx · รอ %4$dms)</string>
+    <string name="toast_target_dialog_failed">ไม่สามารถเปิดหน้าต่างตั้งค่าได้ โปรดแก้ไขการตั้งค่าแยกปุ่มในแอปหลัก</string>
+    <string name="toast_no_enabled_targets">ไม่มีปุ่มอัตโนมัติที่เปิดใช้งาน โปรดเปิดอย่างน้อย 1 ปุ่ม</string>
+    <string name="badge_cycle_count">%1$dx</string>
+
+    <string name="cross_promo_title">แอปฟรีอื่นๆ จาก Allpick</string>
+    <string name="cross_promo_subtitle">ดาวน์โหลดโดยตรงจาก Google Play</string>
+    <string name="cross_promo_cta">รับบน Google Play →</string>
+
+    <string name="btn_remove_ads">✨ ลบโฆษณา</string>
+    <string name="btn_remove_ads_active">✓ ใช้งานแบบไม่มีโฆษณาแล้ว</string>
+    <string name="adfree_dialog_title">ลบโฆษณาทั้งหมด</string>
+    <string name="adfree_dialog_subtitle">ใช้งาน Allpick ออโต้คลิกเกอร์ ได้ลื่นไหล ไม่มีแบนเนอร์และไม่มีโฆษณาคั่นหน้าจอ</string>
+    <string name="adfree_active_badge">✓ การสมัครใช้งานแบบไม่มีโฆษณาทำงานอยู่</string>
+    <string name="adfree_plan_monthly_title">แพ็กเกจรายเดือน</string>
+    <string name="adfree_plan_monthly_desc">สมัครรายเดือนยืดหยุ่น · ยกเลิกได้ทุกเมื่อ</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / เดือน</string>
+    <string name="adfree_plan_yearly_title">แพ็กเกจรายปี</string>
+    <string name="adfree_plan_yearly_desc">คุ้มค่าที่สุด · ประหยัด 50% เทียบกับรายเดือน</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / ปี</string>
+    <string name="adfree_badge_50_off">ลด 50%</string>
+    <string name="adfree_btn_subscribe">สมัครสมาชิก</string>
+    <string name="adfree_billing_note">การสมัครสมาชิกจะเรียกเก็บเงินผ่าน Google Play และต่ออายุอัตโนมัติ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนครบรอบ</string>
+    <string name="adfree_btn_restore">กู้คืนการซื้อ</string>
+    <string name="adfree_btn_close">ปิด</string>
+    <string name="billing_not_ready">Google Play กำลังโหลดข้อมูลสินค้า โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="billing_purchase_success">เปิดใช้งานแบบไม่มีโฆษณาแล้ว! โฆษณาทั้งหมดถูกนำออกแล้ว</string>
+    <string name="billing_purchase_pending">การซื้อของคุณกำลังรอการยืนยันจาก Google Play</string>
+    <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสิ้นได้ โปรดลองใหม่ภายหลัง</string>
+    <string name="billing_already_subscribed">คุณมีการสมัครใช้งานแบบไม่มีโฆษณาอยู่แล้ว</string>
+    <string name="billing_restore_found">กู้คืนการสมัครใช้งานแบบไม่มีโฆษณาเรียบร้อยแล้ว!</string>
+    <string name="billing_restore_none">ไม่พบการสมัครใช้งานแบบไม่มีโฆษณาที่ใช้งานอยู่สำหรับบัญชีนี้</string>
+</resources>

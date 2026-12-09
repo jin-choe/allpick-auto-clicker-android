@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Clicker</string>
+    <string name="accessibility_service_label">Chạm tự động Allpick Auto Clicker</string>
+    <string name="accessibility_service_description">Sử dụng quyền trợ năng để thực hiện thao tác chạm tự động tại tối đa 5 điểm trên màn hình (①–⑤) do người dùng đặt. Không thu thập văn bản màn hình hay bất kỳ thông tin cá nhân nào.</string>
+
+    <string name="language_dialog_title">Ngôn ngữ</string>
+    <string name="cd_language_button">Đổi ngôn ngữ</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_cancel">Hủy</string>
+
+    <string name="header_title">Allpick Auto Clicker</string>
+    <string name="header_subtitle">Tối đa 5 nút tự động · Tốc độ từng nút · Dừng an toàn</string>
+
+    <string name="card1_title">1. Quyền trợ năng</string>
+    <string name="status_permission_needed">● Cần cấp quyền</string>
+    <string name="status_permission_active">● Đang bật</string>
+    <string name="card1_desc">Bật trợ năng một lần trong [Ứng dụng đã cài đặt → Allpick Auto Clicker] để chạy chạm tự động. Không thu thập nội dung màn hình hay dữ liệu cá nhân.</string>
+    <string name="btn_open_accessibility">Mở cài đặt Trợ năng</string>
+    <string name="btn_check_accessibility">Kiểm tra lại cài đặt Trợ năng</string>
+    <string name="restricted_guide_title">⚠️ Bị mờ và báo \'Cài đặt bị hạn chế\'? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① Nhấn [Mở cài đặt Trợ năng] ở trên và chạm Allpick một lần để xem thông báo\n② Nhấn [Mở thông tin ứng dụng] bên dưới → biểu tượng ⋮ góc trên phải → [Cho phép cài đặt bị hạn chế]\n③ Quay lại [Mở cài đặt Trợ năng] → Ứng dụng đã cài đặt → Bật Allpick</string>
+    <string name="btn_open_app_details">Mở thông tin ứng dụng (⋮ góc trên phải → Cho phép cài đặt bị hạn chế)</string>
+    <string name="btn_overlay_compat_off">Hiện nút khi quay màn hình (Hiển thị trên ứng dụng khác · Tùy chọn)</string>
+    <string name="btn_overlay_compat_on">✓ Đã bật tương thích quay màn hình (hiển thị ①–⑤ khi quay)</string>
+
+    <string name="card2_title">2. Số lượng nút tự động (tối đa 5)</string>
+    <string name="card2_desc">Kéo các điểm ①–⑤ đến bất kỳ vị trí nào trên màn hình. Chạm nhanh vào từng điểm để đổi thời gian chờ và giữ riêng.</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ Mở thanh tự động chạm nổi (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ Mở thanh tự động chạm nổi (1)</string>
+    <string name="btn_toggle_overlay_close">■ Đóng thanh tự động chạm nổi</string>
+    <string name="per_button_section_title">Cài đặt từng nút (BẬT/TẮT · Số lần · Chờ ms · Giữ ms)</string>
+    <string name="btn_save_per_buttons">Lưu &amp; áp dụng cài đặt từng nút</string>
+
+    <string name="card3_title">3. Tốc độ mặc định &amp; vòng lặp</string>
+    <string name="label_default_interval">Khoảng cách mặc định (ms)</string>
+    <string name="label_default_hold">Thời gian giữ chạm (ms)</string>
+    <string name="label_jitter_ms">Độ lệch thời gian ngẫu nhiên (±ms)</string>
+    <string name="label_jitter_px">Độ lệch vị trí ngẫu nhiên (±px)</string>
+    <string name="chk_infinite_loop">Lặp vô hạn</string>
+    <string name="label_max_cycles">Số vòng:</string>
+    <string name="btn_save_settings">Lưu cài đặt mặc định (giữ giá trị từng nút)</string>
+    <string name="btn_apply_all_targets">Áp dụng khoảng cách &amp; thời gian giữ cho mọi nút (①–⑤)</string>
+
+    <string name="card4_title">4. Khu vực thử nghiệm nhanh</string>
+    <string name="card4_desc">Đặt nút mục tiêu (①–⑤) lên nút màu xanh bên dưới rồi nhấn ▶ để kiểm tra chạm ngay lập tức.</string>
+    <string name="test_target_label">Đặt mục tiêu tại đây để thử\nTổng: %1$d (nhấn giữ để đặt lại)</string>
+    <string name="test_target_label_default">Đặt mục tiêu tại đây để thử\nTổng: 0 (nhấn giữ để đặt lại)</string>
+    <string name="link_website">Công cụ miễn phí Allpick · Tải bản PC (allpick.org)</string>
+    <string name="link_privacy">Xem Chính sách quyền riêng tư</string>
+
+    <string name="per_button_enable_label">Bật nút tự động #%1$d</string>
+    <string name="input_label_repeat">Số lần</string>
+    <string name="input_label_delay">Chờ (ms)</string>
+    <string name="input_label_hold">Giữ (ms)</string>
+
+    <string name="toast_app_details_hint">Nhấn menu ⋮ ở góc trên bên phải → [Cho phép cài đặt bị hạn chế], sau đó bật Trợ năng.</string>
+    <string name="toast_app_details_fallback">Vào Cài đặt → Ứng dụng → Allpick Auto Clicker → ⋮ góc trên phải → Cho phép cài đặt bị hạn chế</string>
+    <string name="toast_overlay_compat_hint">Cho phép Allpick Auto Clicker rồi mở lại thanh nổi để các nút hiển thị khi quay màn hình.</string>
+    <string name="toast_overlay_compat_fallback">Vào Cài đặt → Ứng dụng → Hiển thị trên ứng dụng khác → Cho phép Allpick Auto Clicker</string>
+
+    <string name="disclosure_title">Quyền &amp; Đồng ý Dịch vụ Trợ năng</string>
+    <string name="disclosure_message">Allpick Auto Clicker sử dụng API Android AccessibilityService để thực hiện chạm tự động tại tối đa 5 vị trí trên màn hình (①–⑤) do bạn đặt và hiển thị thanh điều khiển nổi.\n\n• Chúng tôi không bao giờ đọc, lưu trữ, thu thập hoặc truyền văn bản màn hình, mật khẩu, dữ liệu tài chính hay thông tin cá nhân.\n• Thao tác chạm chỉ chạy khi bạn nhấn Bắt đầu (▶), và bạn có thể thu hồi quyền bất cứ lúc nào trong Cài đặt Trợ năng.\n\nBạn có đồng ý và muốn mở Cài đặt Trợ năng không?</string>
+    <string name="disclosure_agree">Đồng ý &amp; Mở cài đặt</string>
+    <string name="disclosure_privacy">Chính sách riêng tư</string>
+    <string name="disclosure_decline">Từ chối</string>
+
+    <string name="toast_accessibility_settings_fallback">Vui lòng bật Allpick Auto Clicker trong Cài đặt → Trợ năng.</string>
+    <string name="toast_per_buttons_saved">Đã lưu cài đặt riêng cho %1$d nút.</string>
+    <string name="toast_applied_all_targets">Đã áp dụng cho mọi nút (Khoảng cách %1$dms / Giữ %2$dms)</string>
+    <string name="toast_default_settings_saved">Đã lưu cài đặt mặc định (giữ nguyên cài đặt từng nút)</string>
+    <string name="toast_service_not_connected">Dịch vụ trợ năng chưa kết nối. Hãy tắt rồi bật lại Allpick Auto Clicker trong Cài đặt Trợ năng.</string>
+
+    <string name="toast_overlay_failed">Không thể hiển thị lớp phủ. Vui lòng bật lại quyền Trợ năng.</string>
+    <string name="toast_stop_before_add">Hãy dừng tự động chạm trước khi thêm nút.</string>
+    <string name="toast_stop_before_remove">Hãy dừng tự động chạm trước khi xóa nút.</string>
+    <string name="toast_max_targets">Bạn chỉ có thể thêm tối đa %1$d nút tự động.</string>
+    <string name="toast_min_targets">Phải giữ lại ít nhất 1 nút tự động.</string>
+    <string name="dialog_target_title">Cài đặt nút tự động #%1$d</string>
+    <string name="dialog_target_enable">Bật nút #%1$d (bỏ chọn để bỏ qua)</string>
+    <string name="dialog_target_repeat_label">Số lần chạm liên tiếp (1–%1$d)</string>
+    <string name="dialog_target_delay_label">Chờ trước thao tác tiếp theo (ms · tối thiểu %1$dms)</string>
+    <string name="dialog_target_hold_label">Thời gian giữ chạm (ms · 20–2000ms)</string>
+    <string name="state_on">BẬT</string>
+    <string name="state_off">TẮT</string>
+    <string name="toast_target_saved">Đã lưu #%1$d (%2$s · %3$dx · chờ %4$dms)</string>
+    <string name="toast_target_dialog_failed">Không thể mở hộp thoại cài đặt. Hãy chỉnh sửa từng nút trong ứng dụng chính.</string>
+    <string name="toast_no_enabled_targets">Chưa có nút tự động nào được bật. Hãy bật ít nhất 1 nút.</string>
+    <string name="badge_cycle_count">%1$dx</string>
+
+    <string name="cross_promo_title">Ứng dụng miễn phí khác từ Allpick</string>
+    <string name="cross_promo_subtitle">Tải trực tiếp từ Google Play</string>
+    <string name="cross_promo_cta">Tải trên Google Play →</string>
+
+    <string name="btn_remove_ads">✨ Gỡ quảng cáo</string>
+    <string name="btn_remove_ads_active">✓ Đang bật Không quảng cáo</string>
+    <string name="adfree_dialog_title">Gỡ toàn bộ quảng cáo</string>
+    <string name="adfree_dialog_subtitle">Trải nghiệm Allpick Auto Clicker hoàn toàn không có biểu ngữ và quảng cáo toàn màn hình.</string>
+    <string name="adfree_active_badge">✓ Gói Không quảng cáo đang hoạt động</string>
+    <string name="adfree_plan_monthly_title">Gói hàng tháng</string>
+    <string name="adfree_plan_monthly_desc">Đăng ký theo tháng linh hoạt · Hủy bất cứ lúc nào</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / tháng</string>
+    <string name="adfree_plan_yearly_title">Gói hàng năm</string>
+    <string name="adfree_plan_yearly_desc">Tiết kiệm nhất · Giảm 50% so với gói tháng</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / năm</string>
+    <string name="adfree_badge_50_off">GIẢM 50%</string>
+    <string name="adfree_btn_subscribe">Đăng ký</string>
+    <string name="adfree_billing_note">Gói đăng ký được thanh toán qua Google Play và tự động gia hạn trừ khi hủy ít nhất 24 giờ trước ngày gia hạn.</string>
+    <string name="adfree_btn_restore">Khôi phục giao dịch</string>
+    <string name="adfree_btn_close">Đóng</string>
+    <string name="billing_not_ready">Google Play đang tải thông tin sản phẩm. Vui lòng thử lại sau giây lát.</string>
+    <string name="billing_purchase_success">Đã bật chế độ Không quảng cáo! Mọi quảng cáo đã được gỡ bỏ.</string>
+    <string name="billing_purchase_pending">Giao dịch của bạn đang chờ Google Play xác nhận.</string>
+    <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại sau.</string>
+    <string name="billing_already_subscribed">Bạn đã có gói Không quảng cáo đang hoạt động.</string>
+    <string name="billing_restore_found">Đã khôi phục gói Không quảng cáo đang hoạt động!</string>
+    <string name="billing_restore_none">Không tìm thấy gói Không quảng cáo đang hoạt động cho tài khoản này.</string>
+</resources>

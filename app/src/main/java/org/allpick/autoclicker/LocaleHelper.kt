@@ -21,8 +21,20 @@ object LocaleHelper {
         AppLanguage(tag = "ko", shortLabel = "KO", nativeName = "한국어"),
         AppLanguage(tag = "zh", shortLabel = "中文", nativeName = "中文 (简体)"),
         AppLanguage(tag = "ja", shortLabel = "日本語", nativeName = "日本語"),
-        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeName = "हिन्दी")
+        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeName = "हिन्दी"),
+        AppLanguage(tag = "ru", shortLabel = "RU", nativeName = "Русский"),
+        AppLanguage(tag = "es", shortLabel = "ES", nativeName = "Español"),
+        AppLanguage(tag = "pt", shortLabel = "PT", nativeName = "Português"),
+        AppLanguage(tag = "vi", shortLabel = "VI", nativeName = "Tiếng Việt"),
+        AppLanguage(tag = "th", shortLabel = "ไทย", nativeName = "ไทย")
     )
+
+    fun normalizeTag(raw: String?): String {
+        val cleaned = raw?.trim()?.lowercase(Locale.ROOT)?.replace('_', '-') ?: return "en"
+        if (cleaned.isEmpty()) return "en"
+        val primary = cleaned.substringBefore('-')
+        return SUPPORTED_LANGUAGES.firstOrNull { it.tag == primary }?.tag ?: "en"
+    }
 
     fun currentLanguage(context: Context): AppLanguage {
         val appLocales = AppCompatDelegate.getApplicationLocales()
@@ -32,8 +44,8 @@ object LocaleHelper {
             val configLocales = context.resources.configuration.locales
             if (!configLocales.isEmpty) configLocales[0] else Locale.getDefault()
         }
-        val lang = activeLocale?.language?.lowercase(Locale.ROOT) ?: "en"
-        return SUPPORTED_LANGUAGES.firstOrNull { it.tag == lang } ?: SUPPORTED_LANGUAGES.first()
+        val tag = normalizeTag(activeLocale?.toLanguageTag() ?: activeLocale?.language)
+        return SUPPORTED_LANGUAGES.firstOrNull { it.tag == tag } ?: SUPPORTED_LANGUAGES.first()
     }
 
     fun currentLanguageTag(context: Context): String = currentLanguage(context).tag
@@ -41,7 +53,7 @@ object LocaleHelper {
     fun buttonLabel(context: Context): String = "🌐 ${currentLanguage(context).shortLabel}"
 
     fun applyLanguage(tag: String) {
-        val validTag = SUPPORTED_LANGUAGES.firstOrNull { it.tag == tag }?.tag ?: "en"
+        val validTag = normalizeTag(tag)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(validTag))
     }
 

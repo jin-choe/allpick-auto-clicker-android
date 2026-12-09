@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Автокликер</string>
+    <string name="accessibility_service_label">Авто-касания Allpick Автокликер</string>
+    <string name="accessibility_service_description">Использует разрешение специальных возможностей для автоматических нажатий в до 5 точках экрана (①–⑤), заданных пользователем. Текст экрана и личные данные не собираются.</string>
+
+    <string name="language_dialog_title">Язык</string>
+    <string name="cd_language_button">Сменить язык</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+
+    <string name="header_title">Allpick Автокликер</string>
+    <string name="header_subtitle">До 5 авто-кнопок · Своя скорость для каждой · Безопасная остановка</string>
+
+    <string name="card1_title">1. Разрешение спец. возможностей</string>
+    <string name="status_permission_needed">● Требуется</string>
+    <string name="status_permission_active">● Активно</string>
+    <string name="card1_desc">Один раз включите сервис в разделе [Установленные приложения → Allpick Автокликер] для запуска автонажатий. Содержимое экрана и личные данные не собираются.</string>
+    <string name="btn_open_accessibility">Открыть настройки спец. возможностей</string>
+    <string name="btn_check_accessibility">Проверить настройки спец. возможностей</string>
+    <string name="restricted_guide_title">⚠️ Кнопка неактивна и пишет \'Ограниченная настройка\'? (Android 13–15)</string>
+    <string name="restricted_guide_steps">① Нажмите [Открыть настройки спец. возможностей] выше и один раз выберите Allpick, чтобы появилось уведомление\n② Нажмите [Открыть о приложении] ниже → меню ⋮ в правом верхнем углу → [Разрешить настройки с ограничениями]\n③ Вернитесь в [Открыть настройки спец. возможностей] → Установленные приложения → Включите Allpick</string>
+    <string name="btn_open_app_details">Открыть о приложении (⋮ справа сверху → Разрешить настройки с ограничениями)</string>
+    <string name="btn_overlay_compat_off">Показывать кнопки при записи экрана (Поверх других окон · Опционально)</string>
+    <string name="btn_overlay_compat_on">✓ Совместимость с записью экрана включена (①–⑤ видны на записи)</string>
+
+    <string name="card2_title">2. Количество авто-кнопок (до 5)</string>
+    <string name="card2_desc">Перетащите точки ①–⑤ в нужное место экрана. Коротко нажмите на любую точку, чтобы изменить её задержку и удержание.</string>
+    <string name="btn_count_1">1</string>
+    <string name="btn_count_2">2</string>
+    <string name="btn_count_3">3</string>
+    <string name="btn_count_4">4</string>
+    <string name="btn_count_5">5</string>
+    <string name="btn_toggle_overlay_open">▶ Запустить плавающую панель (%1$d)</string>
+    <string name="btn_toggle_overlay_open_default">▶ Запустить плавающую панель (1)</string>
+    <string name="btn_toggle_overlay_close">■ Закрыть плавающую панель</string>
+    <string name="per_button_section_title">Настройки каждой кнопки (ВКЛ/ВЫКЛ · Повторы · Пауза мс · Удержание мс)</string>
+    <string name="btn_save_per_buttons">Сохранить и применить настройки кнопок</string>
+
+    <string name="card3_title">3. Скорость и цикл по умолчанию</string>
+    <string name="label_default_interval">Интервал по умолчанию (мс)</string>
+    <string name="label_default_hold">Длительность удержания (мс)</string>
+    <string name="label_jitter_ms">Случайный разброс времени (±мс)</string>
+    <string name="label_jitter_px">Случайный сдвиг позиции (±px)</string>
+    <string name="chk_infinite_loop">Бесконечный цикл</string>
+    <string name="label_max_cycles">Циклы:</string>
+    <string name="btn_save_settings">Сохранить общие настройки (сохранить значения кнопок)</string>
+    <string name="btn_apply_all_targets">Применить интервал и удержание ко всем кнопкам (①–⑤)</string>
+
+    <string name="card4_title">4. Тестовая зона автокликера</string>
+    <string name="card4_desc">Поместите авто-кнопки (①–⑤) на зелёную кнопку ниже и нажмите ▶, чтобы сразу проверить нажатия.</string>
+    <string name="test_target_label">Наведите цель сюда для теста\nВсего: %1$d (удерживайте для сброса)</string>
+    <string name="test_target_label_default">Наведите цель сюда для теста\nВсего: 0 (удерживайте для сброса)</string>
+    <string name="link_website">Бесплатные инструменты Allpick · Версия для ПК (allpick.org)</string>
+    <string name="link_privacy">Политика конфиденциальности</string>
+
+    <string name="per_button_enable_label">Включить авто-кнопку #%1$d</string>
+    <string name="input_label_repeat">Повторы</string>
+    <string name="input_label_delay">Пауза (мс)</string>
+    <string name="input_label_hold">Удерж. (мс)</string>
+
+    <string name="toast_app_details_hint">Нажмите меню ⋮ в правом верхнем углу → [Разрешить настройки с ограничениями], затем включите спец. возможности.</string>
+    <string name="toast_app_details_fallback">Откройте Настройки → Приложения → Allpick Автокликер → ⋮ справа сверху → Разрешить настройки с ограничениями</string>
+    <string name="toast_overlay_compat_hint">Разрешите Allpick Автокликер и заново откройте плавающую панель, чтобы кнопки отображались при записи экрана.</string>
+    <string name="toast_overlay_compat_fallback">Откройте Настройки → Приложения → Поверх других приложений → Разрешите Allpick Автокликер</string>
+
+    <string name="disclosure_title">Разрешение и согласие на AccessibilityService</string>
+    <string name="disclosure_message">Allpick Автокликер использует API Android AccessibilityService для автоматических нажатий в до 5 точках экрана (①–⑤), выбранных пользователем, и отображения плавающей панели управления.\n\n• Мы никогда не читаем, не сохраняем, не собираем и не передаём текст экрана, пароли, финансовые или личные данные.\n• Нажатия выполняются только после нажатия Старт (▶), а разрешение можно отозвать в любой момент в настройках спец. возможностей.\n\nВы согласны и хотите открыть настройки специальных возможностей?</string>
+    <string name="disclosure_agree">Согласиться и открыть</string>
+    <string name="disclosure_privacy">Конфиденциальность</string>
+    <string name="disclosure_decline">Отклонить</string>
+
+    <string name="toast_accessibility_settings_fallback">Включите Allpick Автокликер в разделе Настройки → Специальные возможности.</string>
+    <string name="toast_per_buttons_saved">Сохранены настройки для %1$d кнопок.</string>
+    <string name="toast_applied_all_targets">Применено ко всем кнопкам (интервал %1$dмс / удержание %2$dмс)</string>
+    <string name="toast_default_settings_saved">Настройки по умолчанию сохранены (личные настройки кнопок не изменены)</string>
+    <string name="toast_service_not_connected">Служба спец. возможностей не подключена. Выключите и снова включите Allpick Автокликер в настройках спец. возможностей.</string>
+
+    <string name="toast_overlay_failed">Не удалось показать панель. Пожалуйста, снова включите разрешение спец. возможностей.</string>
+    <string name="toast_stop_before_add">Остановите автокликинг перед добавлением кнопки.</string>
+    <string name="toast_stop_before_remove">Остановите автокликинг перед удалением кнопки.</string>
+    <string name="toast_max_targets">Можно добавить не более %1$d авто-кнопок.</string>
+    <string name="toast_min_targets">Должна остаться как минимум 1 авто-кнопка.</string>
+    <string name="dialog_target_title">Настройки авто-кнопки #%1$d</string>
+    <string name="dialog_target_enable">Включить кнопку #%1$d (снимите флажок, чтобы пропустить)</string>
+    <string name="dialog_target_repeat_label">Нажатий подряд (1–%1$d)</string>
+    <string name="dialog_target_delay_label">Пауза до следующего действия (мс · мин. %1$dмс)</string>
+    <string name="dialog_target_hold_label">Длительность удержания (мс · 20–2000мс)</string>
+    <string name="state_on">ВКЛ</string>
+    <string name="state_off">ВЫКЛ</string>
+    <string name="toast_target_saved">#%1$d сохранено (%2$s · %3$dx · пауза %4$dмс)</string>
+    <string name="toast_target_dialog_failed">Не удалось открыть окно настроек. Измените настройки кнопки в основном приложении.</string>
+    <string name="toast_no_enabled_targets">Нет активных авто-кнопок. Включите хотя бы 1 кнопку.</string>
+    <string name="badge_cycle_count">%1$dx</string>
+
+    <string name="cross_promo_title">Другие бесплатные приложения Allpick</string>
+    <string name="cross_promo_subtitle">Скачивайте напрямую в Google Play</string>
+    <string name="cross_promo_cta">Открыть в Google Play →</string>
+
+    <string name="btn_remove_ads">✨ Убрать рекламу</string>
+    <string name="btn_remove_ads_active">✓ Без рекламы активно</string>
+    <string name="adfree_dialog_title">Убрать всю рекламу</string>
+    <string name="adfree_dialog_subtitle">Пользуйтесь Allpick Автокликер без баннеров и полноэкранной рекламы.</string>
+    <string name="adfree_active_badge">✓ Подписка «Без рекламы» активна</string>
+    <string name="adfree_plan_monthly_title">Месячный план</string>
+    <string name="adfree_plan_monthly_desc">Гибкая помесячная подписка · Отмена в любое время</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / мес.</string>
+    <string name="adfree_plan_yearly_title">Годовой план</string>
+    <string name="adfree_plan_yearly_desc">Лучшая выгода · Экономия 50% по сравнению с месячным</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / год</string>
+    <string name="adfree_badge_50_off">−50%</string>
+    <string name="adfree_btn_subscribe">Подписаться</string>
+    <string name="adfree_billing_note">Оплата проходит через Google Play; подписка продлевается автоматически, если не отменить её не менее чем за 24 часа до продления.</string>
+    <string name="adfree_btn_restore">Восстановить покупки</string>
+    <string name="adfree_btn_close">Закрыть</string>
+    <string name="billing_not_ready">Google Play загружает данные о товарах. Повторите попытку через пару секунд.</string>
+    <string name="billing_purchase_success">Режим без рекламы активирован! Вся реклама отключена.</string>
+    <string name="billing_purchase_pending">Покупка ожидает подтверждения от Google Play.</string>
+    <string name="billing_purchase_failed">Не удалось завершить покупку. Пожалуйста, попробуйте позже.</string>
+    <string name="billing_already_subscribed">У вас уже активна подписка «Без рекламы».</string>
+    <string name="billing_restore_found">Активная подписка «Без рекламы» восстановлена!</string>
+    <string name="billing_restore_none">Для этого аккаунта не найдено активной подписки «Без рекламы».</string>
+</resources>
