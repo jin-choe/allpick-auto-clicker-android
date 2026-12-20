@@ -143,6 +143,7 @@ class MainActivity : AppCompatActivity() {
         }
         refreshUiState()
         rebuildPerButtonRows()
+        AdManager.showPendingPostSessionIfInApp(this)
     }
 
     override fun onPause() {

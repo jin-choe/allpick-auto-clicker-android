@@ -40,6 +40,8 @@ object AdFreeDialog {
         }
         root.addView(subtitle)
 
+        val initiallyAdFree = AdFreeBillingManager.isAdFree(activity)
+
         val activeBadge = TextView(activity).apply {
             text = activity.getString(R.string.adfree_active_badge)
             textSize = 13f
@@ -59,7 +61,7 @@ object AdFreeDialog {
             ).apply {
                 topMargin = dp(12)
             }
-            visibility = if (AdFreeBillingManager.isAdFree(activity)) View.VISIBLE else View.GONE
+            visibility = if (initiallyAdFree) View.VISIBLE else View.GONE
         }
         root.addView(activeBadge)
 
@@ -70,8 +72,10 @@ object AdFreeDialog {
             price = AdFreeBillingManager.getMonthlyPrice(activity),
             description = activity.getString(R.string.adfree_plan_monthly_desc),
             badgeText = null,
-            highlighted = false
+            highlighted = false,
+            enabled = !initiallyAdFree
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity,
                 AdFreeBillingManager.BASE_PLAN_MONTHLY
@@ -88,8 +92,10 @@ object AdFreeDialog {
             price = AdFreeBillingManager.getYearlyPrice(activity),
             description = activity.getString(R.string.adfree_plan_yearly_desc),
             badgeText = activity.getString(R.string.adfree_badge_50_off),
-            highlighted = true
+            highlighted = true,
+            enabled = !initiallyAdFree
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity,
                 AdFreeBillingManager.BASE_PLAN_YEARLY
@@ -132,6 +138,16 @@ object AdFreeDialog {
         val statusListener: (Boolean) -> Unit = { isAdFree ->
             if (!activity.isFinishing && !activity.isDestroyed) {
                 activeBadge.visibility = if (isAdFree) View.VISIBLE else View.GONE
+                val canSubscribe = !isAdFree
+                monthlyCard.isEnabled = canSubscribe
+                monthlyCard.isClickable = canSubscribe
+                monthlyCard.alpha = if (canSubscribe) 1f else 0.55f
+                yearlyCard.isEnabled = canSubscribe
+                yearlyCard.isClickable = canSubscribe
+                yearlyCard.alpha = if (canSubscribe) 1f else 0.55f
+                if (isAdFree && !initiallyAdFree && dialog.isShowing) {
+                    dialog.dismiss()
+                }
             }
         }
         AdFreeBillingManager.addListener(statusListener)
@@ -152,6 +168,7 @@ object AdFreeDialog {
         description: String,
         badgeText: String?,
         highlighted: Boolean,
+        enabled: Boolean,
         onClick: () -> Unit
     ): LinearLayout {
         val cardBg = GradientDrawable().apply {
@@ -168,15 +185,19 @@ object AdFreeDialog {
             orientation = LinearLayout.VERTICAL
             background = cardBg
             setPadding(dp(14), dp(12), dp(14), dp(12))
-            isClickable = true
-            isFocusable = true
+            isEnabled = enabled
+            isClickable = enabled
+            isFocusable = enabled
+            alpha = if (enabled) 1f else 0.55f
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
                 topMargin = dp(12)
             }
-            setOnClickListener { onClick() }
+            if (enabled) {
+                setOnClickListener { onClick() }
+            }
         }
 
         val headerRow = LinearLayout(activity).apply {

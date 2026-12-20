@@ -20,12 +20,13 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Manages AdMob Interstitial Ads with strict policy, Ad-Free subscription, and invalid-click safeguards:
  * - Skips all ads immediately when AdFreeBillingManager.isAdFree(context) is true.
  * - Never shows an ad while auto-clicking is active.
- * - Pre-use interstitial before starting floating overlay (0 cooldown on 1st use, 30s thereafter).
- * - Post-use interstitial strictly after an auto-click session stops (45s cooldown).
+ * - NEVER launches an out-of-app interstitial over games or other apps from the accessibility service.
+ * - Pre-use interstitial strictly inside MainActivity before starting floating overlay (0 cooldown on 1st use, 60s thereafter).
+ * - Post-session interstitial strictly inside MainActivity when the user returns to our app (90s cooldown).
  */
 object AdManager {
-    private const val COOLDOWN_MS = 45_000L
-    private const val PRE_USE_COOLDOWN_MS = 30_000L
+    private const val COOLDOWN_MS = 90_000L
+    private const val PRE_USE_COOLDOWN_MS = 60_000L
     private const val PRE_USE_WAIT_TIMEOUT_MS = 2_200L
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -39,12 +40,15 @@ object AdManager {
     private var lastShownElapsedMs = 0L
     @Volatile
     private var retryCount = 0
+    @Volatile
+    private var pendingPostSessionInAppAd = false
 
     private fun isRobolectric(): Boolean {
         return Build.FINGERPRINT.contains("robolectric", ignoreCase = true)
     }
 
     fun clearCachedAd() {
+        pendingPostSessionInAppAd = false
         interstitialAd = null
         notifyPendingLoadCallbacks(null)
     }
@@ -219,24 +223,39 @@ object AdManager {
     }
 
     /**
-     * Safely launches InterstitialAdActivity after an auto-click session has stopped.
+     * Policy-safe post-session marker: NEVER launches an out-of-app Activity over other apps or games.
+     * Preloads an interstitial and marks a pending flag so it only shows cleanly inside MainActivity
+     * when the user voluntarily returns to our app (respecting cooldown).
      */
     fun triggerAfterSessionUse(context: Context) {
-        if (isRobolectric()) return
-        if (AdFreeBillingManager.isAdFree(context)) return
-        if (AutoClickAccessibilityService.isRunningNow) return
-        if (!isReadyToShow(context)) {
-            preloadInterstitial(context)
+        val appCtx = context.applicationContext
+        if (isRobolectric() || AdFreeBillingManager.isAdFree(appCtx)) {
+            pendingPostSessionInAppAd = false
             return
         }
-        try {
-            val intent = Intent(context.applicationContext, InterstitialAdActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            }
-            context.applicationContext.startActivity(intent)
-        } catch (_: Exception) {
-            // Ignore if background activity launch is restricted on specific OEM ROMs
+        pendingPostSessionInAppAd = true
+        preloadInterstitial(appCtx)
+    }
+
+    /**
+     * Shows a pending post-session interstitial strictly inside MainActivity (never out-of-app).
+     */
+    fun showPendingPostSessionIfInApp(activity: Activity) {
+        if (!pendingPostSessionInAppAd) return
+        pendingPostSessionInAppAd = false
+        if (isRobolectric() ||
+            AdFreeBillingManager.isAdFree(activity) ||
+            AutoClickAccessibilityService.isRunningNow ||
+            activity.isFinishing ||
+            activity.isDestroyed
+        ) {
+            return
         }
+        if (!isReadyToShow(activity)) {
+            preloadInterstitial(activity.applicationContext)
+            return
+        }
+        showInActivity(activity) {}
     }
 
     fun showInActivity(activity: Activity, onFinished: () -> Unit) {
