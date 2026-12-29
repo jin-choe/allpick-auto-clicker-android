@@ -143,7 +143,9 @@ class MainActivity : AppCompatActivity() {
         }
         refreshUiState()
         rebuildPerButtonRows()
-        AdManager.showPendingPostSessionIfInApp(this)
+        AdManager.showPendingPostSessionIfInApp(this) {
+            AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(this)
+        }
     }
 
     override fun onPause() {
@@ -305,6 +307,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         tvWebsiteLink.setOnClickListener { openUrlSafe(WEBSITE_URL) }
+        findViewById<TextView>(R.id.tvBugReportLink).setOnClickListener {
+            AppFeedbackHelper.openBugReportEmail(this)
+        }
         tvPrivacyLink.setOnClickListener { openUrlSafe(PRIVACY_POLICY_URL) }
     }
 

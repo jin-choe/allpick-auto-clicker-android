@@ -120,4 +120,10 @@
     <string name="billing_already_subscribed">Bạn đã có gói Không quảng cáo đang hoạt động.</string>
     <string name="billing_restore_found">Đã khôi phục gói Không quảng cáo đang hoạt động!</string>
     <string name="billing_restore_none">Không tìm thấy gói Không quảng cáo đang hoạt động cho tài khoản này.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_subject">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_body_hint">Vui lòng mô tả sự cố hoặc góp ý bên dưới:</string>
+    <string name="bug_report_no_email_app">Không tìm thấy ứng dụng email. Đã sao chép email: %1$s</string>
 </resources>

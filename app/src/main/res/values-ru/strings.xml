@@ -120,4 +120,10 @@
     <string name="billing_already_subscribed">У вас уже активна подписка «Без рекламы».</string>
     <string name="billing_restore_found">Активная подписка «Без рекламы» восстановлена!</string>
     <string name="billing_restore_none">Для этого аккаунта не найдено активной подписки «Без рекламы».</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>
+    <string name="bug_report_email_subject">Сообщение об ошибке / Отзыв</string>
+    <string name="bug_report_email_body_hint">Пожалуйста, опишите проблему или предложение ниже:</string>
+    <string name="bug_report_no_email_app">Почтовое приложение не найдено. Адрес скопирован: %1$s</string>
 </resources>

@@ -195,6 +195,11 @@ class MainActivityRuntimeTest {
             assertTrue(activity.getString(R.string.adfree_price_monthly_fallback).isNotBlank())
             assertTrue(activity.getString(R.string.adfree_price_yearly_fallback).isNotBlank())
             assertTrue(activity.getString(R.string.billing_not_ready).isNotBlank())
+            assertTrue(activity.getString(R.string.btn_bug_report).isNotBlank())
+            assertTrue(
+                activity.getString(R.string.bug_report_no_email_app, AppFeedbackHelper.SUPPORT_EMAIL)
+                    .contains(AppFeedbackHelper.SUPPORT_EMAIL)
+            )
 
             controller.pause().stop().destroy()
         }
@@ -331,6 +336,49 @@ class MainActivityRuntimeTest {
             view.isFiring = (i % 2 == 0)
             view.isPassThrough = (i == 5)
             view.draw(canvas)
+        }
+    }
+
+    @Test
+    fun appFeedbackHelper_consumesPendingSessionReviewAndBuildsMailIntent() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java)
+            .create()
+            .start()
+            .resume()
+            .visible()
+        val activity = controller.get()
+        try {
+            AppFeedbackHelper.resetForTest(activity)
+            val tvBug = activity.findViewById<android.widget.TextView>(R.id.tvBugReportLink)
+            assertNotNull(tvBug)
+            assertEquals(View.VISIBLE, tvBug.visibility)
+
+            val t0 = 1_700_000_000_000L
+            assertFalse("Nothing pending initially", AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(activity, t0))
+            AppFeedbackHelper.markPendingSuccess(activity)
+            assertFalse("1st completed session must not nag", AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(activity, t0 + 1_000L))
+            AppFeedbackHelper.markPendingSuccess(activity)
+            assertTrue("2nd completed session should trigger review", AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(activity, t0 + 2_000L))
+            AppFeedbackHelper.markPendingSuccess(activity)
+            assertFalse(
+                "3rd session inside 30-day cooldown must stay quiet",
+                AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(activity, t0 + 5L * 24L * 60L * 60L * 1000L)
+            )
+            AppFeedbackHelper.markPendingSuccess(activity)
+            assertTrue(
+                "Session after 30-day cooldown should re-enable review",
+                AppFeedbackHelper.consumePendingSuccessAndMaybePrompt(activity, t0 + AppFeedbackHelper.REVIEW_COOLDOWN_MS + 10_000L)
+            )
+
+            val intent = AppFeedbackHelper.buildBugReportIntent(activity)
+            assertEquals(android.content.Intent.ACTION_SENDTO, intent.action)
+            assertEquals("mailto:", intent.dataString)
+            assertEquals(AppFeedbackHelper.SUPPORT_EMAIL, intent.getStringArrayExtra(android.content.Intent.EXTRA_EMAIL)?.first())
+            assertTrue(intent.getStringExtra(android.content.Intent.EXTRA_SUBJECT).orEmpty().contains(BuildConfig.VERSION_NAME))
+            assertTrue(intent.getStringExtra(android.content.Intent.EXTRA_TEXT).orEmpty().contains(activity.packageName))
+        } finally {
+            AppFeedbackHelper.resetForTest(activity)
+            controller.pause().stop().destroy()
         }
     }
 

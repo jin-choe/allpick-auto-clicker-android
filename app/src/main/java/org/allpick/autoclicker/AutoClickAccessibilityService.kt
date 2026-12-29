@@ -256,6 +256,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         notifyStateChanged()
 
         if (triggerAdIfUsed && hadSessionClicks) {
+            AppFeedbackHelper.markPendingSuccess(this)
             mainHandler.postDelayed({
                 AdManager.triggerAfterSessionUse(this)
             }, 250L)
@@ -724,6 +725,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         // Show interstitial ad cleanly AFTER clicking has 100% stopped!
         if (triggerAd && wasRunning && didClick) {
             sessionClickCount = 0L
+            AppFeedbackHelper.markPendingSuccess(this)
             mainHandler.postDelayed({
                 if (!isRunningNow) {
                     AdManager.triggerAfterSessionUse(this)

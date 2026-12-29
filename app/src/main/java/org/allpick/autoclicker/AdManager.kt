@@ -239,9 +239,14 @@ object AdManager {
 
     /**
      * Shows a pending post-session interstitial strictly inside MainActivity (never out-of-app).
+     * Always invokes onFinished once done or skipped so follow-up flows (e.g. Play In-App Review)
+     * never overlap an interstitial.
      */
-    fun showPendingPostSessionIfInApp(activity: Activity) {
-        if (!pendingPostSessionInAppAd) return
+    fun showPendingPostSessionIfInApp(activity: Activity, onFinished: () -> Unit = {}) {
+        if (!pendingPostSessionInAppAd) {
+            onFinished()
+            return
+        }
         pendingPostSessionInAppAd = false
         if (isRobolectric() ||
             AdFreeBillingManager.isAdFree(activity) ||
@@ -249,13 +254,15 @@ object AdManager {
             activity.isFinishing ||
             activity.isDestroyed
         ) {
+            onFinished()
             return
         }
         if (!isReadyToShow(activity)) {
             preloadInterstitial(activity.applicationContext)
+            onFinished()
             return
         }
-        showInActivity(activity) {}
+        showInActivity(activity) { onFinished() }
     }
 
     fun showInActivity(activity: Activity, onFinished: () -> Unit) {

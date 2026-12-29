@@ -120,4 +120,10 @@
     <string name="billing_already_subscribed">Você já possui uma assinatura Sem anúncios ativa.</string>
     <string name="billing_restore_found">Assinatura Sem anúncios restaurada!</string>
     <string name="billing_restore_none">Nenhuma assinatura Sem anúncios ativa encontrada para esta conta.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Relatar erro / Feedback</string>
+    <string name="bug_report_email_subject">Relato de erro / Feedback</string>
+    <string name="bug_report_email_body_hint">Descreva o problema ou sugestão abaixo:</string>
+    <string name="bug_report_no_email_app">Nenhum app de e-mail encontrado. E-mail copiado: %1$s</string>
 </resources>

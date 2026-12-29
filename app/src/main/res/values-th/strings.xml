@@ -120,4 +120,10 @@
     <string name="billing_already_subscribed">คุณมีการสมัครใช้งานแบบไม่มีโฆษณาอยู่แล้ว</string>
     <string name="billing_restore_found">กู้คืนการสมัครใช้งานแบบไม่มีโฆษณาเรียบร้อยแล้ว!</string>
     <string name="billing_restore_none">ไม่พบการสมัครใช้งานแบบไม่มีโฆษณาที่ใช้งานอยู่สำหรับบัญชีนี้</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_subject">แจ้งปัญหา / ข้อเสนอแนะ</string>
+    <string name="bug_report_email_body_hint">กรุณาอธิบายปัญหาหรือข้อเสนอแนะด้านล่าง:</string>
+    <string name="bug_report_no_email_app">ไม่พบแอปอีเมล คัดลอกอีเมลติดต่อแล้ว: %1$s</string>
 </resources>
