@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">แพ็กเกจรายเดือน</string>
     <string name="adfree_plan_monthly_desc">สมัครรายเดือนยืดหยุ่น · ยกเลิกได้ทุกเมื่อ</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / เดือน</string>
+    <string name="adfree_price_monthly_fmt">%1$s / เดือน</string>
     <string name="adfree_plan_yearly_title">แพ็กเกจรายปี</string>
     <string name="adfree_plan_yearly_desc">คุ้มค่าที่สุด · ประหยัด 50% เทียบกับรายเดือน</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / ปี</string>
+    <string name="adfree_price_yearly_fmt">%1$s / ปี</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก</string>
     <string name="adfree_badge_50_off">ลด 50%</string>
     <string name="adfree_btn_subscribe">สมัครสมาชิก</string>
     <string name="adfree_billing_note">การสมัครสมาชิกจะเรียกเก็บเงินผ่าน Google Play และต่ออายุอัตโนมัติ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนครบรอบ</string>

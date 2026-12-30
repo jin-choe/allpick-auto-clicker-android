@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">月額プラン</string>
     <string name="adfree_plan_monthly_desc">いつでも解約できる月額プラン</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="adfree_price_monthly_fmt">%1$s / 月</string>
     <string name="adfree_plan_yearly_title">年額プラン</string>
     <string name="adfree_plan_yearly_desc">最もお得 · 月額プランより 50% お得</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="adfree_price_yearly_fmt">%1$s / 年</string>
+    <string name="btn_manage_subscription">サブスクリプションを管理</string>
     <string name="adfree_badge_50_off">50% OFF</string>
     <string name="adfree_btn_subscribe">登録する</string>
     <string name="adfree_billing_note">お支払いは Google Play 経由で行われ、更新の24時間前までいつでも解約できます。</string>

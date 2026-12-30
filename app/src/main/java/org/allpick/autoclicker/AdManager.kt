@@ -2,7 +2,6 @@ package org.allpick.autoclicker
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -29,8 +28,13 @@ object AdManager {
     private const val PRE_USE_COOLDOWN_MS = 60_000L
     private const val PRE_USE_WAIT_TIMEOUT_MS = 2_200L
 
+    private class PendingWaiter(
+        val onAdResult: (InterstitialAd?) -> Unit,
+        val cancelWithoutProceed: () -> Unit
+    )
+
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val pendingLoadCallbacks = CopyOnWriteArrayList<(InterstitialAd?) -> Unit>()
+    private val pendingLoadCallbacks = CopyOnWriteArrayList<PendingWaiter>()
 
     @Volatile
     private var interstitialAd: InterstitialAd? = null
@@ -200,24 +204,31 @@ object AdManager {
         }
 
         var timeoutRunnable: Runnable? = null
-        lateinit var loadCallback: (InterstitialAd?) -> Unit
-        loadCallback = { loadedAd ->
-            pendingLoadCallbacks.remove(loadCallback)
-            timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
-            if (proceeded.get()) {
-                // Already timed out and proceeded; keep loadedAd cached for next time
-            } else if (loadedAd != null && interstitialAd === loadedAd) {
-                showAdAndProceed(loadedAd)
-            } else {
-                proceedOnce()
+        lateinit var waiter: PendingWaiter
+        waiter = PendingWaiter(
+            onAdResult = { loadedAd ->
+                pendingLoadCallbacks.remove(waiter)
+                timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
+                if (proceeded.get()) {
+                    // Already timed out and proceeded; keep loadedAd cached for next time
+                } else if (loadedAd != null && interstitialAd === loadedAd) {
+                    showAdAndProceed(loadedAd)
+                } else {
+                    proceedOnce()
+                }
+            },
+            cancelWithoutProceed = {
+                pendingLoadCallbacks.remove(waiter)
+                timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
+                proceeded.set(true)
             }
-        }
+        )
         timeoutRunnable = Runnable {
-            pendingLoadCallbacks.remove(loadCallback)
+            pendingLoadCallbacks.remove(waiter)
             proceedOnce()
         }
 
-        pendingLoadCallbacks.add(loadCallback)
+        pendingLoadCallbacks.add(waiter)
         mainHandler.postDelayed(timeoutRunnable, PRE_USE_WAIT_TIMEOUT_MS)
         preloadInterstitial(activity)
     }
@@ -315,8 +326,10 @@ object AdManager {
         if (pendingLoadCallbacks.isEmpty()) return
         val snapshot = pendingLoadCallbacks.toList()
         pendingLoadCallbacks.clear()
-        for (cb in snapshot) {
-            cb(ad)
+        val first = snapshot.first()
+        for (i in 1 until snapshot.size) {
+            snapshot[i].cancelWithoutProceed()
         }
+        first.onAdResult(ad)
     }
 }

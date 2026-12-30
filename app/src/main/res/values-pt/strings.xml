@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">Plano mensal</string>
     <string name="adfree_plan_monthly_desc">Assinatura mensal flexível · Cancele quando quiser</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / mês</string>
+    <string name="adfree_price_monthly_fmt">%1$s / mês</string>
     <string name="adfree_plan_yearly_title">Plano anual</string>
     <string name="adfree_plan_yearly_desc">Melhor custo-benefício · Economize 50% em relação ao mensal</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / ano</string>
+    <string name="adfree_price_yearly_fmt">%1$s / ano</string>
+    <string name="btn_manage_subscription">Gerenciar assinatura</string>
     <string name="adfree_badge_50_off">50% OFF</string>
     <string name="adfree_btn_subscribe">Assinar</string>
     <string name="adfree_billing_note">As assinaturas são cobradas pelo Google Play e renovadas automaticamente, a menos que canceladas pelo menos 24 horas antes da renovação.</string>

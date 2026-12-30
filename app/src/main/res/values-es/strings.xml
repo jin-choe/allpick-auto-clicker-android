@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">Plan mensual</string>
     <string name="adfree_plan_monthly_desc">Suscripción mensual flexible · Cancela cuando quieras</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / mes</string>
+    <string name="adfree_price_monthly_fmt">%1$s / mes</string>
     <string name="adfree_plan_yearly_title">Plan anual</string>
     <string name="adfree_plan_yearly_desc">Mejor valor · Ahorra un 50% frente al plan mensual</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / año</string>
+    <string name="adfree_price_yearly_fmt">%1$s / año</string>
+    <string name="btn_manage_subscription">Administrar suscripción</string>
     <string name="adfree_badge_50_off">50% DTO.</string>
     <string name="adfree_btn_subscribe">Suscribirse</string>
     <string name="adfree_billing_note">Las suscripciones se cobran mediante Google Play y se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación.</string>

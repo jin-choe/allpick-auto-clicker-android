@@ -21,6 +21,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -64,12 +65,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnTestTarget: Button
     private lateinit var tvWebsiteLink: TextView
     private lateinit var tvPrivacyLink: TextView
+    private lateinit var crossPromoContainer: LinearLayout
     private lateinit var adBannerContainer: FrameLayout
 
     private val perButtonRows = mutableListOf<PerButtonRow>()
     private var bannerAdView: AdView? = null
     private var selectedTargetCount = 1
     private var testClickCount = 0
+    private var isWaitingForOverlayAd = false
 
     private val billingStateListener: (Boolean) -> Unit = { _ ->
         if (!isFinishing && !isDestroyed) {
@@ -116,6 +119,7 @@ class MainActivity : AppCompatActivity() {
         btnTestTarget = findViewById(R.id.btnTestTarget)
         tvWebsiteLink = findViewById(R.id.tvWebsiteLink)
         tvPrivacyLink = findViewById(R.id.tvPrivacyLink)
+        crossPromoContainer = findViewById(R.id.crossPromoContainer)
         adBannerContainer = findViewById(R.id.adBannerContainer)
 
         SystemBarsHelper.applySystemBarPadding(rootContainer)
@@ -126,7 +130,6 @@ class MainActivity : AppCompatActivity() {
         AdFreeBillingManager.addListener(billingStateListener)
         refreshAdFreeUi()
         AdManager.preloadInterstitial(this)
-        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
@@ -267,6 +270,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnToggleOverlay.setOnClickListener {
+            if (isWaitingForOverlayAd) return@setOnClickListener
             if (!isAccessibilityServiceActive()) {
                 showAccessibilityProminentDisclosure()
                 return@setOnClickListener
@@ -278,8 +282,14 @@ class MainActivity : AppCompatActivity() {
             } else if (AutoClickAccessibilityService.instance == null) {
                 sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
             } else {
+                isWaitingForOverlayAd = true
+                btnToggleOverlay.isEnabled = false
                 AdManager.showBeforeAction(this) {
-                    sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
+                    isWaitingForOverlayAd = false
+                    btnToggleOverlay.isEnabled = true
+                    if (!isFinishing && !isDestroyed) {
+                        sendServiceAction(AutoClickAccessibilityService.ACTION_SHOW_OVERLAY, selectedTargetCount)
+                    }
                 }
             }
         }
@@ -637,6 +647,8 @@ class MainActivity : AppCompatActivity() {
             bannerAdView = null
             adBannerContainer.removeAllViews()
             adBannerContainer.visibility = View.GONE
+            crossPromoContainer.removeAllViews()
+            crossPromoContainer.visibility = View.GONE
             AdManager.clearCachedAd()
         } else {
             btnRemoveAds.text = getString(R.string.btn_remove_ads)
@@ -646,7 +658,11 @@ class MainActivity : AppCompatActivity() {
             if (bannerAdView == null) {
                 setupBannerAd()
             }
+            if (crossPromoContainer.childCount == 0) {
+                AllpickCrossPromo.attach(this, crossPromoContainer)
+            }
         }
+        ViewCompat.requestApplyInsets(window.decorView)
     }
 
     private fun setupBannerAd() {

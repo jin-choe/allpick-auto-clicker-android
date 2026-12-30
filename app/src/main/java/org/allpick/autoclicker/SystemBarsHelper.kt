@@ -51,11 +51,13 @@ object SystemBarsHelper {
             val bars = windowInsets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
+            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            val bottomInset = maxOf(bars.bottom, ime.bottom)
             v.setPadding(
                 baseLeft + if (applyLeft) bars.left else 0,
                 baseTop + if (applyTop) bars.top else 0,
                 baseRight + if (applyRight) bars.right else 0,
-                baseBottom + if (applyBottom) bars.bottom else 0
+                baseBottom + if (applyBottom) bottomInset else 0
             )
             windowInsets
         }

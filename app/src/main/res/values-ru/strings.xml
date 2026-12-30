@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">Месячный план</string>
     <string name="adfree_plan_monthly_desc">Гибкая помесячная подписка · Отмена в любое время</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / мес.</string>
+    <string name="adfree_price_monthly_fmt">%1$s / мес.</string>
     <string name="adfree_plan_yearly_title">Годовой план</string>
     <string name="adfree_plan_yearly_desc">Лучшая выгода · Экономия 50% по сравнению с месячным</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / год</string>
+    <string name="adfree_price_yearly_fmt">%1$s / год</string>
+    <string name="btn_manage_subscription">Управление подпиской</string>
     <string name="adfree_badge_50_off">−50%</string>
     <string name="adfree_btn_subscribe">Подписаться</string>
     <string name="adfree_billing_note">Оплата проходит через Google Play; подписка продлевается автоматически, если не отменить её не менее чем за 24 часа до продления.</string>

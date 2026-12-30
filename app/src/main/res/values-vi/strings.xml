@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">Gói hàng tháng</string>
     <string name="adfree_plan_monthly_desc">Đăng ký theo tháng linh hoạt · Hủy bất cứ lúc nào</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / tháng</string>
+    <string name="adfree_price_monthly_fmt">%1$s / tháng</string>
     <string name="adfree_plan_yearly_title">Gói hàng năm</string>
     <string name="adfree_plan_yearly_desc">Tiết kiệm nhất · Giảm 50% so với gói tháng</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / năm</string>
+    <string name="adfree_price_yearly_fmt">%1$s / năm</string>
+    <string name="btn_manage_subscription">Quản lý gói đăng ký</string>
     <string name="adfree_badge_50_off">GIẢM 50%</string>
     <string name="adfree_btn_subscribe">Đăng ký</string>
     <string name="adfree_billing_note">Gói đăng ký được thanh toán qua Google Play và tự động gia hạn trừ khi hủy ít nhất 24 giờ trước ngày gia hạn.</string>

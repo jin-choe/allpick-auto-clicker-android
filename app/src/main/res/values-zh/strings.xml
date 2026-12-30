@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">月度订阅</string>
     <string name="adfree_plan_monthly_desc">按月灵活订阅 · 随时可取消</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="adfree_price_monthly_fmt">%1$s / 月</string>
     <string name="adfree_plan_yearly_title">年度订阅</string>
     <string name="adfree_plan_yearly_desc">超值推荐 · 相比月付立省 50%</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="adfree_price_yearly_fmt">%1$s / 年</string>
+    <string name="btn_manage_subscription">管理订阅</string>
     <string name="adfree_badge_50_off">50% OFF</string>
     <string name="adfree_btn_subscribe">立即订阅</string>
     <string name="adfree_billing_note">订阅通过 Google Play 扣款并自动续费，您可随时在续费前 24 小时取消。</string>

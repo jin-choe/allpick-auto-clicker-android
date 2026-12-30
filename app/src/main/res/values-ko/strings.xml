@@ -105,9 +105,12 @@
     <string name="adfree_plan_monthly_title">월간 구독</string>
     <string name="adfree_plan_monthly_desc">부담 없는 월간 결제 · 언제든 해지 가능</string>
     <string name="adfree_price_monthly_fallback">₩5,000 / 월</string>
+    <string name="adfree_price_monthly_fmt">%1$s / 월</string>
     <string name="adfree_plan_yearly_title">연간 구독</string>
     <string name="adfree_plan_yearly_desc">가장 합리적인 선택 · 월간 대비 50% 할인</string>
     <string name="adfree_price_yearly_fallback">₩30,000 / 년</string>
+    <string name="adfree_price_yearly_fmt">%1$s / 년</string>
+    <string name="btn_manage_subscription">구독 관리</string>
     <string name="adfree_badge_50_off">50% OFF</string>
     <string name="adfree_btn_subscribe">구독하기</string>
     <string name="adfree_billing_note">결제는 Google Play 계정을 통해 진행되며, 갱신 24시간 전까지 언제든 구독을 취소할 수 있습니다.</string>
